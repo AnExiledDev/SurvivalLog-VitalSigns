@@ -32,7 +32,7 @@ public sealed class VsTicker : MonoBehaviour
 
         try
         {
-            var now = Time.unscaledTime;
+            var now = Clock.Now;
 
             while (Messages != null && Messages.TryTake(out var message)) Page.Handle(HudCommand.Parse(message), now);
 

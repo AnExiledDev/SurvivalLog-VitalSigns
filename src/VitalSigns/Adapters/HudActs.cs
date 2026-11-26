@@ -25,6 +25,11 @@ internal sealed class HudActs
     private readonly BarPlan[] _plans = new BarPlan[StatDelta.Stats];
     private readonly RefusedClicks _refused = new();
     private double _nextPlanAt;
+
+    // Scratch space for one plan, read only while Plan runs.
+    private readonly List<StatDelta> _queued = new();
+    private readonly List<(double Now, double Max)> _pairs = new();
+    private readonly Dictionary<int, int> _foodTypes = new();
     private (int, int, int) _loggedCounts = (-1, -1, -1);
 
     public HudActs(Action<string> log)
@@ -222,9 +227,11 @@ internal sealed class HudActs
     }
 
     /// <summary>What every waiting action does once the player's modifiers are applied.</summary>
-    private static List<StatDelta> Queued(StatScale scale)
+    private List<StatDelta> Queued(StatScale scale)
     {
-        var queued = new List<StatDelta>(QueueReader.Queued.Count);
+        var queued = _queued;
+
+        queued.Clear();
 
         foreach (var (delta, food) in QueueReader.Queued) queued.Add(food >= 0 ? scale.Item(delta, food) : scale.Action(delta));
 
@@ -252,18 +259,22 @@ internal sealed class HudActs
         return after;
     }
 
-    private static List<(double Now, double Max)> Pairs(IReadOnlyList<StatLevel> levels)
+    private List<(double Now, double Max)> Pairs(IReadOnlyList<StatLevel> levels)
     {
-        var pairs = new List<(double Now, double Max)>(levels.Count);
+        var pairs = _pairs;
+
+        pairs.Clear();
 
         foreach (var level in levels) pairs.Add((level.Value, level.Max));
 
         return pairs;
     }
 
-    private static Dictionary<int, int> FoodTypes(BaseView view)
+    private Dictionary<int, int> FoodTypes(BaseView view)
     {
-        var types = new Dictionary<int, int>(view.Items.Count);
+        var types = _foodTypes;
+
+        types.Clear();
 
         foreach (var item in view.Items)
         {

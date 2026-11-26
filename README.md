@@ -91,7 +91,7 @@ For buff times, set the good, bad and category multipliers under Timers and Time
 
 Tested on Survival Log 1.1.21671 with BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.12.8 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
+Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.12.9 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
 
 Once a game has loaded, look for `added to the HUD (load 1): the stat bars show the readings`. A line ending `no stat bars on the HUD right now` means the mod could not find the stat bars.
 
@@ -111,6 +111,7 @@ To reach me directly, message `exiled.dev` on Discord. You can find me in the [u
 
 ## Changelog
 
+- **0.12.9**: Right after a save loads, Difficulty scales the new character's stats at once. Uses a little less memory over a long session.
 - **0.12.8**: Clearer wording in the settings and docs. In Chinese, Morale, Stamina and debuffs use the names the game shows.
 - **0.12.7**: Fixed clicks that could queue too much food or food you no longer have, and clicks that found nothing right after a save loads.
 - **0.12.6**: When a click on a stat bar has nothing to do, the log now says why.

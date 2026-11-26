@@ -21,7 +21,6 @@ namespace VitalSigns.Adapters;
 internal sealed class VsPage
 {
     private const string ScriptResource = "VitalSigns.vitalsigns.js";
-    private const double HeroEverySeconds = 1;
 
     private readonly PageWatch _watch = new();
     private readonly ReplySlot _replies = new();
@@ -30,8 +29,8 @@ internal sealed class VsPage
     private readonly Action<string> _log;
     private readonly Func<bool> _isOtherFitnessBarIn;
     private readonly HudActs _acts;
+    private readonly HeroRefresh _heroRefresh = new();
     private Vitals? _vitals;
-    private double _nextHeroAt;
     private bool _isEditing;
     private string? _script;
     private bool _isWeightLogged;
@@ -192,8 +191,8 @@ internal sealed class VsPage
     }
 
     /// <summary>
-    /// The clicks' plans every frame, and which character the stat difficulty scales, once a second while a multiplier
-    /// is set. These run even when the page has nothing new to send.
+    /// The clicks' plans every frame, and which character the stat difficulty scales while a multiplier is set (see
+    /// <see cref="HeroRefresh"/>). These run even when the page has nothing new to send.
     /// </summary>
     private void StepActs(double now)
     {
@@ -201,9 +200,8 @@ internal sealed class VsPage
         {
             _acts.Tick(now, _vitals, Hud, Acts);
 
-            if (now >= _nextHeroAt && !DifficultyHook.Settings.IsOff)
+            if (!DifficultyHook.Settings.IsOff && _heroRefresh.IsDue(GameSingleton.Pointer<BattleLogicWorld>().ToInt64(), DifficultyHook.HeroId != 0, now))
             {
-                _nextHeroAt = now + HeroEverySeconds;
                 DifficultyHook.HeroId = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetLeadingRole()?.InstanceId ?? 0;
             }
         }

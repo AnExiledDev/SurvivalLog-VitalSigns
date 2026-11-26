@@ -26,6 +26,12 @@ internal static class PlayerVitals
     };
 
     private static readonly Dictionary<int, int> Counts = new();
+
+    // Scratch space for one reading, used only while Details runs.
+    private static readonly Dictionary<int, BuffRule> Rules = new();
+    private static readonly List<string> SuppressedBy = new();
+    private static readonly List<int> Running = new();
+    private static readonly double[] Losses = new double[BuffRule.Stats];
     private static readonly System.Diagnostics.Stopwatch SinceCount = new();
 
     /// <summary>Home counts walk every storage, and only change when the player moves items, so they are read every few seconds at most.</summary>
@@ -124,11 +130,13 @@ internal static class PlayerVitals
 
         if (config?._Config_Buff_Dict == null || config._Config_Effect_Dict == null) return null;
 
-        var rules = new Dictionary<int, BuffRule>();
+        var rules = Rules;
         var ruleList = new List<BuffRule>();
-        var suppressedBy = new List<string>();
-
+        var suppressedBy = SuppressedBy;
         var good = new List<int>();
+
+        rules.Clear();
+        suppressedBy.Clear();
 
         foreach (var buff in buffs)
         {
@@ -140,7 +148,9 @@ internal static class PlayerVitals
             if (rule.IsGood) good.Add(rule.Id);
         }
 
-        var running = new List<int>();
+        var running = Running;
+
+        running.Clear();
 
         if (component?.buffArgsMap != null)
         {
@@ -160,7 +170,7 @@ internal static class PlayerVitals
         }
 
         var cold = BuffBook.ColdFactor(config, running);
-        var losses = new double[BuffRule.Stats];
+        var losses = Losses;
 
         for (var i = 0; i < losses.Length; i++) losses[i] = stats[i].Loss;
 

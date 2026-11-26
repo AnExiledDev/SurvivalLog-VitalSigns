@@ -18,7 +18,7 @@ namespace VitalSigns.Timers.Adapters;
 /// </summary>
 internal static class BuffHooks
 {
-    private const string HookFailing = "multiplying a buff's time, that buff kept the its normal time";
+    private const string HookFailing = "multiplying a buff's time, that buff kept its normal time";
 
     private static volatile MultiplierPlan _plan = MultiplierPlan.Unchanged;
     private static int _loadingDepth;
@@ -26,6 +26,9 @@ internal static class BuffHooks
 
     /// <summary>Every BuffComponent seen, held weakly so the game can still free them; the running buffs are found through these.</summary>
     private static readonly Dictionary<IntPtr, IntPtr> Seen = new();
+
+    private static readonly List<IntPtr> Gone = new();
+    private static readonly SweepPoint Sweep = new();
 
     public static MultiplierPlan Plan
     {
@@ -55,7 +58,7 @@ internal static class BuffHooks
         catch (Exception ex)
         {
             harmony.UnpatchSelf();
-            log(HookFailure.Prefix + " buff times, every buff keeps the its normal time: " + ex.Message);
+            log(HookFailure.Prefix + " buff times, every buff keeps its normal time: " + ex.Message);
 
             return false;
         }
@@ -64,22 +67,35 @@ internal static class BuffHooks
     /// <summary>The BuffComponents the game still has, as fresh wrappers. Ones it freed are dropped.</summary>
     public static List<BuffComponent> LiveComponents()
     {
-        var live = new List<BuffComponent>();
-        var gone = new List<IntPtr>();
+        DropFreed();
+
+        var live = new List<BuffComponent>(Seen.Count);
 
         foreach (var (pointer, handle) in Seen)
         {
             if (IL2CPP.il2cpp_gchandle_get_target(handle) == pointer) live.Add(new BuffComponent(pointer));
-            else gone.Add(pointer);
         }
 
-        foreach (var pointer in gone)
+        return live;
+    }
+
+    /// <summary>Drops the components the game freed, with their handles.</summary>
+    private static void DropFreed()
+    {
+        Gone.Clear();
+
+        foreach (var (pointer, handle) in Seen)
+        {
+            if (IL2CPP.il2cpp_gchandle_get_target(handle) != pointer) Gone.Add(pointer);
+        }
+
+        foreach (var pointer in Gone)
         {
             IL2CPP.il2cpp_gchandle_free(Seen[pointer]);
             Seen.Remove(pointer);
         }
 
-        return live;
+        Sweep.Swept(Seen.Count);
     }
 
     private static void BeforeLoad(BuffComponent __instance)
@@ -138,7 +154,7 @@ internal static class BuffHooks
         }
     }
 
-    /// <summary>Null when this buff keeps the its normal time: while a save loads, for hidden or untimed buffs, and at 1x.</summary>
+    /// <summary>Null when this buff keeps its normal time: while a save loads, for hidden or untimed buffs, and at 1x.</summary>
     private static double? Multiplier(Config_Buff? config)
     {
         var plan = _plan;
@@ -166,6 +182,9 @@ internal static class BuffHooks
         }
 
         Seen[pointer] = IL2CPP.il2cpp_gchandle_new_weakref(pointer, false);
+
+        // Every character's components land here, so without this the list keeps growing for the whole session.
+        if (Sweep.IsDue(Seen.Count)) DropFreed();
     }
 
     private static void ReportOnce(Exception ex) => _hooks?.Fail(HookFailing, ex);

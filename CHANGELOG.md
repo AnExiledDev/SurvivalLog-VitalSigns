@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.9
+
+- Right after a save loads, Difficulty scales the new character's stats at once, and never someone else's.
+- Uses a little less memory over a long session.
+- Made for Survival Log 1.1.21671.
+
 ## 0.12.8
 
 - In Chinese, the Morale and Stamina stats and the debuffs use the names the game shows.
