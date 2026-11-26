@@ -9,7 +9,7 @@ public static class AlertText
     public const string Source = "Vital Signs";
 
     private static readonly string[] English = { "Satiety", "Morale", "Stamina", "Life" };
-    private static readonly string[] Chinese = { "饱腹", "心情", "体力", "生命" };
+    private static readonly string[] Chinese = { "饱腹", "心态", "精力", "生命" };
 
     public static AlertNotice Of(Alert alert, bool isChinese)
     {

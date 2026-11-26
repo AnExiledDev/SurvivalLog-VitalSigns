@@ -12,7 +12,7 @@ namespace VitalSigns.Adapters;
 /// </summary>
 public static class DevCheats
 {
-    [DisplayName("Show the base\n查看家中物品")]
+    [DisplayName("Show what you have at home\n查看家中物品")]
     [Description("Shows what the bar clicks can use: the items in the bag and the home storage, the furniture actions and the beds, and whether you are at home.\n显示点击属性条时可用的东西：背包和家中储物里的物品、家具行动和床，以及你是否在家。")]
     public static string ShowBase()
     {
@@ -60,7 +60,7 @@ public static class DevCheats
         QueueReader.Refresh();
         acts.Replan();
 
-        return "the base and the queue are read again at the next frame";
+        return "what you have at home and the action queue are read again at the next frame";
     }
 
     [DisplayName("Show difficulty\n查看属性难度")]

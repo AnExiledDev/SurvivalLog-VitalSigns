@@ -24,7 +24,7 @@ public static class PickerLines
 
     private static string Clean(string text) => text.Replace('|', '/').Replace('\r', ' ').Replace('\n', ' ').Trim();
 
-    private static readonly (string En, string Zh)[] StatNames = { ("Satiety", "饱腹"), ("Morale", "心情"), ("Stamina", "体力"), ("Life", "生命") };
+    private static readonly (string En, string Zh)[] StatNames = { ("Satiety", "饱腹"), ("Morale", "心态"), ("Stamina", "精力"), ("Life", "生命") };
 
     /// <summary>What one use does to the four stats, before the player's modifiers: "Satiety +20, Morale -5".</summary>
     public static (string En, string Zh) Delta(StatDelta delta)

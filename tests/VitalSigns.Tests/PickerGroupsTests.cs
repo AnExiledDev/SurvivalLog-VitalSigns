@@ -78,7 +78,7 @@ public class PickerGroupsTests
     [Fact]
     public void A_bed_says_what_its_sleep_and_nap_restore()
     {
-        Assert.Equal(("Sleep: Stamina +75. Nap: Stamina +15.", "睡觉：体力 +75。小睡：体力 +15。"), BedChoices.Note(Game[3]));
-        Assert.Equal(("Nap: Stamina +30.", "小睡：体力 +30。"), BedChoices.Note(Game[1]));
+        Assert.Equal(("Sleep: Stamina +75. Nap: Stamina +15.", "睡觉：精力 +75。小睡：精力 +15。"), BedChoices.Note(Game[3]));
+        Assert.Equal(("Nap: Stamina +30.", "小睡：精力 +30。"), BedChoices.Note(Game[1]));
     }
 }

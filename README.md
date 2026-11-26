@@ -10,28 +10,28 @@ The game's stat bars show a value and nothing else. Food, buffs and debuffs quie
 - **Coming losses shaded on each bar**: the part of a bar that running debuffs will still take before they end is shaded, so you can see where the stat will land. It counts each debuff's layers, cold resistance and how losses are scaled.
 - **More in the bar's hover box**: the exact value, every scaled change as a percentage (such as `Losses -25%` or `Natural recovery +50%`), your food modifiers, and each loss still coming with how long it takes. The game's text can be hidden.
 - **Buff hover boxes**: a compact box with the name and time left on one line, what a buff or debuff does to each stat for the layers you have with the values lined up, a bar for the time left, and for debuffs the items that cure or suppress them with how many you have. Items you have come first. A suppressed debuff says what is holding it back.
-- **Well Fed lines on the Satiety bar**: one line where Well Fed starts and a fainter one where it ends, read from the game's rule. The Satiety hover box says the two values.
+- **Well Fed lines on the Satiety bar**: one line where Well Fed starts and a fainter one where it ends. The Satiety hover box says the two values.
 - **Timer stripe on buffs**: every buff or debuff that runs out gets a thin stripe along its bottom edge that shrinks as its time runs down and turns amber near the end. Buffs that last until something removes them get none.
 - **Fitness bar**: a bar under Life shows your Fitness, a stat the game keeps but never shows. It is green when fine, amber within 10 of Weakened and red below 30, where Weakened starts. Its hover box says what Fitness does and how close you are to Weakened. This replaces the Fitness Bar mod. Fitness Bar 0.1.2 and newer turn themselves off when Vital Signs is installed, so only one Fitness bar shows. An older Fitness Bar still draws its own bar, and the Fitness hover box says to remove or update it.
 - **Low stat warnings**: a pop-up when Satiety, Morale, Stamina or Life drops to 20% of its maximum, where the game turns the bar red, and when Fitness drops below 40, close to Weakened, and below 30, where you become Weakened. Each warns once per drop, and again only after the stat climbs back up a little. Set the line and turn each one off in the Alerts settings.
-- **Weight on the Inventory button**: the kilograms you carry and a bar with a mark where Overweight starts, amber when you are close to Overweight and red past it. Hover the button to see what you carry and the most you can carry, how much room you have before Overweight or how far over you are, and the 5 heaviest items in your bag with their weights (set how many, or none).
+- **Weight on the Inventory button**: the kilograms you carry and a bar with a mark where Encumbered starts, amber when you are close to Encumbered and red past it. Hover the button to see what you carry and the most you can carry, how much room you have before Encumbered or how far over you are, and the 5 heaviest items in your bag with their weights (set how many, or none).
 - **Trend arrows**: a small green arrow up or red arrow down by a stat's value when it rose or fell over the last game hour.
 - **Buffs about to end pulse**: a good buff pulses when it has an hour of game time or less left, so you can renew it before it runs out. Set how soon, or make debuffs pulse too.
-- **Styles**: the hover boxes, the multiplier chips and the bar frames take the colours of the HUD style chosen in Exiled's Toolkit. The stat bars can be drawn flat or split into tenths, and a colour-blind setting uses blue and orange in place of green and red.
+- **Styles**: the hover boxes, the multiplier chips and the bar frames take the colors of the HUD style chosen in Exiled's Toolkit. The stat bars can be drawn flat or split into tenths, and a color-blind setting uses blue and orange in place of green and red.
 - **Sizes**: the bars and the buffs next to them are drawn at 80% of the game's size by default, and so are the bars' hover boxes. Set each from 50% to 150%.
 - **Darker hover boxes**: the stat hover boxes are as dark as the buff ones, so the HUD behind them no longer shows through.
-- **Any language**: the lines are in English, or in Simplified Chinese when the game is set to Chinese. Buff names come from the game.
-- **Survives reloads**: the HUD can reload after a scene change. The mod notices within a couple of seconds and draws everything again.
+- **English or Chinese**: the mod's text is in Simplified Chinese when the game is set to Chinese, and in English otherwise. Buff names come from the game.
+- **Survives reloads**: the HUD can reload after a loading screen. The mod notices within a couple of seconds and draws everything again.
 - **Light on the game**: the mod reads your stats every couple of seconds and only sends them to the HUD when something changed.
 - **Settings apply at once**: every setting changed on the Mod Manager's Mods screen takes effect right away, with no restart. Turning the mod off takes away everything it draws and puts every buff back to its normal time.
-- **Log file**: the mod writes what it did at startup and what the HUD answered to `BepInEx\vital-signs.log`.
+- **Log file**: the mod writes what it did at startup, and a line for each warning and each bar click, to `BepInEx\vital-signs.log`.
 - **Click a bar to act**: click Satiety to eat, Stamina to sleep in the best bed at home, Morale to do something that raises it, or Life to use the items you chose. The actions go into the game's queue. Satiety eats to the maximum, to Well Fed or a set percent past it, and never past the maximum. Morale picks an action that also raises another stat first, then the one with the biggest gain, and a second click while it is queued picks the next one. You can also set a routine, and then a click queues all of it in order. A toast says what was queued, or why nothing was. Turn it on with `ClickBars` under Hud.
 - **Pick from lists**: on the Mod Manager's Mods screen, the food to skip, the Morale routine, the Life items, how each bed type is used (Auto, Sleep, Nap or Skip), the pinned buffs and single buff timers are picked from the game's items, furniture actions, beds and buffs. Each shows its picture and name, with what it gives or how long it lasts. What you have (in your bag, any container at home or the vehicle) is marked and comes first, and the food, Morale and Life lists also take a whole kind of item, such as Any Cooked Dish, which uses the best one of that kind you have.
 - **Click a debuff to cure it**: a debuff with a cure in your bag or home storage is marked. Click it to queue the cure, from the bag first. Turn it on with `ClickCures` under Hud.
 - **Compact HUD**: a bar can hide while it is full, or above a level you set, and come back as soon as the stat drops. Bars with buffs next to them can stay.
 - **Warning pulse**: a bar pulses once it drops to the warning line, before the game turns it red.
 - **Queue projection**: each bar marks where the stat will be once the actions in the queue are done.
-- **Bars while exploring**: small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, where the game hides its own. Pick the corner and the size.
+- **Bars while exploring**: small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, when the game hides its bars. Pick the corner and the size.
 - **Buff tray**: sort the buffs by time left, keep good buffs and debuffs apart, move them to another side of the bars, or fold each row into one badge. Shift-click a buff to pin it to the front and draw it larger.
 - **Layout editor**: drag each bar and the buffs where you want them and set their size. Open it with the "Edit HUD layout" button in the pause menu, or a key you set.
 - **Stat difficulty**: make each stat fall faster or slower, and rise more or less, from 0x to 5x. It applies to your character only.
@@ -50,7 +50,7 @@ Vital Signs was originally inspired by [Stats UI](https://www.nexusmods.com/surv
 - Values are read every couple of seconds, so a change can take that long to show.
 - The loss shading is an estimate from the debuffs running now. Natural drain, new debuffs and anything you eat or use are not in it.
 - Stats UI and Vital Signs only conflict in what they draw on screen. If you don't need the extra features, Stats UI works just as well.
-- Fitness Bar draws the same Fitness bar. With both installed you get two, and the Fitness hover box says to remove `FitnessBar.dll`.
+- A Fitness Bar older than 0.1.2 draws a second Fitness bar, and the Fitness hover box says to remove or update it.
 - A warning comes when a stat drops past its line while you play. Loading a save with a stat already low does not warn.
 - A buff made to last a very long time shows a large hour count in its hover box, such as `12000:00` for 500 days. The game shows buff times in hours and minutes only.
 - Multipliers changed while the game is closed apply to new buffs only. Buffs already running in a save keep the time they had when the game was saved.
@@ -64,7 +64,7 @@ Vital Signs was originally inspired by [Stats UI](https://www.nexusmods.com/surv
 - Survival Log 1.1.21671. Built and tested on this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73) 0.15.0 or newer. Its Mods screen lets you pick the food, items, furniture actions, beds and buffs for the list settings from lists. Without it, type their IDs in the config file.
-- [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.20.0 or newer. Vital Signs does not load without it. The low stat warnings are its pop-ups, settings changed on the Mod Manager's Mods screen take effect at once through it, and the colours that match the HUD style come from it.
+- [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.20.0 or newer. Vital Signs does not load without it. The low stat warnings are its pop-ups, settings changed on the Mod Manager's Mods screen take effect at once through it, and the colors that match the HUD style come from it.
 
 ## Install
 
@@ -91,11 +91,11 @@ For buff times, set the good, bad and category multipliers under Timers and Time
 
 Tested on Survival Log 1.1.21671 with BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.12.7 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
+Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.12.8 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
 
-Once a game has loaded, look for `page script sent to CoreUI1 (install 1): the stat bars show the readings`. A line ending `no stat bars on the HUD right now` means the mod could not find the stat bars.
+Once a game has loaded, look for `added to the HUD (load 1): the stat bars show the readings`. A line ending `no stat bars on the HUD right now` means the mod could not find the stat bars.
 
-Each warning writes a line such as `warning: Satiety Low at 18/100`. A line ending `the toast was not shown` means Exiled's Toolkit could not show it.
+Each warning writes a line such as `warning: Satiety Low at 18/100`. A line starting with `a warning toast was not shown` means Exiled's Toolkit could not show it.
 
 For buff times, look for `buff time hooks in`. A line starting with `could not hook buff times` means buff times cannot be changed on this game version. The HUD part still works.
 
@@ -111,6 +111,7 @@ To reach me directly, message `exiled.dev` on Discord. You can find me in the [u
 
 ## Changelog
 
+- **0.12.8**: Clearer wording in the settings and docs. In Chinese, Morale, Stamina and debuffs use the names the game shows.
 - **0.12.7**: Fixed clicks that could queue too much food or food you no longer have, and clicks that found nothing right after a save loads.
 - **0.12.6**: When a click on a stat bar has nothing to do, the log now says why.
 - **0.12.5**: Clearer wording in the settings and on screen.
@@ -122,10 +123,10 @@ To reach me directly, message `exiled.dev` on Discord. You can find me in the [u
 - **0.11.0**: The Wooden Bed and Iron Single Bed work with a click on Stamina, the bed list shows the beds you can have with their pictures, and the lists are filed under the game's categories.
 - **0.10.0**: The food to skip, the Morale routine, the Life items, the bed modes, the pinned buffs and single buff timers are picked from lists on the Mods screen. The Actions and Timers tabs are gone, single buff timers are a setting now, and the layout editor opens from the pause menu.
 - **0.9.3**: Now uses Exiled's Toolkit for its shared parts, so it needs Exiled's Toolkit 0.19.0 or newer.
-- **0.9.2**: More tests for stat difficulty. Nothing changes in play.
+- **0.9.2**: Nothing changes in play.
 - **0.9.1**: The food note in the Actions tab now says what a Satiety click eats.
 - **0.9.0**: Click a bar to eat, sleep, raise Morale or use Life items, an Actions tab to set it up, click a debuff to cure it, a compact HUD, a warning pulse, queue projection, bars while exploring, buff sorting and pinning, a layout editor and stat difficulty.
-- **0.8.0**: Trend arrows on the bars, a pulse on buffs about to end, the heaviest items in the Inventory hover box, colours that match the Toolkit's HUD style, flat or segmented bars, and colour-blind colours.
+- **0.8.0**: Trend arrows on the bars, a pulse on buffs about to end, the heaviest items in the Inventory hover box, colors that match the Toolkit's HUD style, flat or segmented bars, and color-blind colors.
 - **0.7.5**: The Mod Manager no longer says settings need a restart. They all apply right away.
 - **0.7.4**: The Timers tab shows buffs in English in an English game and lays out cleanly, and BarTooltipSize starts at 80%.
 - **0.7.3**: Hovering the multiplier chip lists each buff that changes it, with its amount.

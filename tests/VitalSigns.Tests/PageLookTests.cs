@@ -17,7 +17,7 @@ public class PageLookTests
     // ===== Look =====
 
     [Fact]
-    public void By_default_the_page_root_asks_for_the_HUD_style_colours_and_the_games_bars()
+    public void By_default_the_page_root_asks_for_the_HUD_style_colors_and_the_games_bars()
     {
         var page = PageScript.On();
 
@@ -29,7 +29,7 @@ public class PageLookTests
     }
 
     [Fact]
-    public void The_bar_look_and_colour_blind_colours_are_named_on_the_root_and_taken_off_when_turned_back()
+    public void The_bar_look_and_color_blind_colors_are_named_on_the_root_and_taken_off_when_turned_back()
     {
         var page = PageScript.On();
 
@@ -50,7 +50,7 @@ public class PageLookTests
     }
 
     [Fact]
-    public void The_stylesheet_takes_the_Toolkit_colours_only_from_a_look_that_is_not_classic()
+    public void The_stylesheet_takes_the_Toolkit_colors_only_from_a_look_that_is_not_classic()
     {
         var page = PageScript.On();
 
@@ -221,7 +221,7 @@ public class PageLookTests
 
         page.Apply(0, Readings.Data(weight: Weight, heavy: new[] { new HeavyItem("Iron bar", 4000, 2), new HeavyItem("Rope", 500, 1) }));
 
-        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Overweight 3.6 kg\nHeaviest items\nIron bar x2 4.0 kg\nRope 0.5 kg", page.Text(WeightTip));
+        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Encumbered 3.6 kg\nHeaviest items\nIron bar x2 4.0 kg\nRope 0.5 kg", page.Text(WeightTip));
     }
 
     /// <summary>The heading reads as a heading and each item is a name on the left with its weight on the right, so the weights line up.</summary>
@@ -239,13 +239,13 @@ public class PageLookTests
     }
 
     [Fact]
-    public void Past_Overweight_the_heaviest_items_follow_the_Overweight_line()
+    public void Past_Encumbered_the_heaviest_items_follow_the_Encumbered_line()
     {
         var page = PageScript.On();
 
         page.Apply(0, Readings.Data(weight: new CarryWeight(17_050, 20_000, 16_000), heavy: new[] { new HeavyItem("Iron bar", 4000, 2) }));
 
-        Assert.Equal("Carrying 17.1 / 20.0 kg\nOverweight 1.1 kg over\nHeaviest items\nIron bar x2 4.0 kg", page.Text(WeightTip));
+        Assert.Equal("Carrying 17.1 / 20.0 kg\nEncumbered 1.1 kg over\nHeaviest items\nIron bar x2 4.0 kg", page.Text(WeightTip));
     }
 
     [Fact]
@@ -265,7 +265,7 @@ public class PageLookTests
 
         page.Apply(0, Readings.Data(weight: Weight, heavy: System.Array.Empty<HeavyItem>()));
 
-        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Overweight 3.6 kg", page.Text(WeightTip));
+        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Encumbered 3.6 kg", page.Text(WeightTip));
     }
 
     // ===== Taken away =====

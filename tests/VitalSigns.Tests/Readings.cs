@@ -5,7 +5,7 @@ namespace VitalSigns.Tests;
 /// <summary>Readings as the plugin builds them, for the page tests.</summary>
 internal static class Readings
 {
-    public static readonly GameNames English = new("Well Fed", "Overweight");
+    public static readonly GameNames English = new("Well Fed", "Encumbered");
 
     public static readonly StatRatios Unscaled = new(0, 0, 0, 0);
 

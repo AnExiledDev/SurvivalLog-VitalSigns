@@ -16,7 +16,7 @@
     var HEART = '\u2764';
     // The plugin calls every two seconds; the stripe slides over that time instead of jumping.
     var STEP_SECONDS = 2;
-    // The weight turns amber this close to Overweight.
+    // The weight turns amber this close to Encumbered.
     var NEAR_OVERWEIGHT = 0.9;
     // A timer stripe turns amber when this little of the buff is left.
     var LOW_TIME = 0.15;
@@ -41,7 +41,7 @@
     // class of a tooltip each time it shows or hides it, which wiped a class of ours and showed the game's look until
     // the next call drew it again. Vue leaves attributes it does not own alone.
     var MARKS = ['data-vs-no-game-text', 'data-vs-tip', 'data-vs-timed'];
-    // The HUD style colours are taken only from a Toolkit look that is not the classic one.
+    // The HUD style colors are taken only from a Toolkit look that is not the classic one.
     var MATCH = 'html[data-vs-match][data-etk-look]:not([data-etk-look="classic"])';
     var LOOK_MARKS = ['data-vs-match', 'data-vs-cb', 'data-vs-bars'];
     var BAR_LOOKS = [null, 'flat', 'segmented'];
@@ -115,7 +115,7 @@
             save: 'Save'
         },
         zh: {
-            stats: ['饱腹', '心情', '体力', '生命'],
+            stats: ['饱腹', '心态', '精力', '生命'],
             value: function (value, max) { return '数值 ' + value + ' / ' + max; },
             gain: '增加 ',
             loss: '减少 ',
@@ -133,7 +133,7 @@
             lossFx: function (stat) { return stat + '减少'; },
             speed: '移动速度',
             satietyFood: function (food) { return food + '饱腹'; },
-            moraleFood: function (food) { return food + '心情'; },
+            moraleFood: function (food) { return food + '心态'; },
             layers: '层数',
             suppressed: function (by) { return '已被「' + by + '」压制'; },
             suppressor: '镇痛',
@@ -173,8 +173,8 @@
 
     // Under the game's look: the chip, lines and shading sit inside its bar, the tooltip blocks use its text styles.
     var CSS = [
-        // Our colours, in one place. MatchHudStyle takes them from the HUD style picked in Exiled's Toolkit (its
-        // data-etk-look and --etk-* variables, each with our colour as the fallback); the classic style keeps ours.
+        // Our colors, in one place. MatchHudStyle takes them from the HUD style picked in Exiled's Toolkit (its
+        // data-etk-look and --etk-* variables, each with our color as the fallback); the classic style keeps ours.
         ':root{--vs-panel:rgba(14,16,19,.93);--vs-edge:rgba(255,255,255,.14);--vs-text:#eee;--vs-muted:#ccc;--vs-key:#c4c9ce;--vs-faint:#b4bbc2;--vs-head:#8f98a1;' +
             '--vs-good:#a5d6a7;--vs-bad:#ff8a80;--vs-warn:#ffc107;--vs-good-head:#7bd88a;--vs-up:#2e7d51;--vs-up-edge:#4caf50;--vs-down:#a83030;' +
             '--vs-down-edge:#e05252;--vs-wfill:#81c784;--vs-radius:2.8px}',
@@ -182,7 +182,7 @@
             '--vs-muted:var(--etk-muted,#ccc);--vs-key:var(--etk-muted,#c4c9ce);--vs-faint:var(--etk-muted,#b4bbc2);--vs-head:var(--etk-accent,#8f98a1);' +
             '--vs-radius:var(--etk-radius,2.8px)}',
         MATCH + ' .status-panel .bar-mask{background:var(--etk-track,rgba(0,0,0,.5));border-color:var(--etk-edge,rgba(255,255,255,.12));border-radius:var(--etk-radius,2.8px)}',
-        // Colour blind: blue for good and orange for bad (the Okabe-Ito colours), on our parts and the game's bars and badges.
+        // Color blind: blue for good and orange for bad (the Okabe-Ito colors), on our parts and the game's bars and badges.
         'html[data-vs-cb]{--vs-good:#56b4e9;--vs-bad:#e69f00;--vs-warn:#f0e442;--vs-good-head:#56b4e9;--vs-up:#0072b2;--vs-up-edge:#56b4e9;' +
             '--vs-down:#d55e00;--vs-down-edge:#e69f00;--vs-wfill:#56b4e9}',
         'html[data-vs-cb] .status-panel .progress-fill.bar-green{background-color:rgba(0,114,178,.7)}',
@@ -337,7 +337,7 @@
         '.vs-item img{width:13px;height:13px;object-fit:contain;flex-shrink:0}',
         '.vs-item .vs-count{margin-left:auto;font-family:Consolas,monospace;font-size:10px;color:var(--vs-text)}',
         '.vs-item.vs-none{opacity:.45}',
-        // The weight sits under the bag icon. The game's button is 45px with a 1px border and centres a 20px icon, so the
+        // The weight sits under the bag icon. The game's button is 45px with a 1px border and centers a 20px icon, so the
         // icon ends 31.5px down the 43px inside; the label's line starts at 32px and ends where the weight bar starts.
         '.vs-weight{position:absolute;left:0;right:0;bottom:3px;font-size:9px;line-height:8px;text-align:center;color:#cfd3d5;pointer-events:none;font-variant-numeric:tabular-nums}',
         '.vs-weight.vs-near{color:var(--vs-warn)}',
@@ -435,7 +435,7 @@
 
     // ===== Look =====
 
-    // On the page's root, where our stylesheet reads them: the HUD style match, colour-blind colours, the bar look.
+    // On the page's root, where our stylesheet reads them: the HUD style match, color-blind colors, the bar look.
     function drawLook(look) {
         var root = document.documentElement;
         var parts = look || [1, 0, 0];
@@ -2087,7 +2087,7 @@
         if (tip) drawBlock(tip, 'vs-weight-tip', 'div', 'vs-weight-tip', weightRows(weight, data.names.overweight, data.heavy || [], isOver, isNear));
     }
 
-    // The Inventory hover box: what you carry against the most you can carry, then the room left before Overweight or
+    // The Inventory hover box: what you carry against the most you can carry, then the room left before Encumbered or
     // how far past it you are, then the heaviest items, each name with its weight on the right.
     function weightRows(weight, name, heavy, isOver, isNear) {
         var text = say();

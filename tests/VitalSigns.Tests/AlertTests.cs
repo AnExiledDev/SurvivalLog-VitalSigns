@@ -213,7 +213,7 @@ public class AlertTests
     [Fact]
     public void A_Chinese_game_gets_the_warnings_in_Chinese()
     {
-        Assert.Equal(new AlertNotice("「体力」偏低", "「体力」只剩 15/100。", false, "vitalsigns.alert.Stamina"),
+        Assert.Equal(new AlertNotice("「精力」偏低", "「精力」只剩 15/100。", false, "vitalsigns.alert.Stamina"),
             AlertText.Of(new Alert(AlertStat.Stamina, AlertLevel.Low, 15, 100), isChinese: true));
         Assert.Equal("健康低于30", AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), true).Title);
     }

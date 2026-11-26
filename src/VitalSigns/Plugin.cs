@@ -25,7 +25,7 @@ namespace VitalSigns;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.vitalsigns";
-    private const string Version = "0.12.7";
+    private const string Version = "0.12.8";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -38,13 +38,13 @@ public sealed class Plugin : BasePlugin
     // BuffDisplayType 0 to 6. The game has no names for these; they are ours, from the buffs in each.
     private static readonly (string Key, string English, string Chinese)[] Categories =
     {
-        ("Calm", "calm buffs (Tranquility, Steady Focus)", "平静类状态（如「宁静」）"),
+        ("Calm", "calm buffs (Tranquility, Steady Focus)", "平静类状态（如「宁静」、「沉着冷静」）"),
         ("FoodAndSickness", "food and sickness buffs (Satiety, sweets, poisoning, diarrhea)", "饮食与疾病类状态（如「饱腹」、甜食、中毒、腹泻）"),
-        ("Mood", "mood buffs (Vim and Vigor, Wish Fulfilled, Lonely)", "心态类状态（如「孤独」）"),
-        ("EnergyAndSleep", "energy and sleep buffs (Sweet Dreams, Sore Muscles, Energy Drink)", "精力与睡眠类状态（如「肌肉酸痛」、「功能饮料-兴奋」）"),
-        ("ExerciseAndWeather", "exercise and weather buffs (Athlete, Vigorous Exercise, Drowned Rat)", "运动与天气类状态（如「活力运动」、「暴雨潮湿」）"),
+        ("Mood", "mood buffs (Vim and Vigor, Wish Fulfilled, Lonely)", "心态类状态（如「神清气爽」、「愿望满足」、「孤独」）"),
+        ("EnergyAndSleep", "energy and sleep buffs (Sweet Dreams, Sore Muscles, Energy Drink)", "精力与睡眠类状态（如「做个好梦」、「肌肉酸痛」、「功能饮料-兴奋」）"),
+        ("ExerciseAndWeather", "exercise and weather buffs (Athlete, Vigorous Exercise, Drowned Rat)", "运动与天气类状态（如「生命在于运动」、「活力运动」、「暴雨潮湿」）"),
         ("HealthAndInjury", "health and injury buffs (Bleeding, Severely Infected, Wind Chill)", "健康与伤病类状态（如「受伤流血」、「重度感染」、「风寒」）"),
-        ("Exploration", "exploration buffs (Knuckle Down, Rest and Recovery, Fine Haul)", "探索类状态（如「休养生息」）"),
+        ("Exploration", "exploration buffs (Knuckle Down, Rest and Recovery, Fine Haul)", "探索类状态（如「短期激励」、「休养生息」、「满载而归」）"),
     };
 
     public override void Load()
@@ -102,7 +102,7 @@ public sealed class Plugin : BasePlugin
                 if (wasOn != null && wasOn != isOn) settings.Apply();
             }
 
-            if (wasOn != null && wasOn != isOn) log.Write(isOn ? "turned on" : "turned off: the HUD goes back to the game's, and every buff to its own time");
+            if (wasOn != null && wasOn != isOn) log.Write(isOn ? "turned on" : "turned off: the HUD goes back to normal, and every buff to its normal time");
 
             wasOn = isOn;
         });
@@ -143,7 +143,7 @@ public sealed class Plugin : BasePlugin
 
     /// <summary>
     /// The buff time multipliers. If the buff hooks cannot all go in, the HUD part still runs and this returns null.
-    /// The hooks go in even with the mod off: they then leave every time as the game's, and turning the mod on needs no
+    /// The hooks go in even with the mod off: they then leave every time as it is, and turning the mod on needs no
     /// restart.
     /// </summary>
     private Multipliers? StartTimers(bool isOn, System.Action<string> log)
@@ -200,8 +200,8 @@ public sealed class Plugin : BasePlugin
 
     private ConfigEntry<float> Global(string key, string english, string chinese) =>
         Config.Bind("Timers", key, (float)Limits.Default, new ConfigDescription(
-            $"Multiplies how long {english} last. 1 is the game's time, 2 doubles it, 0.5 halves it. A category or buff given its own multiplier uses that instead. Buffs already running change too.\n" +
-            $"{chinese}的持续时间乘以这个倍数。1 为游戏原本的时间，2 为两倍，0.5 为一半。设置了自己倍数的类别或状态改用自己的倍数。正在生效的状态也会随之改变。",
+            $"Multiplies how long {english} last. 1 keeps the normal time, 2 doubles it, 0.5 halves it. A category or buff given its own multiplier uses that instead. Buffs already running change too.\n" +
+            $"{chinese}的持续时间乘以这个倍数。1 为原本的时间，2 为两倍，0.5 为一半。设置了自己倍数的类别或状态改用自己的倍数。正在生效的状态也会随之改变。",
             new AcceptableValueRange<float>((float)Limits.Min, (float)Limits.Max)));
 
     private ConfigEntry<float> Category(string key, string english, string chinese) =>
@@ -286,7 +286,7 @@ public sealed class Plugin : BasePlugin
     private DisplaySettings DisplayEntries()
     {
         var weight = Bind("WeightReadout",
-            "Show the weight you carry on the Inventory button, with a bar that marks where Overweight starts.",
+            "Show the weight you carry on the Inventory button, with a bar that marks where Encumbered starts.",
             "在「背包」按钮上显示当前负重，并用横条标出「超重」的起点。");
         var stripes = Bind("TimeStripes",
             "Show a stripe under each buff that ends, shrinking as its time runs out. It turns amber in the last 15%.",
@@ -306,7 +306,7 @@ public sealed class Plugin : BasePlugin
 
         var barSize = Config.Bind("Display", "BarSize", Core.BarSize.Default, new ConfigDescription(
             "How big the Satiety, Morale, Stamina, Life and Fitness bars are drawn, in percent of the game's size, from 50 to 150. 100 is the game's size. Their hover boxes have their own size, BarTooltipSize.\n" +
-            "「饱腹」「心情」「体力」「生命」和健康条的显示大小，为游戏原尺寸的百分比，范围 50 到 150。100 为游戏原尺寸。属性条的悬停提示大小由 BarTooltipSize 单独设置。",
+            "「饱腹」「心态」「精力」「生命」和健康条的显示大小，为游戏原尺寸的百分比，范围 50 到 150。100 为游戏原尺寸。属性条的悬停提示大小由 BarTooltipSize 单独设置。",
             new AcceptableValueRange<int>(Core.BarSize.Min, Core.BarSize.Max)));
         var buffSize = Config.Bind("Display", "BuffSize", Core.BarSize.Default, new ConfigDescription(
             "How big the buffs next to the bars are drawn, in percent of the game's size, from 50 to 150. Their hover boxes grow and shrink with them. Set it to the same number as BarSize to keep the buffs in proportion to the bars. 100 is the game's size.\n" +
@@ -314,7 +314,7 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(Core.BarSize.Min, Core.BarSize.Max)));
         var tooltipSize = Config.Bind("Display", "BarTooltipSize", Core.BarSize.TooltipDefault, new ConfigDescription(
             "How big the hover boxes of the Satiety, Morale, Stamina, Life and Fitness bars are drawn, in percent of the game's size, from 50 to 150. 100 is the game's size. BarSize doesn't change it.\n" +
-            "「饱腹」「心情」「体力」「生命」和健康条悬停提示的显示大小，为游戏原尺寸的百分比，范围 50 到 150，不受 BarSize 影响。100 为游戏原尺寸。",
+            "「饱腹」「心态」「精力」「生命」和健康条悬停提示的显示大小，为游戏原尺寸的百分比，范围 50 到 150，不受 BarSize 影响。100 为游戏原尺寸。",
             new AcceptableValueRange<int>(Core.BarSize.Min, Core.BarSize.Max)));
 
         var heavyItems = Config.Bind("Display", "HeaviestItems", Heaviest.Default, new ConfigDescription(
@@ -325,14 +325,14 @@ public sealed class Plugin : BasePlugin
             "Show an arrow on each stat bar when the stat has risen or fallen over the last game hour.",
             "属性在过去一小时（游戏时间）内上升或下降时，在属性条上显示箭头。");
         var matchHud = Bind("MatchHudStyle",
-            "Draw the hover boxes, the multiplier chips and the bar frames in the colours of the HUD style chosen in Exiled's Toolkit (HudStyle). With the classic style they keep the colours Vital Signs uses.",
+            "Draw the hover boxes, the multiplier chips and the bar frames in the colors of the HUD style chosen in Exiled's Toolkit (HudStyle). With the classic style they keep the colors Vital Signs uses.",
             "按照 Exiled's Toolkit 中选择的界面风格（HudStyle）的配色绘制悬停提示、倍率标签和属性条边框。使用经典风格时，保持 Vital Signs 的配色。");
         var barLook = Config.Bind("Display", "BarLook", BarLook.Game, new ConfigDescription(
             "How the stat bars are drawn. Game: the game's look. Flat: no frame or shadow. Segmented: split into tenths, so you can read the level at a glance.\n" +
             "属性条的样式。Game：游戏原本的样式。Flat：无边框、无阴影。Segmented：分成十格，一眼就能看出数值。",
             new AcceptableValueList<string>(BarLook.Choices)));
         var colourBlind = Config.Bind("Display", "ColourBlind", false, new ConfigDescription(
-            "Use colours that stay apart for red-green colour blindness: blue in place of green and orange in place of red, on the bars, the buffs, the multiplier chips and the hover boxes.\n" +
+            "Use colors that are easy to tell apart with red-green color blindness: blue in place of green and orange in place of red, on the bars, the buffs, the multiplier chips and the hover boxes.\n" +
             "使用红绿色盲也能分辨的配色：在属性条、状态、倍率标签和悬停提示中，用蓝色代替绿色，用橙色代替红色。"));
 
         var endingPulse = Config.Bind("Alerts", "BuffEndingPulse", true, new ConfigDescription(
@@ -394,8 +394,8 @@ public sealed class Plugin : BasePlugin
             "状态显示在属性条的哪一侧。Left 为游戏原本的位置。Right、Above、Below 分别移到右侧、上方、下方。",
             new AcceptableValueList<string>(HudChoices.Trays)));
         var explore = Config.Bind("Hud", "ExploreBars", HudChoices.CornerTopRight, new ConfigDescription(
-            "Show small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, where the game hides its own. Off hides them.\n" +
-            "外出探索时（游戏会隐藏属性条），在屏幕一角显示小号的「饱腹」「心情」「体力」「生命」条。Off 为不显示。",
+            "Show small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, when the game hides its bars. Off hides them.\n" +
+            "外出探索时（游戏会隐藏属性条），在屏幕一角显示小号的「饱腹」「心态」「精力」「生命」条。Off 为不显示。",
             new AcceptableValueList<string>(HudChoices.Corners)));
         var exploreSize = Config.Bind("Hud", "ExploreBarsSize", 100, new ConfigDescription(
             "How big the bars shown while you explore are drawn, in percent, from 50 to 150.\n" +
@@ -406,7 +406,7 @@ public sealed class Plugin : BasePlugin
             "在属性条上标出行动队列全部完成后属性会到达的位置。"));
         var clickBars = Config.Bind("Hud", "ClickBars", false, new ConfigDescription(
             "Click a stat bar to queue what raises it: eat, do something for Morale, sleep in the best bed, or use a Life item. What each click does is set in the Actions section.\n" +
-            "点击属性条，把提升它的行动加入队列：吃东西、做提升心情的事、在最好的床上睡觉，或使用恢复生命的物品。每次点击做什么，在 Actions 部分设置。"));
+            "点击属性条，把提升它的行动加入队列：吃东西、做提升心态的事、在最好的床上睡觉，或使用恢复生命的物品。每次点击做什么，在 Actions 部分设置。"));
         var cures = Config.Bind("Hud", "ClickCures", false, new ConfigDescription(
             "Click a debuff to queue its cure: one in the bag first, then one in the home storage. A debuff with a cure at hand is marked.\n" +
             "点击负面状态，把治疗它的物品加入队列：先用背包里的，再用家中储物里的。身边有治疗物品的负面状态会有标记。"));
@@ -421,8 +421,8 @@ public sealed class Plugin : BasePlugin
     private ActSettings ActEntries()
     {
         var satiety = Click("ClickSatiety", "Satiety", "饱腹", "eats food that raises it, as FoodGoal says", "吃能提升它的食物，按 FoodGoal 的设置");
-        var morale = Click("ClickMorale", "Morale", "心情", "does something that raises it, as MoraleMode says", "做能提升它的事，按 MoraleMode 的设置");
-        var stamina = Click("ClickStamina", "Stamina", "体力", "rests in the best bed at home, as BedModes says", "在家中最好的床上休息，按 BedModes 的设置");
+        var morale = Click("ClickMorale", "Morale", "心态", "does something that raises it, as MoraleMode says", "做能提升它的事，按 MoraleMode 的设置");
+        var stamina = Click("ClickStamina", "Stamina", "精力", "rests in the best bed at home, as BedModes says", "在家中最好的床上休息，按 BedModes 的设置");
         var life = Click("ClickLife", "Life", "生命", "uses the items in LifeItems", "使用 LifeItems 中的物品");
         var useHome = Flag("UseHomeStorage", true,
             "Let clicks use items from the home storage too while you are at home, not only the bag.",
@@ -434,8 +434,8 @@ public sealed class Plugin : BasePlugin
             "Say in a toast what a click queued, or why it queued nothing.",
             "用提示说明点击加入了什么，或为什么没有加入。");
         var foodGoal = Choice("FoodGoal", FoodPlan.GoalMax, FoodPlan.Goals,
-            "How much a click on Satiety eats. Max: up to the maximum. WellFed: up to Well Fed. AboveWellFed: FoodAbovePercent past Well Fed. Food that would go past the maximum is never eaten.",
-            "点击「饱腹」吃到多少。Max：吃到上限。WellFed：吃到「饱腹富余」。AboveWellFed：比「饱腹富余」再多吃 FoodAbovePercent。会超出上限的食物不会吃。");
+            "How much a click on Satiety eats. Max: up to the maximum. WellFed: up to Well Fed. AboveWellFed: eats past Well Fed by the percent set in FoodAbovePercent. Food that would go past the maximum is never eaten.",
+            "点击「饱腹」吃到多少。Max：吃到上限。WellFed：吃到「饱腹富余」。AboveWellFed：比「饱腹富余」再多吃 FoodAbovePercent 设定的百分比。会超出上限的食物不会吃。");
         var foodAbove = Whole("FoodAbovePercent", FoodPlan.DefaultAbove, FoodPlan.MinAbove, FoodPlan.MaxAbove,
             "With FoodGoal on AboveWellFed, how far past Well Fed a click eats, in percent of the maximum, from 0 to 100.",
             "FoodGoal 为 AboveWellFed 时，比「饱腹富余」再多吃多少，为上限的百分比，范围 0 到 100。");
@@ -447,27 +447,27 @@ public sealed class Plugin : BasePlugin
             "点击时不吃的食物，用逗号分隔（如 i1203,g1002）。填写 i 加物品编号表示一种食物，或 g 加食物种类表示这一类全部。");
         var foodAvoid = Flag("FoodAvoidMoraleLoss", false,
             "Leave out food that lowers Morale.",
-            "不吃会降低心情的食物。");
+            "不吃会降低心态的食物。");
         var bedModes = Config.Bind("Actions", "BedModes", "", new ConfigDescription(
             "How a click on Stamina uses each bed type, as type:mode split by commas (20001:Sleep). Auto naps when NapBelow percent or less of your Stamina is missing, and sleeps otherwise. Sleep always sleeps and Nap always naps. Skip never uses that bed. A bed type that isn't listed is on Auto.\n" +
-            "点击「体力」时如何使用每种床，格式为 类型:方式，用逗号分隔（如 20001:Sleep）。Auto：体力只缺 NapBelow 百分比或更少时小睡，否则睡觉。Sleep 总是睡觉，Nap 总是小睡。Skip 不用这种床。未列出的床为 Auto。",
+            "点击「精力」时如何使用每种床，格式为 类型:方式，用逗号分隔（如 20001:Sleep）。Auto：精力只缺 NapBelow 百分比或更少时小睡，否则睡觉。Sleep 总是睡觉，Nap 总是小睡。Skip 不用这种床。未列出的床为 Auto。",
             null, ListTag, "ModManager.EntryChoices=" + string.Join("|", SleepPlan.Modes), "ModManager.ChoiceZh=Auto=自动", "ModManager.ChoiceZh=Sleep=睡觉",
             "ModManager.ChoiceZh=Nap=小睡", "ModManager.ChoiceZh=Skip=不用"));
         var napBelow = Whole("NapBelow", SleepPlan.DefaultNapBelow, SleepPlan.MinNapBelow, SleepPlan.MaxNapBelow,
             "With a bed on Auto, a click naps when this much Stamina or less is missing, and sleeps when more is missing. In percent of the maximum, from 0 to 100.",
-            "床为 Auto 时，缺少的体力不超过上限的这个百分比就小睡，否则睡觉，范围 0 到 100。");
+            "床为 Auto 时，缺少的精力不超过上限的这个百分比就小睡，否则睡觉，范围 0 到 100。");
         var moraleMode = Choice("MoraleMode", MoralePlan.ModeBest, MoralePlan.Modes,
             "What a click on Morale queues. Best: one action. Actions that also raise another stat come first, then the one with the biggest gain. Clicking again while it is queued picks the next one. Routine: every action in MoraleRoutine that can be done now, in order.",
-            "点击「心情」加入什么。Best：一个行动，优先选同时提升其他属性的，其次是提升最多的。已在队列中时再点一次会选下一个。Routine：按顺序加入 MoraleRoutine 中现在能做的全部行动。");
+            "点击「心态」加入什么。Best：一个行动，优先选同时提升其他属性的，其次是提升最多的。已在队列中时再点一次会选下一个。Routine：按顺序加入 MoraleRoutine 中现在能做的全部行动。");
         var routine = Keys("MoraleRoutine",
             "Your Morale routine, in order, split by commas (f12,i1203,g3). Write f and a furniture action id, i and an item id, or g and an item kind to use the item of that kind you have that gives the most Morale.",
-            "你的心情日常安排，按顺序，用逗号分隔（如 f12,i1203,g3）。填写 f 加家具行动编号、i 加物品编号，或 g 加物品种类，表示使用你拥有的这一类中提升心情最多的一个。");
+            "你的心态日常安排，按顺序，用逗号分隔（如 f12,i1203,g3）。填写 f 加家具行动编号、i 加物品编号，或 g 加物品种类，表示使用你拥有的这一类中提升心态最多的一个。");
         var moraleItems = Flag("MoraleItems", false,
             "Let Best use items that raise Morale too, not only furniture.",
-            "Best 也可以使用提升心情的物品，而不只是家具。");
+            "Best 也可以使用提升心态的物品，而不只是家具。");
         var avoidLife = Flag("AvoidLifeLoss", true,
             "Leave out Morale actions and food that cost Life.",
-            "不做会减少生命的心情行动，也不吃会减少生命的食物。");
+            "不做会减少生命的心态行动，也不吃会减少生命的食物。");
         var lifeItems = Keys("LifeItems",
             "The items a click on Life uses, in order, split by commas (i1203,g900). Write i and an item id, or g and an item kind to use every item of that kind you have, the one that restores the most Life first. Empty: any item that restores Life, the one that restores the least first.",
             "点击「生命」时使用的物品，按顺序，用逗号分隔（如 i1203,g900）。填写 i 加物品编号，或 g 加物品种类表示你拥有的这一类全部，恢复生命多的先用。留空为使用任何恢复生命的物品，恢复少的先用。");
@@ -511,7 +511,7 @@ public sealed class Plugin : BasePlugin
 
     private DifficultySettings DifficultyEntries()
     {
-        var stats = new[] { ("Satiety", "饱腹"), ("Morale", "心情"), ("Stamina", "体力"), ("Life", "生命") };
+        var stats = new[] { ("Satiety", "饱腹"), ("Morale", "心态"), ("Stamina", "精力"), ("Life", "生命") };
         var drain = stats.Select(s => Bind(s.Item1 + "Drain", "every loss of " + s.Item1, $"「{s.Item2}」的每次减少",
             "2 makes it fall twice as fast, 0 stops it falling", "2 为减少速度翻倍，0 为不再减少")).ToArray();
         var gain = stats.Select(s => Bind(s.Item1 + "Gain", "every gain of " + s.Item1, $"「{s.Item2}」的每次增加",
@@ -529,15 +529,15 @@ public sealed class Plugin : BasePlugin
     private AlertSettings AlertEntries()
     {
         var satiety = Stat("Satiety", "饱腹");
-        var morale = Stat("Morale", "心情");
-        var stamina = Stat("Stamina", "体力");
+        var morale = Stat("Morale", "心态");
+        var stamina = Stat("Stamina", "精力");
         var life = Stat("Life", "生命");
         var fitness = Config.Bind("Alerts", "Fitness", true, new ConfigDescription(
             "Show a warning when Fitness drops below 40, close to Weakened, and again below 30, where you become Weakened.\n" +
             "健康降到40以下（接近「亚健康」）时提醒，降到30以下（陷入「亚健康」）时再次提醒。"));
         var lowAt = Config.Bind("Alerts", "LowAt", AlertOptions.DefaultLowAt, new ConfigDescription(
             "How low Satiety, Morale, Stamina or Life gets before it warns, in percent of the stat's maximum, from 5 to 90. 20 is where the game turns the bar red. After a warning, the stat has to climb 5 above this before it warns again.\n" +
-            "「饱腹」「心情」「体力」或「生命」降到多少时提醒，为该属性上限的百分比，范围 5 到 90。20 是游戏把属性条变红的位置。提醒过后，属性要回升到比这个值高 5 以上才会再次提醒。",
+            "「饱腹」「心态」「精力」或「生命」降到多少时提醒，为该属性上限的百分比，范围 5 到 90。20 是游戏把属性条变红的位置。提醒过后，属性要回升到比这个值高 5 以上才会再次提醒。",
             new AcceptableValueRange<int>(AlertOptions.MinLowAt, AlertOptions.MaxLowAt)));
 
         return new AlertSettings(satiety, morale, stamina, life, fitness, lowAt);

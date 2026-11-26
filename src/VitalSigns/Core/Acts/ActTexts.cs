@@ -61,7 +61,7 @@ public static class ActTexts
             ActWhy.AtGoal => isChinese ? "已达到目标" : "already at your goal",
             ActWhy.NoFood => isChinese ? "身边没有可吃的食物" : "no food at hand",
             ActWhy.TooBig => isChinese ? "现有食物都会超出上限" : "all the food at hand would go past the maximum",
-            ActWhy.NoMorale => isChinese ? "现在没有能提升心情的行动" : "nothing at hand raises Morale now",
+            ActWhy.NoMorale => isChinese ? "现在没有能提升心态的行动" : "nothing at hand raises Morale now",
             ActWhy.RoutineEmpty => isChinese ? "请先在 Vital Signs 的 MoraleRoutine 设置中安排日常" : "set up a routine in the Vital Signs MoraleRoutine setting first",
             ActWhy.RoutineNotReady => isChinese ? "日常安排中的行动现在都不可用" : "nothing in your routine can be done now",
             ActWhy.NoBed => isChinese ? "家中没有可用的床" : "no bed at home to use",
@@ -107,14 +107,14 @@ public static class ActTexts
     /// <summary>Why a furniture action can't be done while the player is out exploring.</summary>
     public static string Away(bool isChinese) => isChinese ? "不在家中" : "not at home";
 
-    /// <summary>Why a furniture action or item the player chose is greyed out: the base has none.</summary>
+    /// <summary>Why a furniture action or item the player chose is grayed out: the base has none.</summary>
     public static string Missing(bool isChinese) => isChinese ? "家中没有" : "none at home";
 
     public static string StatName(int stat, bool isChinese) => stat switch
     {
         0 => isChinese ? "饱腹" : "Satiety",
-        1 => isChinese ? "心情" : "Morale",
-        2 => isChinese ? "体力" : "Stamina",
+        1 => isChinese ? "心态" : "Morale",
+        2 => isChinese ? "精力" : "Stamina",
         3 => isChinese ? "生命" : "Life",
         _ => "",
     };

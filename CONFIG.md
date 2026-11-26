@@ -15,7 +15,7 @@ With Mod Manager 0.15.0 or newer, the list settings (`FavouriteBuffs`, `FoodSkip
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `FitnessBar` | `true` | Shows a Fitness bar under the Life bar, with a hover box that says what Fitness does and how close you are to Weakened. |
-| `WeightReadout` | `true` | Shows the weight you carry on the Inventory button, with a bar that marks where Overweight starts. |
+| `WeightReadout` | `true` | Shows the weight you carry on the Inventory button, with a bar that marks where Encumbered starts. |
 | `TimeStripes` | `true` | Shows a stripe under each buff that ends, shrinking as its time runs out. It turns amber in the last 15%. |
 | `ExtendedTooltips` | `true` | Adds details to the stat and buff hover boxes: effect values, time left, layers, scaled gains and losses, food modifiers and the losses still to come. The multipliers and loss shading on the bars stay either way. |
 | `StatTooltipGameText` | `true` | Keeps the game's description at the bottom of the stat hover boxes. Only applies when `ExtendedTooltips` is on. |
@@ -23,10 +23,10 @@ With Mod Manager 0.15.0 or newer, the list settings (`FavouriteBuffs`, `FoodSkip
 | `BarTooltipSize` | `80` | How big the hover boxes of the Satiety, Morale, Stamina, Life and Fitness bars are drawn, in percent of the game's size, from 50 to 150. `100` is the game's size. `BarSize` doesn't change it. |
 | `BuffSize` | `80` | How big the buffs next to the bars are drawn, in percent of the game's size, from 50 to 150. Their hover boxes grow and shrink with them. Set it to the same number as `BarSize` to keep the buffs in proportion to the bars. `100` is the game's size. |
 | `HeaviestItems` | `5` | How many of the heaviest items in your bag the Inventory button's hover box lists, from 0 to 10, with their weight. Stacks of the same item count as one. `0` lists none. Only applies when `WeightReadout` is on. |
-| `TrendArrows` | `true` | Shows an arrow by each stat's value when the stat rose or fell over the last game hour. An arrow shows once ten game minutes have been seen. |
-| `MatchHudStyle` | `true` | Draws the hover boxes, the multiplier chips and the bar frames in the colours of the HUD style chosen in Exiled's Toolkit (`HudStyle`). With the classic style they keep the colours Vital Signs uses. |
+| `TrendArrows` | `true` | Shows an arrow by each stat's value when the stat rose or fell over the last game hour. An arrow shows after ten game minutes. |
+| `MatchHudStyle` | `true` | Draws the hover boxes, the multiplier chips and the bar frames in the colors of the HUD style chosen in Exiled's Toolkit (`HudStyle`). With the classic style they keep the colors Vital Signs uses. |
 | `BarLook` | `Game` | How the stat bars are drawn. `Game`: the game's look. `Flat`: no frame or shadow. `Segmented`: split into tenths. |
-| `ColourBlind` | `false` | Uses colours that stay apart for red-green colour blindness: blue in place of green and orange in place of red, on the bars, the buffs, the multiplier chips and the hover boxes. |
+| `ColourBlind` | `false` | Uses colors that are easy to tell apart with red-green color blindness: blue in place of green and orange in place of red, on the bars, the buffs, the multiplier chips and the hover boxes. |
 | `CuresInTooltips` | `true` | Lists the items that cure or suppress a debuff in its hover box, with how many of each you have. Only applies when `ExtendedTooltips` is on. |
 
 ## Alerts
@@ -60,7 +60,7 @@ A warning pops up once when a stat drops past its line, and again only after the
 | `CollapseBuffs` | `false` | Folds each row's buffs into one badge with their count. Hover over it to see them all. Pinned buffs are not folded in. |
 | `Layout` | empty | Where each bar sits and how big it is, as the layout editor saves it. Empty keeps the bars where the game puts them. |
 | `BuffTray` | `Left` | Which side of the bars the buffs sit on. `Left` is where the game puts them. `Right`, `Above` and `Below` move them. |
-| `ExploreBars` | `TopRight` | Shows small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, where the game hides its own: `TopLeft`, `TopRight`, `BottomLeft` or `BottomRight`. `Off` hides them. |
+| `ExploreBars` | `TopRight` | Shows small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, when the game hides its bars: `TopLeft`, `TopRight`, `BottomLeft` or `BottomRight`. `Off` hides them. |
 | `ExploreBarsSize` | `100` | How big the bars shown while you explore are drawn, in percent, from 50 to 150. |
 | `QueueProjection` | `true` | Marks on each bar where the stat will be once the actions in the queue are done. |
 | `ClickBars` | `false` | A click on a stat bar queues what raises it. What each click does is set under Actions. |
@@ -86,7 +86,7 @@ A click adds the same actions you could queue by hand. Furniture and beds come f
 | `UseHomeStorage` | `true` | Lets clicks use items from the home storage too while you are at home, not only the bag. |
 | `AddToQueue` | `true` | Adds a click's actions after the ones already queued. `false`: they replace the queue, unless what you are doing now can't be stopped. Then they still go after it. |
 | `Toasts` | `true` | Says in a toast what a click queued, or why it queued nothing. |
-| `FoodGoal` | `Max` | How much a click on Satiety eats. `Max`: up to the maximum. `WellFed`: up to Well Fed. `AboveWellFed`: `FoodAbovePercent` past Well Fed. Food that would go past the maximum is never eaten. |
+| `FoodGoal` | `Max` | How much a click on Satiety eats. `Max`: up to the maximum. `WellFed`: up to Well Fed. `AboveWellFed`: eats past Well Fed by the percent set in `FoodAbovePercent`. Food that would go past the maximum is never eaten. |
 | `FoodAbovePercent` | `10` | With `FoodGoal` on `AboveWellFed`, how far past Well Fed a click eats, in percent of the maximum, from 0 to 100. |
 | `FoodMostItems` | `4` | The most food one click on Satiety eats, from 1 to 10. |
 | `FoodSkip` | empty | Food a click never eats, split by commas, such as `i1203,g1002`. Write `i` and an item ID for one food, or `g` and a food kind for every food of that kind. |
@@ -117,7 +117,7 @@ Each multiplier goes from `0` to `5`. `1` changes nothing. It counts every chang
 
 ## Timers
 
-A multiplier changes how long a buff lasts: `1` is the game's time, `2` makes it last twice as long, `0.5` half as long. Every multiplier goes from `0.1` to `100`. Change them on the Mods screen, or in the file while the game is closed. Changes made on the Mods screen take effect at once, on buffs already running too.
+A multiplier changes how long a buff lasts: `1` keeps the normal time, `2` makes it last twice as long, `0.5` half as long. Every multiplier goes from `0.1` to `100`. Change them on the Mods screen, or in the file while the game is closed. Changes made on the Mods screen take effect at once, on buffs already running too.
 
 Each buff uses the most specific multiplier it has: its own multiplier first, then its category's, then the good or bad one. Only buffs you can see on your character and that have a timer are changed. Hidden buffs and buffs that last until something removes them keep their normal time.
 
@@ -143,6 +143,6 @@ Each setting replaces `GlobalGood` and `GlobalBad` for the buffs in that categor
 
 ## Single buffs
 
-A buff's own multiplier, set in `Buffs` under Timers, replaces every other one for that buff. On the Mods screen, add a buff from the picker, which lists every buff with a timer and how long it lasts, then step its multiplier. A value outside `0.1` to `100` is moved to the nearest end, and an entry that is not a buff ID and a number is skipped.
+A buff's own multiplier, set in `Buffs` under Timers, replaces every other one for that buff. On the Mods screen, add a buff from the picker, which lists every buff with a timer and how long it lasts, then set its multiplier. A value outside `0.1` to `100` is moved to the nearest end, and an entry that is not a buff ID and a number is skipped.
 
 Earlier versions kept these in `BepInEx\config\VitalSigns.Timers.json`. The first start of 0.10.0 moves them into `Buffs` and renames the file to `VitalSigns.Timers.json.old`.

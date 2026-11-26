@@ -25,7 +25,7 @@ public class PickerLinesTests
         var (en, zh) = PickerLines.Delta(new StatDelta(20, -5.5, 0, 0.01));
 
         Assert.Equal("Satiety +20, Morale -5.5", en);
-        Assert.Equal("饱腹 +20，心情 -5.5", zh);
+        Assert.Equal("饱腹 +20，心态 -5.5", zh);
     }
 
     [Theory]

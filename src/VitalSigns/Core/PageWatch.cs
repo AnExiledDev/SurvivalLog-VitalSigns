@@ -97,12 +97,12 @@ public sealed class PageWatch
         {
             _nextInstallAt = now + InstallRetrySeconds;
 
-            return LogOnce("install: " + answer, $"sending the page script failed, trying again every {InstallRetrySeconds:0}s: {Describe(answer)}");
+            return LogOnce("install: " + answer, $"could not add Vital Signs to the HUD, trying again every {InstallRetrySeconds:0}s: {Describe(answer)}");
         }
 
         _loggedAnswers.Add(answer);
 
-        return _installs <= MostInstallsLogged ? $"page script sent to CoreUI1 (install {_installs}): {Describe(answer)}" : null;
+        return _installs <= MostInstallsLogged ? $"added to the HUD (load {_installs}): {Describe(answer)}" : null;
     }
 
     private string? LogOnce(string key, string line) =>

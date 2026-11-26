@@ -411,7 +411,7 @@ public class PageScriptTests
         page.Apply(0, Readings.Data(weight: new CarryWeight(12_340, 20_000, 16_000)));
 
         Assert.Equal("12.4", page.Text("childWith(page.bag, 'vs-weight').textContent"));
-        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Overweight 3.6 kg", page.Text(WeightTip));
+        Assert.Equal("Carrying 12.4 / 20.0 kg\nRoom before Encumbered 3.6 kg", page.Text(WeightTip));
         Assert.False(page.Is("childWith(page.phone, 'vs-weight')"));
         Assert.False(page.Is("childWith(page.bag, 'vs-weight').classList.contains('vs-near')"));
         Assert.False(page.Is($"{WeightRows}[1].classList.contains('vs-warn')"));
@@ -429,14 +429,14 @@ public class PageScriptTests
         Assert.True(page.Is($"{WeightRows}[0].classList.contains('vs-kv') && {WeightRows}[1].classList.contains('vs-kv')"));
         Assert.Equal("Carrying", page.Text($"childWith({WeightRows}[0], 'vs-k').textContent"));
         Assert.Equal("12.4 / 20.0 kg", page.Text($"childWith({WeightRows}[0], 'vs-v').textContent"));
-        Assert.Equal("Room before Overweight", page.Text($"childWith({WeightRows}[1], 'vs-k').textContent"));
+        Assert.Equal("Room before Encumbered", page.Text($"childWith({WeightRows}[1], 'vs-k').textContent"));
         Assert.Equal("3.6 kg", page.Text($"childWith({WeightRows}[1], 'vs-v').textContent"));
     }
 
     [Theory]
     [InlineData(14_400, "vs-near")]
     [InlineData(16_001, "vs-over")]
-    public void The_weight_turns_amber_near_Overweight_and_red_past_it(int carried, string state)
+    public void The_weight_turns_amber_near_Encumbered_and_red_past_it(int carried, string state)
     {
         var page = PageScript.On();
 
@@ -446,30 +446,30 @@ public class PageScriptTests
     }
 
     [Fact]
-    public void Close_to_Overweight_the_room_left_turns_amber()
+    public void Close_to_Encumbered_the_room_left_turns_amber()
     {
         var page = PageScript.On();
 
         page.Apply(0, Readings.Data(weight: new CarryWeight(14_400, 20_000, 16_000)));
 
-        Assert.Equal("Carrying 14.4 / 20.0 kg\nRoom before Overweight 1.6 kg", page.Text(WeightTip));
+        Assert.Equal("Carrying 14.4 / 20.0 kg\nRoom before Encumbered 1.6 kg", page.Text(WeightTip));
         Assert.True(page.Is($"{WeightRows}[1].classList.contains('vs-warn')"));
     }
 
-    /// <summary>Past the line the room left is gone and an Overweight line in red says by how much.</summary>
+    /// <summary>Past the line the room left is gone and an Encumbered line in red says by how much.</summary>
     [Fact]
-    public void Past_Overweight_the_hover_box_says_by_how_much_in_place_of_the_room_left()
+    public void Past_Encumbered_the_hover_box_says_by_how_much_in_place_of_the_room_left()
     {
         var page = PageScript.On();
 
         page.Apply(0, Readings.Data(weight: new CarryWeight(17_050, 20_000, 16_000)));
 
-        Assert.Equal("Carrying 17.1 / 20.0 kg\nOverweight 1.1 kg over", page.Text(WeightTip));
+        Assert.Equal("Carrying 17.1 / 20.0 kg\nEncumbered 1.1 kg over", page.Text(WeightTip));
         Assert.True(page.Is($"{WeightRows}[1].classList.contains('vs-bad')"));
     }
 
     [Fact]
-    public void A_bag_with_no_Overweight_line_shows_only_what_is_carried()
+    public void A_bag_with_no_Encumbered_line_shows_only_what_is_carried()
     {
         var page = PageScript.On();
 
@@ -490,7 +490,7 @@ public class PageScriptTests
     }
 
     [Fact]
-    public void Past_Overweight_a_Chinese_game_says_by_how_much()
+    public void Past_Encumbered_a_Chinese_game_says_by_how_much()
     {
         var page = PageScript.On("{bagName:'背包'}");
 
@@ -500,7 +500,7 @@ public class PageScriptTests
     }
 
     /// <summary>
-    /// The game's bag button (CoreUI1 .icon-sq) is 45px with a 1px border and centres its 20px icon (.icon-svg, 1em of
+    /// The game's bag button (CoreUI1 .icon-sq) is 45px with a 1px border and centers its 20px icon (.icon-svg, 1em of
     /// the button's 20px) in the 43px inside, so the icon ends 31.5px down. The weight must sit below that and above the
     /// weight bar, or it covers the icon. The game scales its whole page with one zoom, so this holds at every UI size.
     /// </summary>
@@ -881,7 +881,7 @@ public class PageScriptTests
     }
 
     [Fact]
-    public void The_weight_bar_fills_to_the_load_with_a_gap_at_Overweight()
+    public void The_weight_bar_fills_to_the_load_with_a_gap_at_Encumbered()
     {
         var page = PageScript.On();
 

@@ -252,7 +252,7 @@ internal sealed class VsPage
         if (_isWeightLogged || vitals?.Weight is not { } weight) return;
 
         _isWeightLogged = true;
-        _log($"Carry weight as the game keeps it: carried {weight.Carried}, max {weight.Max}, overweight above {weight.Overweight}");
+        _log($"Carry weight as the game keeps it: carried {weight.Carried}, max {weight.Max}, Encumbered above {weight.Overweight}");
     }
 
     /// <summary>Read on first need: most launches send it once, and some never reach a page that wants it.</summary>

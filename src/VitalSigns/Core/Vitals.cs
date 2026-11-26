@@ -15,7 +15,7 @@ public readonly record struct StatRatios(double Gain, double Loss, double Natura
 /// </summary>
 public readonly record struct BuffTime(int ConfigId, int EndsAt, int Duration, int Layers = 1, bool IsSuppressed = false);
 
-/// <summary>What the player carries, the most they can carry, and the weight above which they are Overweight, in grams.</summary>
+/// <summary>What the player carries, the most they can carry, and the weight above which they are Encumbered, in grams.</summary>
 public readonly record struct CarryWeight(int Carried, int Max, int Overweight);
 
 /// <summary>Satiety reaching From gives Well Fed; dropping below Until takes it away. Max is the Satiety bar's maximum.</summary>
@@ -58,7 +58,7 @@ public readonly record struct GainSource(string Name, double Ratio);
 /// <summary>
 /// Which parts the player turned on in the config, and how big the stat bars, their buffs and the bars' hover boxes are
 /// drawn (percent). HeavyItems is how many of the heaviest items the Inventory button's hover box lists (0 none).
-/// Trends draws the rising and falling arrows. MatchHud takes the colours of Exiled's Toolkit's HUD style, BarLook is
+/// Trends draws the rising and falling arrows. MatchHud takes the colors of Exiled's Toolkit's HUD style, BarLook is
 /// one of BarLook.Choices, ColourBlind swaps green and red for blue and orange. A good buff pulses when EndingMinutes
 /// of game time or less is left, with EndingPulse on; EndingDebuffs makes debuffs pulse too.
 /// </summary>

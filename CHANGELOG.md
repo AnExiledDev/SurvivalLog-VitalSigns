@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.8
+
+- In Chinese, the Morale and Stamina stats and the debuffs use the names the game shows.
+- The settings and docs call the carry limit Encumbered, the name the game shows.
+- Clearer wording in the settings and docs.
+- Made for Survival Log 1.1.21671.
+
 ## 0.12.7
 
 - Fixed: with `AddToQueue` off, a click while you are doing something that can't be stopped now counts what is already queued. Before, a click on Satiety could queue too much food.
@@ -21,7 +28,7 @@
 ## 0.12.4
 
 - Fixed: the weight on the Inventory button no longer covers the bag icon. It now sits under the icon.
-- The Inventory button's hover box is easier to read. The first line shows what you carry and the most you can carry. The next line shows how much room you have before Overweight, or how far over you are once you pass it. The heaviest items are listed below with their weights lined up on the right.
+- The Inventory button's hover box is easier to read. The first line shows what you carry and the most you can carry. The next line shows how much room you have before Encumbered, or how far over you are once you pass it. The heaviest items are listed below with their weights lined up on the right.
 - Made for Survival Log 1.1.20719.
 
 ## 0.12.3
@@ -50,7 +57,7 @@
 ## 0.11.0
 
 - The Wooden Bed and the Iron Single Bed now work with a click on Stamina. Before, Vital Signs only knew the plain bed's Sleep and Nap, so it never used these two, the best beds in the game.
-- The bed list on the Mods screen shows the beds you can have: the ones in your base, the Wooden Bed and the Iron Single Bed, each with its own picture and what its sleep and nap restore. The beds from places you only visit, and the sofas, are gone from it.
+- The bed list on the Mods screen shows the beds you can have: the ones at home, the Wooden Bed and the Iron Single Bed, each with its own picture and what its sleep and nap restore. The beds from places you only visit, and the sofas, are gone from it.
 - The lists on the Mods screen are filed under the game's categories: Meds, Books, Household and the rest, and food under Staple Food, Meat, Fruit and its other kinds. Morale actions show the furniture's picture.
 - The buff lists are filed by kind (Food and sickness, Mood, Health and injury and the rest). Buffs a talent gives show the talent's picture, on their own Talents shelf, a buff named after an item (Bandage, Painkillers) shows the item's picture, and buffs that share a name show their id.
 - LifeItems is a plain list like the others. Left empty it uses any item that restores Life, smallest first, and the Mods screen says so instead of listing all of them.
@@ -59,7 +66,7 @@
 ## 0.10.0
 
 - The list settings are picked from lists on the Mods screen, with Mod Manager 0.15.0 or newer: FoodSkip, MoraleRoutine and LifeItems from the game's items and furniture actions, BedModes from its beds with Auto, Sleep, Nap or Skip on each, and FavouriteBuffs from its buffs. Each entry shows its picture and name, and the picker says what it gives.
-- Single buff timers are a setting now, Buffs under Timers, picked from every buff with a timer and stepped on the Mods screen. The ones set in VitalSigns.Timers.json move into it on the first start, and the file is kept as VitalSigns.Timers.json.old.
+- Single buff timers are a setting now, Buffs under Timers, picked from every buff with a timer and set on the Mods screen. The ones set in VitalSigns.Timers.json move into it on the first start, and the file is kept as VitalSigns.Timers.json.old.
 - The Actions and Timers tabs are gone. Their settings are all on the Mods screen.
 - The Edit HUD layout button is in the pause menu now. It closes the menu and opens the layout editor.
 - LifeItems set to none uses no items. Left blank, it still uses every item that restores Life, smallest first.
@@ -72,7 +79,7 @@
 
 ## 0.9.2
 
-- More tests for when stat difficulty starts working. Nothing changes in play: the multipliers still do nothing until one is set off 1.
+- Nothing changes in play. The Difficulty multipliers still do nothing until you set one to something other than 1.
 
 ## 0.9.1
 
@@ -81,13 +88,13 @@
 ## 0.9.0
 
 - Click a stat bar to queue what raises it. Satiety eats to the maximum, to Well Fed, or a set percent past it. Stamina sleeps or naps in the best bed at home. Morale does the action that also raises another stat first, then the biggest gain, and a second click takes the next one. You can also set a routine, and then a click runs all of it. Life uses the items you choose. Turn each bar off with ClickSatiety, ClickMorale, ClickStamina and ClickLife.
-- A new Actions tab on Vital Signs' page in the Mod Manager sets up the clicks. It lists every furniture action and item each click can use, greys out the ones your base or bag lacks, shows what each click would queue now, and has every setting behind it.
+- A new Actions tab on Vital Signs' page in the Mod Manager sets up the clicks. It lists every furniture action and item each click can use, grays out the ones your home or bag lacks, shows what each click would queue now, and has every setting behind it.
 - Set how a click uses each bed type: Auto, Sleep, Nap or Skip. Auto naps when only NapBelow percent or less of Stamina is missing.
 - Click a debuff to queue its cure, from the bag first, then from the home storage. A debuff with a cure at hand is marked. Turn it off with ClickCures.
 - A bar can hide while it is full, or above a level you set, and come back as soon as the stat drops. Turn it on with HideFullBars.
 - A bar pulses once it drops to the warning line, before the game turns it red. Turn it off with WarnPulse.
 - Each bar marks where the stat will be once the actions in the queue are done. Turn it off with QueueProjection.
-- Small Satiety, Morale, Stamina and Life bars show in a corner while you explore, where the game hides its own. Set the corner and size with ExploreBars and ExploreBarsSize.
+- Small Satiety, Morale, Stamina and Life bars show in a corner while you explore, when the game hides its bars. Set the corner and size with ExploreBars and ExploreBarsSize.
 - Sort the buffs by time left, keep good buffs and debuffs apart, move them to another side of the bars, or fold each row into one badge. Shift-click a buff to pin it to the front and draw it larger.
 - A layout editor moves and resizes each bar and the buffs. Open it with the "Edit HUD layout" button in the Actions tab, or set EditLayoutKey.
 - Difficulty multiplies how fast each stat falls and how much it rises, from 0 to 5, for your character only.
@@ -98,7 +105,7 @@
 - Trend arrows: a small arrow by a stat's value shows when it rose or fell over the last game hour.
 - A good buff now pulses when it has an hour or less left, so you can renew it in time. Set how soon with BuffEndingMinutes, or make debuffs pulse too with BuffEndingDebuffs.
 - The Inventory button's hover box now lists the 5 heaviest items in your bag, with their weight. Set how many with HeaviestItems.
-- The hover boxes, the multiplier chips and the bar frames now take the colours of the HUD style chosen in Exiled's Toolkit 0.18.0 or newer. Turn it off with MatchHudStyle.
+- The hover boxes, the multiplier chips and the bar frames now take the colors of the HUD style chosen in Exiled's Toolkit 0.18.0 or newer. Turn it off with MatchHudStyle.
 - BarLook draws the stat bars flat, with no frame or shadow, or split into tenths.
 - ColourBlind uses blue in place of green and orange in place of red.
 - Made for Survival Log 1.1.20151.
@@ -136,7 +143,7 @@
 
 - New: warnings when a stat runs low. Satiety, Morale, Stamina and Life warn at 20% of their maximum, where the game turns the bar red, and Fitness warns below 40 and again below 30, where you become Weakened.
 - Each warning comes once per drop, and again only after the stat climbs a little back. The new Alerts settings turn each one off and set the line.
-- Every setting now takes effect at once, with no restart. Turning the mod off takes away everything it draws and puts every buff back on the game's time.
+- Every setting now takes effect at once, with no restart. Turning the mod off takes away everything it draws and puts every buff back to its normal time.
 - With the Fitness Bar mod also installed, the Fitness hover box says to remove it.
 - Exiled's Toolkit 0.11.0 or newer is now required.
 
@@ -155,7 +162,7 @@
 - New: any single buff can have its own multiplier, set in the Timers tab on the Mod Manager's page for Vital Signs.
 - The Timers tab lists every buff with a timer, how long it lasts in the game, and how long it lasts with your multipliers, in game time and in real minutes.
 - Changing a multiplier also changes buffs that are already running, and talents that make buffs last longer are multiplied along with the buff.
-- With every multiplier at 1, the default, every buff keeps the game's time.
+- With every multiplier at 1, the default, every buff keeps its normal time.
 
 ## 0.4.0
 
@@ -183,7 +190,7 @@
 - Debuff hover boxes list the items that cure or suppress them, with how many you have. Items you have come first.
 - A suppressed debuff says what is holding it back.
 - A buff's timer stripe turns amber when little time is left.
-- The Inventory button has a weight bar with a mark where Overweight starts.
+- The Inventory button has a weight bar with a mark where Encumbered starts.
 - The Life bar shows a heart, and the bar text has an outline so it stays readable.
 - New settings let you turn off the weight, the timer stripes, the extra hover box details, the game's stat text and the cure lists.
 
@@ -193,4 +200,4 @@
 - Each stat bar shows its gain multiplier when something scales it, and its hover box lists every scaled change.
 - The Satiety bar shows where Well Fed starts and ends.
 - Buffs and debuffs that run out get a stripe that shrinks as their time runs down.
-- The Inventory button shows the weight you carry, and its hover box shows how much room you have before Overweight.
+- The Inventory button shows the weight you carry, and its hover box shows how much room you have before Encumbered.

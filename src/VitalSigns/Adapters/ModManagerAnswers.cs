@@ -83,14 +83,14 @@ public static class ModManagerAnswers
     private static class Kinds
     {
         public static readonly (string En, string Zh) Life = ("Every one of this kind you have, the most Life first.", "你拥有的这一类物品，恢复生命多的先用。");
-        public static readonly (string En, string Zh) Morale = ("The one of this kind you have that gives the most Morale.", "你拥有的这一类物品中提升心情最多的一个。");
+        public static readonly (string En, string Zh) Morale = ("The one of this kind you have that gives the most Morale.", "你拥有的这一类物品中提升心态最多的一个。");
         public static readonly (string En, string Zh) Skip = ("A click never eats anything of this kind.", "点击时不吃这一类的任何食物。");
     }
 
     private static class Group
     {
         public static readonly (string En, string Zh) Furniture = ("Furniture actions", "家具行动");
-        public static readonly (string En, string Zh) InBase = ("In your base", "基地里的");
+        public static readonly (string En, string Zh) InBase = ("At home", "家里的");
         public static readonly (string En, string Zh) Built = ("Can be built", "可以建造");
         public static readonly (string En, string Zh) Other = ("Elsewhere", "其他地方");
     }

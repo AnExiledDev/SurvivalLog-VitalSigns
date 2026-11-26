@@ -17,7 +17,7 @@ public class PageDataTests
             new WellFedLine(80, 60, 100));
 
         Assert.Equal("{zh:false,stats:[[0.25,-0.5,0,0.1],[0,0,0,0],[0,0,0,0],[0,0,1,0]],buffs:[[1300,90000,21600,1,0],[4,95000,0,1,0]],"
-            + "weight:[12345,20000,16000],wellFed:[80,60,100],names:{wellFed:\"Well Fed\",overweight:\"Overweight\"},opt:[1,1,1,1,1,1],look:[1,0,0],ending:[3600,0],zoom:0.8,buffZoom:0.8,tipZoom:0.8,fit:null}", data);
+            + "weight:[12345,20000,16000],wellFed:[80,60,100],names:{wellFed:\"Well Fed\",overweight:\"Encumbered\"},opt:[1,1,1,1,1,1],look:[1,0,0],ending:[3600,0],zoom:0.8,buffZoom:0.8,tipZoom:0.8,fit:null}", data);
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class PageDataTests
     }
 
     [Fact]
-    public void The_style_match_off_and_colour_blind_on_reach_the_page()
+    public void The_style_match_off_and_color_blind_on_reach_the_page()
     {
         Assert.Contains(",look:[0,0,1],", Readings.Data(options: new Options(MatchHud: false, ColourBlind: true)));
     }

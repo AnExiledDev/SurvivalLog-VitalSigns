@@ -18,7 +18,7 @@ namespace VitalSigns.Timers.Adapters;
 /// </summary>
 internal static class BuffHooks
 {
-    private const string HookFailing = "multiplying a buff's time, that buff kept the game's time";
+    private const string HookFailing = "multiplying a buff's time, that buff kept the its normal time";
 
     private static volatile MultiplierPlan _plan = MultiplierPlan.Unchanged;
     private static int _loadingDepth;
@@ -55,7 +55,7 @@ internal static class BuffHooks
         catch (Exception ex)
         {
             harmony.UnpatchSelf();
-            log(HookFailure.Prefix + " buff times, every buff keeps the game's time: " + ex.Message);
+            log(HookFailure.Prefix + " buff times, every buff keeps the its normal time: " + ex.Message);
 
             return false;
         }
@@ -138,7 +138,7 @@ internal static class BuffHooks
         }
     }
 
-    /// <summary>Null when this buff keeps the game's time: while a save loads, for hidden or untimed buffs, and at 1x.</summary>
+    /// <summary>Null when this buff keeps the its normal time: while a save loads, for hidden or untimed buffs, and at 1x.</summary>
     private static double? Multiplier(Config_Buff? config)
     {
         var plan = _plan;

@@ -82,5 +82,5 @@ internal static class GameTexts
         }
     }
 
-    private static GameNames Fallback(bool isChinese) => isChinese ? new GameNames("饱腹富余", "超重") : new GameNames("Well Fed", "Overweight");
+    private static GameNames Fallback(bool isChinese) => isChinese ? new GameNames("饱腹富余", "超重") : new GameNames("Well Fed", "Encumbered");
 }
