@@ -153,7 +153,7 @@ internal static class BaseScan
 
                 if (GameCatalog.Item(configId) is not { } kind) continue;
 
-                var owner = item._OwnerId_k__BackingField;
+                var owner = item._ownerId;
                 var inBag = owner == roleId;
 
                 if (!inBag && ItemManager.IsExcludedFromCostPool(owner)) continue;

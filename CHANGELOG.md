@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.10
+
+- Fixed: clicking a bar or a debuff stopped working on Survival Log 1.1.22650.
+- Made for Survival Log 1.1.22650.
+
 ## 0.12.9
 
 - Right after a save loads, Difficulty scales the new character's stats at once, and never someone else's.

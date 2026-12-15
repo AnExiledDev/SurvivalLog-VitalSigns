@@ -61,7 +61,7 @@ Vital Signs was originally inspired by [Stats UI](https://www.nexusmods.com/surv
 
 ## Requirements
 
-- Survival Log 1.1.21671. Built and tested on this version. A game update can break it until the mod is updated.
+- Survival Log 1.1.22650. Built and tested on this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73) 0.15.0 or newer. Its Mods screen lets you pick the food, items, furniture actions, beds and buffs for the list settings from lists. Without it, type their IDs in the config file.
 - [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.20.0 or newer. Vital Signs does not load without it. The low stat warnings are its pop-ups, settings changed on the Mod Manager's Mods screen take effect at once through it, and the colors that match the HUD style come from it.
