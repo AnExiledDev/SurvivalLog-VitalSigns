@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.11
+
+- Made for Survival Log 1.2.24311.
+
 ## 0.12.10
 
 - Fixed: clicking a bar or a debuff stopped working on Survival Log 1.1.22650.
