@@ -149,9 +149,9 @@ internal static class ActionQueue
             used.TryGetValue(stack.InstanceId, out var already);
             reserved.TryGetValue(stack.InstanceId, out var waiting);
 
-            // The scan can be a few seconds old, so the count is read again: a stack eaten or moved since is skipped.
+            // The scan can be a few seconds old, so the stack is read again: one eaten, moved or locked since is skipped.
             var live = items?.GetItemData(stack.InstanceId);
-            var count = live != null && live.ItemCount > 0 && live.OwnerId == stack.Owner ? live.ItemCount : 0;
+            var count = live != null && live.ItemCount > 0 && live.OwnerId == stack.Owner && !live.Locked ? live.ItemCount : 0;
             var left = count - already - waiting;
 
             while (left > 0 && uses > 0)

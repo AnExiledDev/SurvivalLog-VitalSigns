@@ -25,9 +25,9 @@ The game's stat bars show a value and nothing else. Food, buffs and debuffs quie
 - **Light on the game**: the mod reads your stats every couple of seconds and only sends them to the HUD when something changed.
 - **Settings apply at once**: every setting changed on the Mod Manager's Mods screen takes effect right away, with no restart. Turning the mod off takes away everything it draws and puts every buff back to its normal time.
 - **Log file**: the mod writes what it did at startup, and a line for each warning and each bar click, to `BepInEx\vital-signs.log`.
-- **Click a bar to act**: click Satiety to eat, Stamina to sleep in the best bed at home, Morale to do something that raises it, or Life to use the items you chose. The actions go into the game's queue. Satiety eats to the maximum, to Well Fed or a set percent past it, and never past the maximum. Morale picks an action that also raises another stat first, then the one with the biggest gain, and a second click while it is queued picks the next one. You can also set a routine, and then a click queues all of it in order. A toast says what was queued, or why nothing was. Turn it on with `ClickBars` under Hud.
+- **Click a bar to act**: click Satiety to eat, Stamina to sleep in the best bed at home, Morale to do something that raises it, or Life to use the items you chose. The actions go into the game's queue. Satiety eats to the maximum, to Well Fed or a set percent past it, and never past the maximum. Morale picks an action that also raises another stat first, then the one with the biggest gain, and a second click while it is queued picks the next one. You can also set a routine, and then a click queues all of it in order. A toast says what was queued, or why nothing was. Items you locked in your bag are never used. Turn it on with `ClickBars` under Hud.
 - **Pick from lists**: on the Mod Manager's Mods screen, the food to skip, the Morale routine, the Life items, how each bed type is used (Auto, Sleep, Nap or Skip), the pinned buffs and single buff timers are picked from the game's items, furniture actions, beds and buffs. Each shows its picture and name, with what it gives or how long it lasts. What you have (in your bag, any container at home or the vehicle) is marked and comes first, and the food, Morale and Life lists also take a whole kind of item, such as Any Cooked Dish, which uses the best one of that kind you have.
-- **Click a debuff to cure it**: a debuff with a cure in your bag or home storage is marked. Click it to queue the cure, from the bag first. Turn it on with `ClickCures` under Hud.
+- **Click a debuff to cure it**: a debuff with a cure in your bag or home storage is marked. Click it to queue the cure, from the bag first. A cure you locked in your bag is never used. Turn it on with `ClickCures` under Hud.
 - **Compact HUD**: a bar can hide while it is full, or above a level you set, and come back as soon as the stat drops. Bars with buffs next to them can stay.
 - **Warning pulse**: a bar pulses once it drops to the warning line, before the game turns it red.
 - **Queue projection**: each bar marks where the stat will be once the actions in the queue are done.
@@ -61,7 +61,7 @@ Vital Signs was originally inspired by [Stats UI](https://www.nexusmods.com/surv
 
 ## Requirements
 
-- Survival Log 1.2.24311. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24330. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73) 0.15.0 or newer. Its Mods screen lets you pick the food, items, furniture actions, beds and buffs for the list settings from lists. Without it, type their IDs in the config file.
 - [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.20.0 or newer. Vital Signs does not load without it. The low stat warnings are its pop-ups, settings changed on the Mod Manager's Mods screen take effect at once through it, and the colors that match the HUD style come from it.
@@ -89,7 +89,7 @@ For buff times, set the good, bad and category multipliers under Timers and Time
 
 ## Troubleshooting
 
-Tested on Survival Log 1.1.21671 with BepInEx `6.0.0-be.788`.
+Built against BepInEx `6.0.0-be.788`.
 
 Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.12.9 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
 
@@ -111,6 +111,8 @@ To reach me directly, message `exiled.dev` on Discord. You can find me in the [u
 
 ## Changelog
 
+- **0.12.12**: Clicking a bar or a debuff never uses an item you locked in your bag.
+- **0.12.10**: Fixed: clicking a bar or a debuff stopped working on Survival Log 1.1.22650.
 - **0.12.9**: Right after a save loads, Difficulty scales the new character's stats at once. Uses a little less memory over a long session.
 - **0.12.8**: Clearer wording in the settings and docs. In Chinese, Morale, Stamina and debuffs use the names the game shows.
 - **0.12.7**: Fixed clicks that could queue too much food or food you no longer have, and clicks that found nothing right after a save loads.

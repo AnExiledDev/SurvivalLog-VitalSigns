@@ -10,9 +10,6 @@ using VitalSigns.Core.Acts;
 
 namespace VitalSigns.Adapters;
 
-/// <summary>One stack of an item a click can use: where it is, how many, and whether it is in the bag.</summary>
-internal readonly record struct ItemStack(long InstanceId, long Owner, int Count, bool InBag);
-
 /// <summary>
 /// Looks around the base for what the clicks can use: the items with a stat effect in the bag and the home storage the
 /// game lets the player take from, and every furniture action with a stat effect at home, with the game's answer
@@ -158,27 +155,9 @@ internal static class BaseScan
 
                 if (!inBag && ItemManager.IsExcludedFromCostPool(owner)) continue;
 
-                if (!_found.TryGetValue(configId, out var stacks)) _found[configId] = stacks = new List<ItemStack>();
-
                 var stack = new ItemStack(item.InstanceId, owner, item._ItemCount_k__BackingField, inBag);
 
-                // The bag's stacks go first: a click eats from the bag before it walks to a shelf.
-                if (inBag)
-                {
-                    var at = 0;
-
-                    while (at < stacks.Count && stacks[at].InBag) at++;
-
-                    stacks.Insert(at, stack);
-
-                    if (at == 0) deltas[configId] = GameCatalog.ItemDelta(kind, item);
-                }
-                else
-                {
-                    stacks.Add(stack);
-
-                    if (stacks.Count == 1) deltas[configId] = GameCatalog.ItemDelta(kind, item);
-                }
+                if (ClickStacks.Add(_found, configId, stack, item.Locked)) deltas[configId] = GameCatalog.ItemDelta(kind, item);
             }
         }
 

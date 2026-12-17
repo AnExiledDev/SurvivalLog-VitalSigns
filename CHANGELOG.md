@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.12
+
+- Made for Survival Log 1.2.24330.
+- Fixed: clicking a bar or a debuff could use an item you locked in your bag, so a locked food could be eaten first.
+
 ## 0.12.11
 
 - Made for Survival Log 1.2.24311.
