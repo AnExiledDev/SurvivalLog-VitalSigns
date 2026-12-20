@@ -1,6 +1,5 @@
 using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
+using ExiledToolkit.Kit;
 
 namespace VitalSigns.Core.Acts;
 
@@ -32,6 +31,46 @@ public static class ActTexts
 {
     public const string Source = "Vital Signs";
 
+    /// <summary>The four stats, in the order the game's bars show them.</summary>
+    public static readonly Phrase[] Stats = { new("Satiety", "饱腹"), new("Morale", "心态"), new("Stamina", "精力"), new("Life", "生命") };
+
+    public static readonly Phrase Eat = new("eat {0}", "吃{0}");
+    public static readonly Phrase Use = new("use {0}", "使用{0}");
+
+    /// <summary>One step of a plan done more than once: {0} is the count, {1} the name.</summary>
+    public static readonly Phrase Times = new("{0}x {1}", "{1} x{0}");
+
+    /// <summary>A furniture action and the furniture it is done at: "Sleep (Wooden Bed)".</summary>
+    public static readonly Phrase AtPlace = new("{0} ({1})", "{0} ({1})");
+
+    /// <summary>Why a click does nothing. {0} is the stat's name.</summary>
+    public static readonly IReadOnlyDictionary<ActWhy, Phrase> Reasons = new Dictionary<ActWhy, Phrase>
+    {
+        [ActWhy.Off] = new("turned off in the Vital Signs Actions settings", "已在 Vital Signs 的 Actions 设置中关闭"),
+        [ActWhy.Scanning] = new("checking what you have at home...", "正在查看家中物品..."),
+        [ActWhy.NoPlayer] = new("nothing can be done right now", "现在无法行动"),
+        [ActWhy.Full] = new("{0} is full", "「{0}」已满"),
+        [ActWhy.AtGoal] = new("already at your goal", "已达到目标"),
+        [ActWhy.NoFood] = new("no food at hand", "身边没有可吃的食物"),
+        [ActWhy.TooBig] = new("all the food at hand would go past the maximum", "现有食物都会超出上限"),
+        [ActWhy.NoMorale] = new("nothing at hand raises Morale now", "现在没有能提升心态的行动"),
+        [ActWhy.RoutineEmpty] = new("set up a routine in the Vital Signs MoraleRoutine setting first", "请先在 Vital Signs 的 MoraleRoutine 设置中安排日常"),
+        [ActWhy.RoutineNotReady] = new("nothing in your routine can be done now", "日常安排中的行动现在都不可用"),
+        [ActWhy.NoBed] = new("no bed at home to use", "家中没有可用的床"),
+        [ActWhy.BedNotReady] = new("no bed can be used right now", "现在没有床可以使用"),
+        [ActWhy.NoLifeItems] = new("none of your Life items are at hand", "身边没有选定的恢复生命物品"),
+        [ActWhy.QueueBusy] = new("the current action cannot be interrupted", "当前行动无法打断"),
+    };
+
+    public static readonly Phrase CureWith = new("use {0} to cure {1}", "使用{0}治疗「{1}」");
+    public static readonly Phrase NoCureFor = new("nothing at hand cures {0}", "身边没有能治疗「{0}」的物品");
+    public static readonly Phrase Queued = new("Queued", "已加入行动队列");
+    public static readonly Phrase NoCureTitle = new("No cure queued", "无法治疗");
+    public static readonly Phrase NothingFor = new("Nothing to do for {0}", "「{0}」无事可做");
+    public static readonly Phrase NotTaken = new("the game did not take the action", "游戏没有接受这个行动");
+    public static readonly Phrase NotHome = new("not at home", "不在家中");
+    public static readonly Phrase NoneHome = new("none at home", "家中没有");
+
     /// <summary>What a click on the bar does now, or why it does nothing.</summary>
     public static string Tip(int stat, ActWhy why, IReadOnlyList<PlanStep> steps, bool isChinese) =>
         why == ActWhy.Planned ? Planned(stat, steps, isChinese) : Reason(stat, why, isChinese);
@@ -42,80 +81,49 @@ public static class ActTexts
 
         return stat switch
         {
-            0 => isChinese ? "吃" + list : "eat " + list,
-            3 => isChinese ? "使用" + list : "use " + list,
+            0 => Eat.Say(isChinese, list),
+            3 => Use.Say(isChinese, list),
             _ => list,
         };
     }
 
-    public static string Reason(int stat, ActWhy why, bool isChinese)
-    {
-        var name = StatName(stat, isChinese);
-
-        return why switch
-        {
-            ActWhy.Off => isChinese ? "已在 Vital Signs 的 Actions 设置中关闭" : "turned off in the Vital Signs Actions settings",
-            ActWhy.Scanning => isChinese ? "正在查看家中物品..." : "checking what you have at home...",
-            ActWhy.NoPlayer => isChinese ? "现在无法行动" : "nothing can be done right now",
-            ActWhy.Full => isChinese ? "「" + name + "」已满" : name + " is full",
-            ActWhy.AtGoal => isChinese ? "已达到目标" : "already at your goal",
-            ActWhy.NoFood => isChinese ? "身边没有可吃的食物" : "no food at hand",
-            ActWhy.TooBig => isChinese ? "现有食物都会超出上限" : "all the food at hand would go past the maximum",
-            ActWhy.NoMorale => isChinese ? "现在没有能提升心态的行动" : "nothing at hand raises Morale now",
-            ActWhy.RoutineEmpty => isChinese ? "请先在 Vital Signs 的 MoraleRoutine 设置中安排日常" : "set up a routine in the Vital Signs MoraleRoutine setting first",
-            ActWhy.RoutineNotReady => isChinese ? "日常安排中的行动现在都不可用" : "nothing in your routine can be done now",
-            ActWhy.NoBed => isChinese ? "家中没有可用的床" : "no bed at home to use",
-            ActWhy.BedNotReady => isChinese ? "现在没有床可以使用" : "no bed can be used right now",
-            ActWhy.NoLifeItems => isChinese ? "身边没有选定的恢复生命物品" : "none of your Life items are at hand",
-            ActWhy.QueueBusy => isChinese ? "当前行动无法打断" : "the current action cannot be interrupted",
-            _ => "",
-        };
-    }
+    public static string Reason(int stat, ActWhy why, bool isChinese) =>
+        Reasons.TryGetValue(why, out var reason) ? reason.Say(isChinese, StatName(stat, isChinese)) : "";
 
     /// <summary>"2x Rice, Bread" or "米饭 x2、面包"; a furniture action has its furniture after it: "Sleep (Wooden Bed)".</summary>
     public static string List(IReadOnlyList<PlanStep> steps, bool isChinese)
     {
-        var text = new StringBuilder();
+        var names = new List<string>(steps.Count);
 
-        for (var i = 0; i < steps.Count; i++)
+        foreach (var step in steps)
         {
-            if (i > 0) text.Append(isChinese ? "、" : ", ");
+            var option = step.Option;
+            var name = option.Place.Length > 0 ? AtPlace.Say(isChinese, option.Name, option.Place) : option.Name;
 
-            var count = steps[i].Count;
-            var option = steps[i].Option;
-            var name = option.Place.Length > 0 ? option.Name + " (" + option.Place + ")" : option.Name;
-
-            if (count <= 1) text.Append(name);
-            else if (isChinese) text.Append(name).Append(" x").Append(count.ToString(CultureInfo.InvariantCulture));
-            else text.Append(count.ToString(CultureInfo.InvariantCulture)).Append("x ").Append(name);
+            names.Add(step.Count <= 1 ? name : Times.Say(isChinese, step.Count, name));
         }
 
-        return text.ToString();
+        return JoinTexts.List(isChinese, names);
     }
 
-    public static string Cure(string item, string buff, bool isChinese) => isChinese ? "使用" + item + "治疗「" + buff + "」" : "use " + item + " to cure " + buff;
+    public static string Cure(string item, string buff, bool isChinese) => CureWith.Say(isChinese, item, buff);
 
-    public static string NoCure(string buff, bool isChinese) => isChinese ? "身边没有能治疗「" + buff + "」的物品" : "nothing at hand cures " + buff;
+    public static string NoCure(string buff, bool isChinese) => NoCureFor.Say(isChinese, buff);
 
-    public static string QueuedTitle(bool isChinese) => isChinese ? "已加入行动队列" : "Queued";
+    public static string QueuedTitle(bool isChinese) => Queued.Pick(isChinese);
 
-    public static string NothingTitle(int stat, bool isChinese) =>
-        stat < 0 ? isChinese ? "无法治疗" : "No cure queued" : isChinese ? "「" + StatName(stat, isChinese) + "」无事可做" : "Nothing to do for " + StatName(stat, isChinese);
+    public static string NothingTitle(int stat, bool isChinese) => stat < 0 ? NoCureTitle.Pick(isChinese) : NothingFor.Say(isChinese, StatName(stat, isChinese));
 
-    public static string Failed(bool isChinese) => isChinese ? "游戏没有接受这个行动" : "the game did not take the action";
+    public static string Failed(bool isChinese) => NotTaken.Pick(isChinese);
 
     /// <summary>Why a furniture action can't be done while the player is out exploring.</summary>
-    public static string Away(bool isChinese) => isChinese ? "不在家中" : "not at home";
+    public static string Away(bool isChinese) => NotHome.Pick(isChinese);
 
     /// <summary>Why a furniture action or item the player chose is grayed out: the base has none.</summary>
-    public static string Missing(bool isChinese) => isChinese ? "家中没有" : "none at home";
+    public static string Missing(bool isChinese) => NoneHome.Pick(isChinese);
 
-    public static string StatName(int stat, bool isChinese) => stat switch
-    {
-        0 => isChinese ? "饱腹" : "Satiety",
-        1 => isChinese ? "心态" : "Morale",
-        2 => isChinese ? "精力" : "Stamina",
-        3 => isChinese ? "生命" : "Life",
-        _ => "",
-    };
+    public static string StatName(int stat, bool isChinese) => stat >= 0 && stat < Stats.Length ? Stats[stat].Pick(isChinese) : "";
+
+    /// <summary>The stat's English name, for the log.</summary>
+    public static string StatEnglish(int stat) => stat >= 0 && stat < Stats.Length ? Stats[stat].En : "";
 }

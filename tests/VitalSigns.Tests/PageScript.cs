@@ -1,4 +1,5 @@
 using Jint;
+using VitalSigns.Core;
 
 namespace VitalSigns.Tests;
 
@@ -11,15 +12,19 @@ internal sealed class PageScript
 {
     private readonly Engine _engine = new();
 
-    private PageScript(string pageSpec)
+    private PageScript(string pageSpec, bool isChinese)
     {
         _engine.Execute(Resource("VitalSigns.Tests.FakePage.js"));
         _engine.Execute("var page = buildPage(" + pageSpec + ");");
         _engine.Execute(Resource("VitalSigns.vitalsigns.js"));
+        Words(isChinese);
     }
 
-    /// <summary>The script in a page drawn from a buildPage spec; the page is the global <c>page</c>.</summary>
-    public static PageScript On(string pageSpec = "{}") => new(pageSpec);
+    /// <summary>The script in a page drawn from a buildPage spec, with the words for that language; the page is the global <c>page</c>.</summary>
+    public static PageScript On(string pageSpec = "{}", bool isChinese = false) => new(pageSpec, isChinese);
+
+    /// <summary>The words as the plugin sends them, inside the call where <c>w</c> is the page's window.</summary>
+    public void Words(bool isChinese) => _engine.Execute("var w = window;" + PageTexts.Words.Script(isChinese));
 
     /// <summary>What the plugin's check call does once it has found the frame: the clock, and a reading when it changed.</summary>
     public string Apply(int now, string? data = null) => Text(data == null ? $"window.__slvitals.apply({now})" : $"window.__slvitals.apply({now},{data})");

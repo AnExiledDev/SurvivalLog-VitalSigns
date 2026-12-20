@@ -15,7 +15,7 @@ public sealed class RefusedClicks
     {
         if (!_logged.Add((stat, why, items, funcs, beds))) return null;
 
-        return $"click on {ActTexts.StatName(stat, false)}: nothing to queue ({why}), planned from {items} items, {funcs} furniture actions, {beds} beds";
+        return $"click on {ActTexts.StatEnglish(stat)}: nothing to queue ({why}), planned from {items} items, {funcs} furniture actions, {beds} beds";
     }
 
     /// <summary>Forgets what was logged, so the next refused click logs again.</summary>

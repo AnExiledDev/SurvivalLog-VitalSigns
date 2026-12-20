@@ -293,9 +293,9 @@ public class PageScriptTests
     [Fact]
     public void A_Chinese_game_gets_Chinese_lines()
     {
-        var page = PageScript.On();
+        var page = PageScript.On(isChinese: true);
 
-        page.Apply(0, Readings.Data(Readings.Stats(satiety: new StatRatios(0.5, 0, 0, 0)), wellFed: WellFed, isChinese: true, names: new GameNames("饱腹富余", "超重")));
+        page.Apply(0, Readings.Data(Readings.Stats(satiety: new StatRatios(0.5, 0, 0, 0)), wellFed: WellFed, names: new GameNames("饱腹富余", "超重")));
 
         Assert.Equal("增加 +50%\n饱腹达到80获得「饱腹富余」，低于60失去。", page.Text($"blockText(tipOf({Satiety}), 'vs-st')"));
     }
@@ -481,9 +481,9 @@ public class PageScriptTests
     [Fact]
     public void The_Inventory_button_is_found_by_the_game_word_for_it()
     {
-        var page = PageScript.On("{bagName:'背包'}");
+        var page = PageScript.On("{bagName:'背包'}", isChinese: true);
 
-        page.Apply(0, Readings.Data(weight: new CarryWeight(5000, 20_000, 16_000), isChinese: true, names: new GameNames("饱腹富余", "超重")));
+        page.Apply(0, Readings.Data(weight: new CarryWeight(5000, 20_000, 16_000), names: new GameNames("饱腹富余", "超重")));
 
         Assert.Equal("5.0", page.Text("childWith(page.bag, 'vs-weight').textContent"));
         Assert.Equal("负重 5.0 / 20.0 千克\n距离「超重」还有 11.0 千克", page.Text(WeightTip));
@@ -492,9 +492,9 @@ public class PageScriptTests
     [Fact]
     public void Past_Encumbered_a_Chinese_game_says_by_how_much()
     {
-        var page = PageScript.On("{bagName:'背包'}");
+        var page = PageScript.On("{bagName:'背包'}", isChinese: true);
 
-        page.Apply(0, Readings.Data(weight: new CarryWeight(17_050, 20_000, 16_000), isChinese: true, names: new GameNames("饱腹富余", "超重")));
+        page.Apply(0, Readings.Data(weight: new CarryWeight(17_050, 20_000, 16_000), names: new GameNames("饱腹富余", "超重")));
 
         Assert.Equal("负重 17.1 / 20.0 千克\n超重 超出 1.1 千克", page.Text(WeightTip));
     }
@@ -980,8 +980,8 @@ public class PageScriptTests
     private const string FitBar = FitRow + ".children[0]";
     private const string FitTip = "childWith(" + FitBar + ", 'status-tooltip')";
 
-    private static string Fit(int value, int max = 100, Options? options = null, bool isChinese = false) =>
-        Readings.Data(fitness: new FitnessReading(value, max), options: options, isChinese: isChinese);
+    private static string Fit(int value, int max = 100, Options? options = null) =>
+        Readings.Data(fitness: new FitnessReading(value, max), options: options);
 
     [Fact]
     public void Fitness_gets_a_bar_of_the_game_s_own_build_after_the_stat_rows()
@@ -1094,12 +1094,26 @@ public class PageScriptTests
     [Fact]
     public void A_Chinese_game_gets_the_Fitness_text_in_Chinese()
     {
-        var page = PageScript.On();
+        var page = PageScript.On(isChinese: true);
 
-        page.Apply(0, Fit(35, isChinese: true));
+        page.Apply(0, Fit(35));
 
         Assert.Equal("健康", page.Text($"{FitBar}.querySelector('.vs-fit-name').textContent"));
         Assert.Equal("接近「亚健康」：再降低 6 点就会低于30。", page.Text($"blockText({FitTip}, 'vs-st')"));
+    }
+
+    /// <summary>The player switches the game's language: the plugin sends the new words, and the next reading shows them.</summary>
+    [Fact]
+    public void New_words_show_at_the_next_reading()
+    {
+        var page = PageScript.On(isChinese: true);
+
+        page.Apply(0, Fit(35));
+        page.Words(isChinese: false);
+        page.Apply(0);
+
+        Assert.Equal("Fitness", page.Text($"{FitBar}.querySelector('.vs-fit-name').textContent"));
+        Assert.Equal("Close to Weakened: lose 6 more and it drops below 30.", page.Text($"blockText({FitTip}, 'vs-st')"));
     }
 
     [Fact]

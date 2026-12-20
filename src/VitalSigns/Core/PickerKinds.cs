@@ -14,9 +14,6 @@ public sealed record ItemPick(PickerEntry Entry, int Shelf, bool IsDish, int Hel
 /// </summary>
 public static class PickerKinds
 {
-    public static readonly (string En, string Zh) Group = ("Any of a kind", "任意一类");
-    public static readonly (string En, string Zh) DishesName = ("Cooked Dish", "料理");
-
     /// <param name="items">The items in the list, in their shelves' order.</param>
     /// <param name="shelfNames">Each shelf's name, by its rank.</param>
     /// <param name="note">What an "Any ..." entry does in this list.</param>
@@ -30,12 +27,14 @@ public static class PickerKinds
         foreach (var shelf in shelves)
         {
             var kind = items.Where(item => shelf == PickerGroups.Dishes ? item.IsDish : item.Shelf == shelf).ToList();
-            var (en, zh) = shelf == PickerGroups.Dishes ? DishesName : shelfNames.TryGetValue(shelf, out var named) ? named : ("#" + shelf, "#" + shelf);
+            var name = shelf == PickerGroups.Dishes ? PickerTexts.Both(PickerTexts.Dishes) : shelfNames.TryGetValue(shelf, out var named) ? named : ("#" + shelf, "#" + shelf);
+            var any = PickerTexts.Both(PickerTexts.AnyOf, name);
+            var group = PickerTexts.Both(PickerTexts.AnyGroup);
             var held = kind.Count(item => item.Held > 0);
             var have = held > 0 ? PickerLines.HaveKinds(held) : ("", "");
             var icon = (kind.FirstOrDefault(item => item.Held > 0 && item.Entry.Icon != null) ?? kind.FirstOrDefault(item => item.Entry.Icon != null))?.Entry.Icon;
 
-            entries.Add(new PickerEntry(ActKeys.Group(shelf), "Any " + en, "任意" + zh, icon, Group.En, Group.Zh, note.En, note.Zh, have.Item1, have.Item2));
+            entries.Add(new PickerEntry(ActKeys.Group(shelf), any.En, any.Zh, icon, group.En, group.Zh, note.En, note.Zh, have.Item1, have.Item2));
         }
 
         // Within a shelf, what the player has comes first; the shelves and the rest keep their order.

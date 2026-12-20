@@ -251,9 +251,9 @@ public class PageLookTests
     [Fact]
     public void The_heaviest_items_are_listed_in_Chinese_in_a_Chinese_game()
     {
-        var page = PageScript.On();
+        var page = PageScript.On(isChinese: true);
 
-        page.Apply(0, Readings.Data(weight: Weight, isChinese: true, names: new GameNames("饱腹富余", "超重"), heavy: new[] { new HeavyItem("铁锭", 4000, 2) }));
+        page.Apply(0, Readings.Data(weight: Weight, names: new GameNames("饱腹富余", "超重"), heavy: new[] { new HeavyItem("铁锭", 4000, 2) }));
 
         Assert.EndsWith("\n最重的物品\n铁锭 x2 4.0 千克", page.Text(WeightTip));
     }

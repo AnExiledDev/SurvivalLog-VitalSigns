@@ -45,7 +45,7 @@ public static class DevCheats
     {
         if (Clicks() is not { } acts) return "Vital Signs is not running";
 
-        var lines = acts.Plans.Select((plan, stat) => ActTexts.StatName(stat, false) + ": " + (plan == null ? "not planned yet" : plan.Why + ", " + plan.Tip));
+        var lines = acts.Plans.Select((plan, stat) => ActTexts.StatEnglish(stat) + ": " + (plan == null ? "not planned yet" : plan.Why + ", " + plan.Tip));
 
         return string.Join("\n", lines);
     }
@@ -68,7 +68,7 @@ public static class DevCheats
     public static string ShowDifficulty()
     {
         var settings = DifficultyHook.Settings;
-        var parts = Enumerable.Range(0, 4).Select(stat => $"{ActTexts.StatName(stat, false)} loss x{settings.Drain(stat):0.##}, gain x{settings.Gain(stat):0.##}");
+        var parts = Enumerable.Range(0, 4).Select(stat => $"{ActTexts.StatEnglish(stat)} loss x{settings.Drain(stat):0.##}, gain x{settings.Gain(stat):0.##}");
         var hero = DifficultyHook.HeroId;
 
         return string.Join("\n", parts) + "\n" + (hero == 0 ? "no character yet: load a save" : "applies to character " + hero);

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 using VitalSigns.Core.Acts;
 
 namespace VitalSigns.Core;
@@ -26,23 +27,24 @@ public static class PickerGroups
     /// <summary>Where an item sorts: its category's number, or food's kind after every other category.</summary>
     public static int Rank(int category, int subCategory) => category != Food ? category : 1000 + (subCategory > 0 ? subCategory : 999);
 
-    private static readonly (string En, string Zh)[] BuffKinds =
-    {
-        ("Calm", "平静"), ("Food and sickness", "饮食与疾病"), ("Mood", "心态"), ("Energy and sleep", "精力与睡眠"),
-        ("Exercise and weather", "运动与天气"), ("Health and injury", "健康与伤病"), ("Exploration", "探索"),
-    };
-
-    public static readonly (string En, string Zh) Talents = ("Talents", "天赋");
-
     /// <summary>
     /// A buff's shelf: the kind the game sorts it under (its BuffDisplayType; the names are ours, as on the Timers
     /// settings), or Talents for the few hundred a talent gives, which would otherwise bury Exploration.
     /// </summary>
     public static (int Rank, string En, string Zh) Buff(int displayType, bool isTalent)
     {
-        if (isTalent) return (BuffKinds.Length + 1, Talents.En, Talents.Zh);
+        var kinds = PickerTexts.BuffKinds;
 
-        return displayType >= 0 && displayType < BuffKinds.Length ? (displayType, BuffKinds[displayType].En, BuffKinds[displayType].Zh) : (BuffKinds.Length, "Other", "其他");
+        if (isTalent) return Shelf(kinds.Length + 1, PickerTexts.Talents);
+
+        return displayType >= 0 && displayType < kinds.Length ? Shelf(displayType, kinds[displayType]) : Shelf(kinds.Length, PickerTexts.OtherKind);
+    }
+
+    private static (int Rank, string En, string Zh) Shelf(int rank, Phrase name)
+    {
+        var (en, zh) = PickerTexts.Both(name);
+
+        return (rank, en, zh);
     }
 
     /// <summary>The game's text key for the shelf name: the food kind for food that has one, else the category.</summary>
@@ -71,21 +73,9 @@ public static class BedChoices
     /// <summary>What a bed does: "Sleep: Stamina +60. Nap: Stamina +12."</summary>
     public static (string En, string Zh) Note(BedKind bed)
     {
-        var en = new List<string>();
-        var zh = new List<string>();
+        var sleep = bed.Sleep > 0 ? PickerTexts.Both(PickerTexts.Sleep, PickerLines.Delta(new StatDelta(0, 0, bed.Sleep, 0))) : ("", "");
+        var nap = bed.Nap > 0 ? PickerTexts.Both(PickerTexts.Nap, PickerLines.Delta(new StatDelta(0, 0, bed.Nap, 0))) : ("", "");
 
-        if (bed.Sleep > 0)
-        {
-            en.Add("Sleep: " + PickerLines.Delta(new StatDelta(0, 0, bed.Sleep, 0)).En + ".");
-            zh.Add("睡觉：" + PickerLines.Delta(new StatDelta(0, 0, bed.Sleep, 0)).Zh + "。");
-        }
-
-        if (bed.Nap > 0)
-        {
-            en.Add("Nap: " + PickerLines.Delta(new StatDelta(0, 0, bed.Nap, 0)).En + ".");
-            zh.Add("小睡：" + PickerLines.Delta(new StatDelta(0, 0, bed.Nap, 0)).Zh + "。");
-        }
-
-        return (string.Join(" ", en), string.Join("", zh));
+        return (JoinTexts.Sentences(false, new[] { sleep.Item1, nap.Item1 }), JoinTexts.Sentences(true, new[] { sleep.Item2, nap.Item2 }));
     }
 }

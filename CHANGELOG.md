@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.13
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.36.0 or newer.
+- Cleaned up how the mod keeps its text, so it can be translated.
+- In Chinese, the pop-up after you click a stat bar now puts a Chinese colon after the stat name.
+
 ## 0.12.12
 
 - Made for Survival Log 1.2.24330.

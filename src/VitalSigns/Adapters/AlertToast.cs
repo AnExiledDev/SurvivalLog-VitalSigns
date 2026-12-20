@@ -8,8 +8,8 @@ internal static class AlertToast
 {
     public static void Show(Alert alert, bool isChinese, Action<string> log)
     {
-        var notice = AlertText.Of(alert, isChinese);
-        var request = new ExiledToolkit.ToastRequest(AlertText.Source, notice.Title)
+        var notice = AlertTexts.Of(alert, isChinese);
+        var request = new ExiledToolkit.ToastRequest(AlertTexts.Source, notice.Title)
         {
             Body = notice.Body,
             Kind = notice.IsSevere ? ExiledToolkit.ToastKind.Error : ExiledToolkit.ToastKind.Warning,

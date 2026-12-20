@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
 using VitalSigns.Core;
 using VitalSigns.Core.Acts;
@@ -118,8 +119,8 @@ internal sealed class HudActs
             foreach (var step in plan.Steps) _moraleSkip.Add(step.Option.Key);
         }
 
-        _log($"click on {ActTexts.StatName(stat, false)}: queued {ActTexts.List(plan.Steps, false)} ({added} actions)");
-        Toast(acts, ActTexts.QueuedTitle(isChinese), ActTexts.StatName(stat, isChinese) + ": " + plan.Tip, Kind.Success, "act" + stat);
+        _log($"click on {ActTexts.StatEnglish(stat)}: queued {ActTexts.List(plan.Steps, false)} ({added} actions)");
+        Toast(acts, ActTexts.QueuedTitle(isChinese), JoinTexts.Label(isChinese, ActTexts.StatName(stat, isChinese), plan.Tip), Kind.Success, "act" + stat);
         AfterQueue();
     }
 

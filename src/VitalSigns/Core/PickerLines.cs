@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 using VitalSigns.Core.Acts;
 
 namespace VitalSigns.Core;
@@ -24,8 +25,6 @@ public static class PickerLines
 
     private static string Clean(string text) => text.Replace('|', '/').Replace('\r', ' ').Replace('\n', ' ').Trim();
 
-    private static readonly (string En, string Zh)[] StatNames = { ("Satiety", "饱腹"), ("Morale", "心态"), ("Stamina", "精力"), ("Life", "生命") };
-
     /// <summary>What one use does to the four stats, before the player's modifiers: "Satiety +20, Morale -5".</summary>
     public static (string En, string Zh) Delta(StatDelta delta)
     {
@@ -38,36 +37,36 @@ public static class PickerLines
             if (Math.Abs(values[i]) < 0.05) continue;
 
             var number = (values[i] > 0 ? "+" : "") + values[i].ToString("0.#", CultureInfo.InvariantCulture);
+            var (name, nameZh) = PickerTexts.Both(ActTexts.Stats[i]);
 
-            en.Add(StatNames[i].En + " " + number);
-            zh.Add(StatNames[i].Zh + " " + number);
+            en.Add(PickerTexts.StatChange.Say(false, name, number));
+            zh.Add(PickerTexts.StatChange.Say(true, nameZh, number));
         }
 
-        return (string.Join(", ", en), string.Join("，", zh));
+        return (string.Join(PickerTexts.ChangeComma.Pick(false), en), string.Join(PickerTexts.ChangeComma.Pick(true), zh));
     }
 
     /// <summary>How many of an item the player has: "You have 3".</summary>
-    public static (string En, string Zh) Have(int count) => ("You have " + count.ToString(CultureInfo.InvariantCulture), "你有 " + count.ToString(CultureInfo.InvariantCulture) + " 个");
+    public static (string En, string Zh) Have(int count) => (PickerTexts.HaveCount.Say(false, count), PickerTexts.HaveCount.Say(true, count));
 
     /// <summary>How many kinds of item of a group the player has: "You have 4 kinds".</summary>
-    public static (string En, string Zh) HaveKinds(int kinds) =>
-        (kinds == 1 ? "You have 1 kind" : "You have " + kinds.ToString(CultureInfo.InvariantCulture) + " kinds", "你有 " + kinds.ToString(CultureInfo.InvariantCulture) + " 种");
+    public static (string En, string Zh) HaveKinds(int kinds) => (PickerTexts.HaveKinds.Say(false, kinds), PickerTexts.HaveKinds.Say(true, kinds));
 
     /// <summary>Furniture the player has at home.</summary>
-    public static readonly (string En, string Zh) AtHome = ("In your house", "家里有");
+    public static (string En, string Zh) AtHome => PickerTexts.Both(PickerTexts.AtHome);
 
     /// <summary>A buff's base time in game time, at most two parts: "1 d 4 h", "30 m".</summary>
     public static (string En, string Zh) Duration(double seconds)
     {
         var s = (long)Math.Max(0, Math.Round(seconds));
-        var parts = new List<(long Count, string En, string Zh)>
+        var parts = new List<(long Count, Phrase Unit)>
         {
-            (s / 86400, "d", "天"), (s % 86400 / 3600, "h", "小时"), (s % 3600 / 60, "m", "分钟"),
+            (s / 86400, PickerTexts.Days), (s % 86400 / 3600, PickerTexts.Hours), (s % 3600 / 60, PickerTexts.Minutes),
         };
         var shown = parts.Where(part => part.Count > 0).Take(2).ToList();
 
-        if (shown.Count == 0) shown.Add((0, "m", "分钟"));
+        if (shown.Count == 0) shown.Add((0, PickerTexts.Minutes));
 
-        return (string.Join(" ", shown.Select(part => part.Count + " " + part.En)), string.Join(" ", shown.Select(part => part.Count + part.Zh)));
+        return (string.Join(" ", shown.Select(part => part.Unit.Say(false, part.Count))), string.Join(" ", shown.Select(part => part.Unit.Say(true, part.Count))));
     }
 }

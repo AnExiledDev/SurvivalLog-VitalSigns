@@ -25,6 +25,7 @@ internal sealed class VsPage
     private readonly PageWatch _watch = new();
     private readonly ReplySlot _replies = new();
     private readonly HeldData _held = new();
+    private readonly WordsDue _words = new(PageTexts.Words.Script);
     private readonly AlertWatch _alerts = new();
     private readonly Action<string> _log;
     private readonly Func<bool> _isOtherFitnessBarIn;
@@ -99,7 +100,7 @@ internal sealed class VsPage
         var isChinese = GameLanguage.IsChinese();
         var options = Options;
         var vitals = _isOn ? PlayerVitals.Read(options, isChinese) : null;
-        var data = PageData.Of(vitals, GameTexts.Names(isChinese), isChinese, options, HasOtherFitnessBar(), _isOn ? Hud : null, _isOn ? _acts.Reading : null);
+        var data = PageData.Of(vitals, GameTexts.Names(isChinese), options, HasOtherFitnessBar(), _isOn ? Hud : null, _isOn ? _acts.Reading : null);
         var clock = vitals?.Now ?? PlayerVitals.Now();
 
         if (_isOn) Warn(vitals, isChinese);
@@ -111,7 +112,10 @@ internal sealed class VsPage
         // A fresh install is a fresh page, with no editor open, whatever the last one had.
         if (turn.Send == PageSend.Install) _isEditing = false;
 
-        var javaScript = turn.Send == PageSend.Install ? PageCalls.Install(Script(), clock, _held.ToInstall(data)) : PageCalls.Check(clock, _held.ToSend(data));
+        if (turn.Send == PageSend.Install) _words.Forget();
+
+        var words = _words.Take(isChinese);
+        var javaScript = turn.Send == PageSend.Install ? PageCalls.Install(Script(), clock, _held.ToInstall(data), words) : PageCalls.Check(clock, _held.ToSend(data), words);
 
         LogWeightOnce(vitals);
 
@@ -231,6 +235,8 @@ internal sealed class VsPage
     private string? Run(string javaScript, double now)
     {
         if (WebUi.TryRun(javaScript, _replies, out var failure)) return null;
+
+        _words.Forget();
 
         if (failure == null)
         {

@@ -58,118 +58,92 @@
     // The arrow of a moved hover box stays this far inside the box's top and bottom, in the box's own pixels.
     var ARROW_ROOM = 12;
 
-    var TEXTS = {
-        en: {
-            stats: ['Satiety', 'Morale', 'Stamina', 'Life'],
-            value: function (value, max) { return 'Value ' + value + ' / ' + max; },
-            gain: 'Gains ',
-            loss: 'Losses ',
-            naturalGain: 'Natural recovery ',
-            naturalLoss: 'Natural drain ',
-            food: function (food, change) { return food + ' ' + change; },
-            coming: function (name, amount, time) { return name + ': ' + amount + ' over ' + time; },
-            wellFed: function (name, from, until) { return 'You get ' + name + ' at ' + from + ' or more and lose it below ' + until + '.'; },
-            every: function (stat, hours) { return stat + (hours === 1 ? ' each hour' : ' every ' + hours + 'h'); },
-            start: function (stat) { return stat + ' when it starts'; },
-            end: function (stat) { return stat + ' when it ends'; },
-            max: function (stat) { return 'Max ' + stat; },
-            gainFx: function (stat) { return stat + ' gain'; },
-            other: 'Other',
-            lossFx: function (stat) { return stat + ' loss'; },
-            speed: 'Move speed',
-            satietyFood: function (food) { return food + ' Satiety'; },
-            moraleFood: function (food) { return food + ' Morale'; },
-            layers: 'Layers',
-            suppressed: function (by) { return 'Suppressed by ' + by; },
-            suppressor: 'Analgesia',
-            cureWith: 'Cure with',
-            suppressWith: 'Suppress with',
-            days: 'd',
-            hours: 'h',
-            minutes: 'm',
-            carrying: 'Carrying',
-            load: function (carried, max) { return carried + ' / ' + max + ' kg'; },
-            room: function (name) { return 'Room before ' + name; },
-            over: function (over) { return over + ' kg over'; },
-            fitness: 'Fitness',
-            fitAbout: 'High Fitness lowers your chance of getting sick. Below 30 you become Weakened. Staying Hungry or Fatigued for too long lowers it. Food that gives Fitness raises it.',
-            weakened: 'Below 30, so you are Weakened.',
-            nearWeakened: function (left) { return 'Close to Weakened: lose ' + left + ' more and it drops below 30.'; },
-            aboveWeakened: function (above) { return above + ' above 30, where Weakened starts.'; },
-            heaviest: 'Heaviest items',
-            heavy: function (name, count) { return name + (count > 1 ? ' x' + count : ''); },
-            kg: function (kg) { return kg + ' kg'; },
-            otherFitnessBar: 'An old Fitness Bar mod is also installed, so you see two Fitness bars. Remove FitnessBar.dll from BepInEx/plugins, or update it to 0.1.2 or newer.',
-            afterQueue: function (value, max) { return 'After the queue ' + value + ' / ' + max; },
-            click: function (what) { return 'Click: ' + what; },
-            clickCure: 'Click to queue a cure',
-            pin: 'Shift+click to pin',
-            unpin: 'Shift+click to unpin',
-            editTitle: 'Move the bars',
-            editHelp: 'Drag a bar to move it, scroll on it to resize it. Hold Shift to move or resize all of them together.',
-            tray: 'Buffs: ',
-            trays: ['Left', 'Right', 'Above', 'Below'],
-            collapse: 'Collapse buffs',
-            reset: 'Reset',
-            cancel: 'Cancel',
-            save: 'Save'
-        },
-        zh: {
-            stats: ['饱腹', '心态', '精力', '生命'],
-            value: function (value, max) { return '数值 ' + value + ' / ' + max; },
-            gain: '增加 ',
-            loss: '减少 ',
-            naturalGain: '自然恢复 ',
-            naturalLoss: '自然消耗 ',
-            food: function (food, change) { return food + ' ' + change; },
-            coming: function (name, amount, time) { return '「' + name + '」：' + time + '内 ' + amount; },
-            wellFed: function (name, from, until) { return '饱腹达到' + from + '获得「' + name + '」，低于' + until + '失去。'; },
-            every: function (stat, hours) { return stat + (hours === 1 ? '每小时' : '每' + hours + '小时'); },
-            start: function (stat) { return '开始时' + stat; },
-            end: function (stat) { return '结束时' + stat; },
-            max: function (stat) { return stat + '上限'; },
-            gainFx: function (stat) { return stat + '增加'; },
-            other: '其他',
-            lossFx: function (stat) { return stat + '减少'; },
-            speed: '移动速度',
-            satietyFood: function (food) { return food + '饱腹'; },
-            moraleFood: function (food) { return food + '心态'; },
-            layers: '层数',
-            suppressed: function (by) { return '已被「' + by + '」压制'; },
-            suppressor: '镇痛',
-            cureWith: '治愈',
-            suppressWith: '压制',
-            days: '天',
-            hours: '小时',
-            minutes: '分',
-            carrying: '负重',
-            load: function (carried, max) { return carried + ' / ' + max + ' 千克'; },
-            room: function (name) { return '距离「' + name + '」还有'; },
-            over: function (over) { return '超出 ' + over + ' 千克'; },
-            fitness: '健康',
-            fitAbout: '良好的健康可以降低生病的概率。低于30会陷入「亚健康」。长期「饥饿」或「疲劳」会降低健康。食用带有健康加成的食物可以提高健康。',
-            weakened: '低于30，你处于「亚健康」状态。',
-            nearWeakened: function (left) { return '接近「亚健康」：再降低 ' + left + ' 点就会低于30。'; },
-            aboveWeakened: function (above) { return '比「亚健康」的界线30高 ' + above + ' 点。'; },
-            heaviest: '最重的物品',
-            heavy: function (name, count) { return name + (count > 1 ? ' x' + count : ''); },
-            kg: function (kg) { return kg + ' 千克'; },
-            otherFitnessBar: '同时安装了旧版 Fitness Bar 模组，所以会显示两个健康条。请从 BepInEx/plugins 中删除 FitnessBar.dll，或将其更新到 0.1.2 或更高版本。',
-            afterQueue: function (value, max) { return '队列完成后 ' + value + ' / ' + max; },
-            click: function (what) { return '点击：' + what; },
-            clickCure: '点击加入治疗',
-            pin: 'Shift+点击置顶',
-            unpin: 'Shift+点击取消置顶',
-            editTitle: '调整属性条',
-            editHelp: '拖动属性条可移动，在上面滚动滚轮可缩放。按住 Shift 可一起移动或缩放全部属性条。',
-            tray: '状态位置：',
-            trays: ['左侧', '右侧', '上方', '下方'],
-            collapse: '收起状态',
-            reset: '重置',
-            cancel: '取消',
-            save: '保存'
-        }
-    };
+    // The page's words in the game's language, sent by the plugin before it calls apply (PageTexts.cs).
+    function word(name) {
+        var words = window.__slvitalsWords;
+
+        return words && typeof words[name] === 'string' ? words[name] : '';
+    }
+
+    // A word with its {0}, {1} ... filled in.
+    function fill(name) {
+        var values = arguments;
+
+        return word(name).replace(/\{(\d+)\}/g, function (slot, index) {
+            var value = values[+index + 1];
+
+            return value === undefined ? slot : String(value);
+        });
+    }
+
+    // The words as the drawing code uses them, made again only when new words arrive.
+    var said = null;
+    var saidFrom = null;
+
+    function say() {
+        var words = window.__slvitalsWords;
+
+        if (said && saidFrom === words) return said;
+
+        saidFrom = words;
+        said = {
+            stats: [word('stat0'), word('stat1'), word('stat2'), word('stat3')],
+            value: function (value, max) { return fill('value', value, max); },
+            gain: function (change) { return fill('gain', change); },
+            loss: function (change) { return fill('loss', change); },
+            naturalGain: function (change) { return fill('naturalGain', change); },
+            naturalLoss: function (change) { return fill('naturalLoss', change); },
+            food: function (food, change) { return fill('food', food, change); },
+            coming: function (name, amount, time) { return fill('coming', name, amount, time); },
+            wellFed: function (name, from, until) { return fill('wellFed', name, from, until); },
+            every: function (stat, hours) { return hours === 1 ? fill('everyHour', stat) : fill('everyHours', stat, hours); },
+            start: function (stat) { return fill('start', stat); },
+            end: function (stat) { return fill('end', stat); },
+            max: function (stat) { return fill('max', stat); },
+            gainFx: function (stat) { return fill('gainFx', stat); },
+            other: word('other'),
+            lossFx: function (stat) { return fill('lossFx', stat); },
+            speed: word('speed'),
+            satietyFood: function (food) { return fill('satietyFood', food); },
+            moraleFood: function (food) { return fill('moraleFood', food); },
+            layers: word('layers'),
+            suppressed: function (by) { return fill('suppressed', by); },
+            suppressor: word('suppressor'),
+            cureWith: word('cureWith'),
+            suppressWith: word('suppressWith'),
+            days: function (count) { return fill('days', count); },
+            hours: function (count) { return fill('hours', count); },
+            minutes: function (count) { return fill('minutes', count); },
+            carrying: word('carrying'),
+            load: function (carried, max) { return fill('load', carried, max); },
+            room: function (name) { return fill('room', name); },
+            over: function (over) { return fill('over', over); },
+            fitness: word('fitness'),
+            fitAbout: word('fitAbout'),
+            weakened: word('weakened'),
+            nearWeakened: function (left) { return fill('nearWeakened', left); },
+            aboveWeakened: function (above) { return fill('aboveWeakened', above); },
+            heaviest: word('heaviest'),
+            heavy: function (name, count) { return count > 1 ? fill('heavy', name, count) : name; },
+            kg: function (kg) { return fill('kg', kg); },
+            otherFitnessBar: word('otherFitnessBar'),
+            afterQueue: function (value, max) { return fill('afterQueue', value, max); },
+            click: function (what) { return fill('click', what); },
+            clickCure: word('clickCure'),
+            pin: word('pin'),
+            unpin: word('unpin'),
+            editTitle: word('editTitle'),
+            editHelp: word('editHelp'),
+            tray: function (where) { return fill('tray', where); },
+            trays: [word('tray0'), word('tray1'), word('tray2'), word('tray3')],
+            collapse: word('collapse'),
+            reset: word('reset'),
+            cancel: word('cancel'),
+            save: word('save')
+        };
+
+        return said;
+    }
 
     // Under the game's look: the chip, lines and shading sit inside its bar, the tooltip blocks use its text styles.
     var CSS = [
@@ -416,10 +390,6 @@
         if (fitHost) fitTip(tipOfHost(fitHost));
 
         return 'ok';
-    }
-
-    function say() {
-        return held && held.zh ? TEXTS.zh : TEXTS.en;
     }
 
     function option(index) {
@@ -740,7 +710,7 @@
     function addPercent(rows, label, ratio, isLoss) {
         var change = percentChange(ratio);
 
-        if (change) rows.push([label + change, (ratio > 0) !== isLoss ? 'vs-good' : 'vs-bad']);
+        if (change) rows.push([label(change), (ratio > 0) !== isLoss ? 'vs-good' : 'vs-bad']);
     }
 
     function percentChange(ratio) {
@@ -1153,7 +1123,7 @@
     function trayLabel() {
         var text = say();
 
-        return text.tray + text.trays[editing ? editing.tray : 0];
+        return text.tray(text.trays[editing ? editing.tray : 0]);
     }
 
     function isHomeLayout(parts) {
@@ -1866,7 +1836,7 @@
         if (block) setClass(block, 'vs-bt-timed', isTimed);
     }
 
-    // The game's description a sentence to a row. A sentence ends at . ! ? before a space, or at a Chinese 。！？.
+    // The game's description a sentence to a row. A sentence ends at . ! ? before a space, or at a Chinese full stop, exclamation or question mark.
     function sentenceRows(body) {
         var text = body ? String(body.textContent || '') : '';
         var parts = text.replace(/([.!?])\s+/g, '$1\n').replace(/([\u3002\uff01\uff1f])\s*/g, '$1\n').split('\n');
@@ -2152,10 +2122,10 @@
         var hours = Math.floor(minutes % 1440 / 60);
         var rest = minutes % 60;
 
-        if (days > 0) return days + text.days + (hours ? ' ' + hours + text.hours : '');
-        if (hours > 0) return hours + text.hours + (rest ? ' ' + rest + text.minutes : '');
+        if (days > 0) return text.days(days) + (hours ? ' ' + text.hours(hours) : '');
+        if (hours > 0) return text.hours(hours) + (rest ? ' ' + text.minutes(rest) : '');
 
-        return rest + text.minutes;
+        return text.minutes(rest);
     }
 
     // ===== Page helpers =====
@@ -2328,5 +2298,5 @@
     document.addEventListener('mouseup', onUp, true);
     document.addEventListener('wheel', onWheel, { capture: true, passive: false });
 
-    window.__slvitals = { apply: apply, texts: TEXTS, edit: edit };
+    window.__slvitals = { apply: apply, edit: edit };
 })();

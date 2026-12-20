@@ -25,7 +25,7 @@ public static class PageData
     /// <param name="hasOtherFitnessBar">The Fitness Bar mod is installed too: the Fitness reading carries a third value, 1, and the bar's hover box says so.</param>
     /// <param name="hud">The HUD settings, with WarnAt already a percent; null sends none and the page keeps the game's HUD.</param>
     /// <param name="reading">What the HUD shows that changes with the game: the queue's projection, cures at hand, clicks.</param>
-    public static string Of(Vitals? vitals, GameNames names, bool isChinese, Options? options = null, bool hasOtherFitnessBar = false, HudOptions? hud = null,
+    public static string Of(Vitals? vitals, GameNames names, Options? options = null, bool hasOtherFitnessBar = false, HudOptions? hud = null,
         HudReading? reading = null)
     {
         if (vitals == null) return NoPlayer;
@@ -34,8 +34,7 @@ public static class PageData
 
         var data = new StringBuilder(1024);
 
-        data.Append("{zh:").Append(isChinese ? "true" : "false");
-        data.Append(",stats:[");
+        data.Append("{stats:[");
         AppendList(data, vitals.Stats, (text, stat) => text.Append('[').Append(Ratio(stat.Gain)).Append(',').Append(Ratio(stat.Loss)).Append(',')
             .Append(Ratio(stat.NaturalGain)).Append(',').Append(Ratio(stat.NaturalLoss)).Append(']'));
         data.Append("],buffs:[");

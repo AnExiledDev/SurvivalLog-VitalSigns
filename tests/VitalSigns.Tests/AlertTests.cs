@@ -186,7 +186,7 @@ public class AlertTests
     [Fact]
     public void A_low_stat_names_the_stat_and_its_value()
     {
-        var notice = AlertText.Of(new Alert(AlertStat.Satiety, AlertLevel.Low, 18, 100), isChinese: false);
+        var notice = AlertTexts.Of(new Alert(AlertStat.Satiety, AlertLevel.Low, 18, 100), isChinese: false);
 
         Assert.Equal(new AlertNotice("Satiety is low", "Satiety is down to 18/100.", false, "vitalsigns.alert.Satiety"), notice);
     }
@@ -194,17 +194,17 @@ public class AlertTests
     [Fact]
     public void Weakened_is_the_severe_one()
     {
-        Assert.True(AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), false).IsSevere);
-        Assert.False(AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).IsSevere);
-        Assert.Equal("Fitness close to Weakened", AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).Title);
+        Assert.True(AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), false).IsSevere);
+        Assert.False(AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).IsSevere);
+        Assert.Equal("Fitness close to Weakened", AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).Title);
     }
 
     [Fact]
     public void Each_stat_has_its_own_key_so_a_new_warning_replaces_its_old_one()
     {
-        var life = AlertText.Of(new Alert(AlertStat.Life, AlertLevel.Low, 10, 100), false).Key;
-        var near = AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).Key;
-        var weak = AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), false).Key;
+        var life = AlertTexts.Of(new Alert(AlertStat.Life, AlertLevel.Low, 10, 100), false).Key;
+        var near = AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.NearWeakened, 39, 100), false).Key;
+        var weak = AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), false).Key;
 
         Assert.NotEqual(life, near);
         Assert.Equal(near, weak);
@@ -214,7 +214,7 @@ public class AlertTests
     public void A_Chinese_game_gets_the_warnings_in_Chinese()
     {
         Assert.Equal(new AlertNotice("「精力」偏低", "「精力」只剩 15/100。", false, "vitalsigns.alert.Stamina"),
-            AlertText.Of(new Alert(AlertStat.Stamina, AlertLevel.Low, 15, 100), isChinese: true));
-        Assert.Equal("健康低于30", AlertText.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), true).Title);
+            AlertTexts.Of(new Alert(AlertStat.Stamina, AlertLevel.Low, 15, 100), isChinese: true));
+        Assert.Equal("健康低于30", AlertTexts.Of(new Alert(AlertStat.Fitness, AlertLevel.Weakened, 29, 100), true).Title);
     }
 }

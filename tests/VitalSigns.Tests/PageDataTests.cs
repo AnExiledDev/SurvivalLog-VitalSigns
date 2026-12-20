@@ -16,14 +16,14 @@ public class PageDataTests
             new CarryWeight(12345, 20000, 16000),
             new WellFedLine(80, 60, 100));
 
-        Assert.Equal("{zh:false,stats:[[0.25,-0.5,0,0.1],[0,0,0,0],[0,0,0,0],[0,0,1,0]],buffs:[[1300,90000,21600,1,0],[4,95000,0,1,0]],"
+        Assert.Equal("{stats:[[0.25,-0.5,0,0.1],[0,0,0,0],[0,0,0,0],[0,0,1,0]],buffs:[[1300,90000,21600,1,0],[4,95000,0,1,0]],"
             + "weight:[12345,20000,16000],wellFed:[80,60,100],names:{wellFed:\"Well Fed\",overweight:\"Encumbered\"},opt:[1,1,1,1,1,1],look:[1,0,0],ending:[3600,0],zoom:0.8,buffZoom:0.8,tipZoom:0.8,fit:null}", data);
     }
 
     [Fact]
     public void With_no_player_the_reading_is_null()
     {
-        Assert.Equal("null", PageData.Of(null, Readings.English, false));
+        Assert.Equal("null", PageData.Of(null, Readings.English));
     }
 
     [Fact]
@@ -57,9 +57,8 @@ public class PageDataTests
     [Fact]
     public void Names_are_quoted_so_any_text_reaches_the_page_whole()
     {
-        var data = Readings.Data(names: new GameNames("Well \"Fed\"", "超重"), isChinese: true);
+        var data = Readings.Data(names: new GameNames("Well \"Fed\"", "超重"));
 
-        Assert.StartsWith("{zh:true,", data);
         Assert.Contains("names:{wellFed:\"Well \\\"Fed\\\"\",overweight:\"超重\"}", data);
     }
 
