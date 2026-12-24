@@ -20,7 +20,7 @@ The game's stat bars show a value and nothing else. Food, buffs and debuffs quie
 - **Styles**: the hover boxes, the multiplier chips and the bar frames take the colors of the HUD style chosen in Exiled's Toolkit. The stat bars can be drawn flat or split into tenths, and a color-blind setting uses blue and orange in place of green and red.
 - **Sizes**: the bars and the buffs next to them are drawn at 80% of the game's size by default, and so are the bars' hover boxes. Set each from 50% to 150%.
 - **Darker hover boxes**: the stat hover boxes are as dark as the buff ones, so the HUD behind them no longer shows through.
-- **English or Chinese**: the mod's text is in Simplified Chinese when the game is set to Chinese, and in English otherwise. Buff names come from the game.
+- **Six languages**: the mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Buff names come from the game.
 - **Survives reloads**: the HUD can reload after a loading screen. The mod notices within a couple of seconds and draws everything again.
 - **Light on the game**: the mod reads your stats every couple of seconds and only sends them to the HUD when something changed.
 - **Settings apply at once**: every setting changed on the Mod Manager's Mods screen takes effect right away, with no restart. Turning the mod off takes away everything it draws and puts every buff back to its normal time.
@@ -61,7 +61,7 @@ Vital Signs was originally inspired by [Stats UI](https://www.nexusmods.com/surv
 
 ## Requirements
 
-- Survival Log 1.2.24510. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73) 0.15.0 or newer. Its Mods screen lets you pick the food, items, furniture actions, beds and buffs for the list settings from lists. Without it, type their IDs in the config file.
 - [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.36.0 or newer. Vital Signs does not load without it. The low stat warnings are its pop-ups, settings changed on the Mod Manager's Mods screen take effect at once through it, and the colors that match the HUD style come from it.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.14
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- In English, the picker says "Calming" and "min" where it said "Calm" and "m".
+- Made for Survival Log 1.2.24806.
+
 ## 0.12.13
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.36.0 or newer.

@@ -30,8 +30,8 @@ public class PickerLinesTests
 
     [Theory]
     [InlineData(100000, "1 d 3 h", "1天 3小时")]
-    [InlineData(1800, "30 m", "30分钟")]
-    [InlineData(20, "0 m", "0分钟")]
+    [InlineData(1800, "30 min", "30分钟")]
+    [InlineData(20, "0 min", "0分钟")]
     public void A_buffs_time_shows_at_most_two_parts(double seconds, string en, string zh)
     {
         Assert.Equal((en, zh), PickerLines.Duration(seconds));

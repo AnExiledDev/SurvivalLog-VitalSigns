@@ -1,0 +1,1065 @@
+{
+  "format": 1,
+  "language": "ru-RU",
+  "name": "Русский",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "VitalSigns.ActTexts.Stats.Satiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "Сытость"
+    },
+    "VitalSigns.ActTexts.Stats.Morale": {
+      "en": "Morale",
+      "zh": "心态",
+      "text": "Мораль"
+    },
+    "VitalSigns.ActTexts.Stats.Stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "Выносливость"
+    },
+    "VitalSigns.ActTexts.Stats.Life": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "Жизнь"
+    },
+    "VitalSigns.ActTexts.Eat": {
+      "en": "eat {0}",
+      "zh": "吃{0}",
+      "text": "съесть {0}"
+    },
+    "VitalSigns.ActTexts.Use": {
+      "en": "use {0}",
+      "zh": "使用{0}",
+      "text": "использовать {0}"
+    },
+    "VitalSigns.ActTexts.Times": {
+      "en": "{0}x {1}",
+      "zh": "{1} x{0}",
+      "text": "{1} x{0}"
+    },
+    "VitalSigns.ActTexts.AtPlace": {
+      "en": "{0} ({1})",
+      "zh": "{0} ({1})",
+      "text": "{0} ({1})"
+    },
+    "VitalSigns.ActTexts.Reasons.Off": {
+      "en": "turned off in the Vital Signs Actions settings",
+      "zh": "已在 Vital Signs 的 Actions 设置中关闭",
+      "text": "выключено в настройках Actions мода Vital Signs"
+    },
+    "VitalSigns.ActTexts.Reasons.Scanning": {
+      "en": "checking what you have at home...",
+      "zh": "正在查看家中物品...",
+      "text": "проверяем, что есть дома..."
+    },
+    "VitalSigns.ActTexts.Reasons.NoPlayer": {
+      "en": "nothing can be done right now",
+      "zh": "现在无法行动",
+      "text": "сейчас ничего нельзя сделать"
+    },
+    "VitalSigns.ActTexts.Reasons.Full": {
+      "en": "{0} is full",
+      "zh": "「{0}」已满",
+      "text": "{0} на максимуме"
+    },
+    "VitalSigns.ActTexts.Reasons.AtGoal": {
+      "en": "already at your goal",
+      "zh": "已达到目标",
+      "text": "цель уже достигнута"
+    },
+    "VitalSigns.ActTexts.Reasons.NoFood": {
+      "en": "no food at hand",
+      "zh": "身边没有可吃的食物",
+      "text": "под рукой нет еды"
+    },
+    "VitalSigns.ActTexts.Reasons.TooBig": {
+      "en": "all the food at hand would go past the maximum",
+      "zh": "现有食物都会超出上限",
+      "text": "любая еда под рукой превысит максимум"
+    },
+    "VitalSigns.ActTexts.Reasons.NoMorale": {
+      "en": "nothing at hand raises Morale now",
+      "zh": "现在没有能提升心态的行动",
+      "text": "сейчас нечем поднять мораль"
+    },
+    "VitalSigns.ActTexts.Reasons.RoutineEmpty": {
+      "en": "set up a routine in the Vital Signs MoraleRoutine setting first",
+      "zh": "请先在 Vital Signs 的 MoraleRoutine 设置中安排日常",
+      "text": "сначала составьте распорядок в настройке MoraleRoutine мода Vital Signs"
+    },
+    "VitalSigns.ActTexts.Reasons.RoutineNotReady": {
+      "en": "nothing in your routine can be done now",
+      "zh": "日常安排中的行动现在都不可用",
+      "text": "сейчас ничего из распорядка сделать нельзя"
+    },
+    "VitalSigns.ActTexts.Reasons.NoBed": {
+      "en": "no bed at home to use",
+      "zh": "家中没有可用的床",
+      "text": "дома нет подходящей кровати"
+    },
+    "VitalSigns.ActTexts.Reasons.BedNotReady": {
+      "en": "no bed can be used right now",
+      "zh": "现在没有床可以使用",
+      "text": "сейчас ни одну кровать нельзя использовать"
+    },
+    "VitalSigns.ActTexts.Reasons.NoLifeItems": {
+      "en": "none of your Life items are at hand",
+      "zh": "身边没有选定的恢复生命物品",
+      "text": "под рукой нет выбранных предметов для жизни"
+    },
+    "VitalSigns.ActTexts.Reasons.QueueBusy": {
+      "en": "the current action cannot be interrupted",
+      "zh": "当前行动无法打断",
+      "text": "текущее действие нельзя прервать"
+    },
+    "VitalSigns.ActTexts.CureWith": {
+      "en": "use {0} to cure {1}",
+      "zh": "使用{0}治疗「{1}」",
+      "text": "использовать {0} от «{1}»"
+    },
+    "VitalSigns.ActTexts.NoCureFor": {
+      "en": "nothing at hand cures {0}",
+      "zh": "身边没有能治疗「{0}」的物品",
+      "text": "под рукой нет средства от «{0}»"
+    },
+    "VitalSigns.ActTexts.Queued": {
+      "en": "Queued",
+      "zh": "已加入行动队列",
+      "text": "Очередь"
+    },
+    "VitalSigns.ActTexts.NoCureTitle": {
+      "en": "No cure queued",
+      "zh": "无法治疗",
+      "text": "Лечить нечем"
+    },
+    "VitalSigns.ActTexts.NothingFor": {
+      "en": "Nothing to do for {0}",
+      "zh": "「{0}」无事可做",
+      "text": "{0}: делать нечего"
+    },
+    "VitalSigns.ActTexts.NotTaken": {
+      "en": "the game did not take the action",
+      "zh": "游戏没有接受这个行动",
+      "text": "игра не приняла действие"
+    },
+    "VitalSigns.ActTexts.NotHome": {
+      "en": "not at home",
+      "zh": "不在家中",
+      "text": "вы не дома"
+    },
+    "VitalSigns.ActTexts.NoneHome": {
+      "en": "none at home",
+      "zh": "家中没有",
+      "text": "дома нет"
+    },
+    "VitalSigns.AlertTexts.WeakenedTitle": {
+      "en": "Fitness below 30",
+      "zh": "健康低于30",
+      "text": "Здоровье ниже 30"
+    },
+    "VitalSigns.AlertTexts.WeakenedBody": {
+      "en": "Fitness {0}: you are Weakened.",
+      "zh": "健康 {0}，你已陷入「亚健康」。",
+      "text": "Здоровье {0}: у вас «Ослабление»."
+    },
+    "VitalSigns.AlertTexts.NearTitle": {
+      "en": "Fitness close to Weakened",
+      "zh": "健康接近「亚健康」",
+      "text": "Здоровье близко к «Ослаблению»"
+    },
+    "VitalSigns.AlertTexts.NearBody": {
+      "en": "Fitness {0}. Below 30 you become Weakened.",
+      "zh": "健康 {0}，低于30会陷入「亚健康」。",
+      "text": "Здоровье {0}. Ниже 30 вы получите «Ослабление»."
+    },
+    "VitalSigns.AlertTexts.LowTitle": {
+      "en": "{0} is low",
+      "zh": "「{0}」偏低",
+      "text": "{0} на исходе"
+    },
+    "VitalSigns.AlertTexts.LowBody": {
+      "en": "{0} is down to {1}.",
+      "zh": "「{0}」只剩 {1}。",
+      "text": "{0}: осталось {1}."
+    },
+    "VitalSigns.PageTexts.Lines.value": {
+      "en": "Value {0} / {1}",
+      "zh": "数值 {0} / {1}",
+      "text": "Значение {0} / {1}"
+    },
+    "VitalSigns.PageTexts.Lines.gain": {
+      "en": "Gains {0}",
+      "zh": "增加 {0}",
+      "text": "Прирост {0}"
+    },
+    "VitalSigns.PageTexts.Lines.loss": {
+      "en": "Losses {0}",
+      "zh": "减少 {0}",
+      "text": "Потери {0}"
+    },
+    "VitalSigns.PageTexts.Lines.naturalGain": {
+      "en": "Natural recovery {0}",
+      "zh": "自然恢复 {0}",
+      "text": "Естественное восстановление {0}"
+    },
+    "VitalSigns.PageTexts.Lines.naturalLoss": {
+      "en": "Natural drain {0}",
+      "zh": "自然消耗 {0}",
+      "text": "Естественный расход {0}"
+    },
+    "VitalSigns.PageTexts.Lines.food": {
+      "en": "{0} {1}",
+      "zh": "{0} {1}",
+      "text": "{0} {1}"
+    },
+    "VitalSigns.PageTexts.Lines.coming": {
+      "en": "{0}: {1} over {2}",
+      "zh": "「{0}」：{2}内 {1}",
+      "text": "{0}: {1} за {2}"
+    },
+    "VitalSigns.PageTexts.Lines.wellFed": {
+      "en": "You get {0} at {1} or more and lose it below {2}.",
+      "zh": "饱腹达到{1}获得「{0}」，低于{2}失去。",
+      "text": "«{0}» появляется при {1} и выше и пропадает ниже {2}."
+    },
+    "VitalSigns.PageTexts.Lines.everyHour": {
+      "en": "{0} each hour",
+      "zh": "{0}每小时",
+      "text": "{0} каждый час"
+    },
+    "VitalSigns.PageTexts.Lines.everyHours": {
+      "en": "{0} every {1}h",
+      "zh": "{0}每{1}小时",
+      "text": "{0} каждые {1} ч"
+    },
+    "VitalSigns.PageTexts.Lines.start": {
+      "en": "{0} when it starts",
+      "zh": "开始时{0}",
+      "text": "{0} в начале"
+    },
+    "VitalSigns.PageTexts.Lines.end": {
+      "en": "{0} when it ends",
+      "zh": "结束时{0}",
+      "text": "{0} в конце"
+    },
+    "VitalSigns.PageTexts.Lines.max": {
+      "en": "Max {0}",
+      "zh": "{0}上限",
+      "text": "{0} (макс.)"
+    },
+    "VitalSigns.PageTexts.Lines.gainFx": {
+      "en": "{0} gain",
+      "zh": "{0}增加",
+      "text": "{0}: прирост"
+    },
+    "VitalSigns.PageTexts.Lines.lossFx": {
+      "en": "{0} loss",
+      "zh": "{0}减少",
+      "text": "{0}: потери"
+    },
+    "VitalSigns.PageTexts.Lines.other": {
+      "en": "Other",
+      "zh": "其他",
+      "text": "Другое"
+    },
+    "VitalSigns.PageTexts.Lines.speed": {
+      "en": "Move speed",
+      "zh": "移动速度",
+      "text": "Скорость передвижения"
+    },
+    "VitalSigns.PageTexts.Lines.satietyFood": {
+      "en": "{0} Satiety",
+      "zh": "{0}饱腹",
+      "text": "{0}: сытость"
+    },
+    "VitalSigns.PageTexts.Lines.moraleFood": {
+      "en": "{0} Morale",
+      "zh": "{0}心态",
+      "text": "{0}: мораль"
+    },
+    "VitalSigns.PageTexts.Lines.layers": {
+      "en": "Layers",
+      "zh": "层数",
+      "text": "Слои"
+    },
+    "VitalSigns.PageTexts.Lines.suppressed": {
+      "en": "Suppressed by {0}",
+      "zh": "已被「{0}」压制",
+      "text": "Подавлено: {0}"
+    },
+    "VitalSigns.PageTexts.Lines.suppressor": {
+      "en": "Analgesia",
+      "zh": "镇痛",
+      "text": "Обезболивание"
+    },
+    "VitalSigns.PageTexts.Lines.cureWith": {
+      "en": "Cure with",
+      "zh": "治愈",
+      "text": "Чем вылечить"
+    },
+    "VitalSigns.PageTexts.Lines.suppressWith": {
+      "en": "Suppress with",
+      "zh": "压制",
+      "text": "Чем подавить"
+    },
+    "VitalSigns.PageTexts.Lines.days": {
+      "en": "{0}d",
+      "zh": "{0}天",
+      "text": "{0} д"
+    },
+    "VitalSigns.PageTexts.Lines.hours": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0} ч"
+    },
+    "VitalSigns.PageTexts.Lines.minutes": {
+      "en": "{0}m",
+      "zh": "{0}分",
+      "text": "{0} мин"
+    },
+    "VitalSigns.PageTexts.Lines.carrying": {
+      "en": "Carrying",
+      "zh": "负重",
+      "text": "Вы несёте"
+    },
+    "VitalSigns.PageTexts.Lines.load": {
+      "en": "{0} / {1} kg",
+      "zh": "{0} / {1} 千克",
+      "text": "{0} / {1} кг"
+    },
+    "VitalSigns.PageTexts.Lines.room": {
+      "en": "Room before {0}",
+      "zh": "距离「{0}」还有",
+      "text": "Запас до «{0}»"
+    },
+    "VitalSigns.PageTexts.Lines.over": {
+      "en": "{0} kg over",
+      "zh": "超出 {0} 千克",
+      "text": "{0} кг лишних"
+    },
+    "VitalSigns.PageTexts.Lines.heaviest": {
+      "en": "Heaviest items",
+      "zh": "最重的物品",
+      "text": "Самые тяжёлые предметы"
+    },
+    "VitalSigns.PageTexts.Lines.heavy": {
+      "en": "{0} x{1}",
+      "zh": "{0} x{1}",
+      "text": "{0} x{1}"
+    },
+    "VitalSigns.PageTexts.Lines.kg": {
+      "en": "{0} kg",
+      "zh": "{0} 千克",
+      "text": "{0} кг"
+    },
+    "VitalSigns.PageTexts.Lines.fitness": {
+      "en": "Fitness",
+      "zh": "健康",
+      "text": "Здоровье"
+    },
+    "VitalSigns.PageTexts.Lines.fitAbout": {
+      "en": "High Fitness lowers your chance of getting sick. Below 30 you become Weakened. Staying Hungry or Fatigued for too long lowers it. Food that gives Fitness raises it.",
+      "zh": "良好的健康可以降低生病的概率。低于30会陷入「亚健康」。长期「饥饿」或「疲劳」会降低健康。食用带有健康加成的食物可以提高健康。",
+      "text": "Чем выше здоровье, тем меньше шанс заболеть. Ниже 30 вы получаете «Ослабление». Если слишком долго держатся «Голод» или «Усталость», здоровье падает. Его поднимает еда, которая даёт здоровье."
+    },
+    "VitalSigns.PageTexts.Lines.weakened": {
+      "en": "Below 30, so you are Weakened.",
+      "zh": "低于30，你处于「亚健康」状态。",
+      "text": "Ниже 30, поэтому у вас «Ослабление»."
+    },
+    "VitalSigns.PageTexts.Lines.nearWeakened": {
+      "en": "Close to Weakened: lose {0} more and it drops below 30.",
+      "zh": "接近「亚健康」：再降低 {0} 点就会低于30。",
+      "text": "Близко к «Ослаблению»: ещё -{0}, и здоровье будет ниже 30."
+    },
+    "VitalSigns.PageTexts.Lines.aboveWeakened": {
+      "en": "{0} above 30, where Weakened starts.",
+      "zh": "比「亚健康」的界线30高 {0} 点。",
+      "text": "На {0} выше 30, где начинается «Ослабление»."
+    },
+    "VitalSigns.PageTexts.Lines.otherFitnessBar": {
+      "en": "An old Fitness Bar mod is also installed, so you see two Fitness bars. Remove FitnessBar.dll from BepInEx/plugins, or update it to 0.1.2 or newer.",
+      "zh": "同时安装了旧版 Fitness Bar 模组，所以会显示两个健康条。请从 BepInEx/plugins 中删除 FitnessBar.dll，或将其更新到 0.1.2 或更高版本。",
+      "text": "Также установлен старый мод Fitness Bar, поэтому вы видите две шкалы здоровья. Удалите FitnessBar.dll из BepInEx/plugins или обновите его до 0.1.2 или новее."
+    },
+    "VitalSigns.PageTexts.Lines.afterQueue": {
+      "en": "After the queue {0} / {1}",
+      "zh": "队列完成后 {0} / {1}",
+      "text": "После очереди {0} / {1}"
+    },
+    "VitalSigns.PageTexts.Lines.click": {
+      "en": "Click: {0}",
+      "zh": "点击：{0}",
+      "text": "Клик: {0}"
+    },
+    "VitalSigns.PageTexts.Lines.clickCure": {
+      "en": "Click to queue a cure",
+      "zh": "点击加入治疗",
+      "text": "Клик: лечение в очередь"
+    },
+    "VitalSigns.PageTexts.Lines.pin": {
+      "en": "Shift+click to pin",
+      "zh": "Shift+点击置顶",
+      "text": "Shift+клик: закрепить"
+    },
+    "VitalSigns.PageTexts.Lines.unpin": {
+      "en": "Shift+click to unpin",
+      "zh": "Shift+点击取消置顶",
+      "text": "Shift+клик: открепить"
+    },
+    "VitalSigns.PageTexts.Lines.editTitle": {
+      "en": "Move the bars",
+      "zh": "调整属性条",
+      "text": "Перемещение шкал"
+    },
+    "VitalSigns.PageTexts.Lines.editHelp": {
+      "en": "Drag a bar to move it, scroll on it to resize it. Hold Shift to move or resize all of them together.",
+      "zh": "拖动属性条可移动，在上面滚动滚轮可缩放。按住 Shift 可一起移动或缩放全部属性条。",
+      "text": "Перетащите шкалу, чтобы её переместить, покрутите на ней колесо мыши, чтобы изменить размер. Удерживайте Shift, чтобы перемещать все шкалы или менять их размер вместе."
+    },
+    "VitalSigns.PageTexts.Lines.tray": {
+      "en": "Buffs: {0}",
+      "zh": "状态位置：{0}",
+      "text": "Баффы: {0}"
+    },
+    "VitalSigns.PageTexts.Lines.tray0": {
+      "en": "Left",
+      "zh": "左侧",
+      "text": "Влево"
+    },
+    "VitalSigns.PageTexts.Lines.tray1": {
+      "en": "Right",
+      "zh": "右侧",
+      "text": "Вправо"
+    },
+    "VitalSigns.PageTexts.Lines.tray2": {
+      "en": "Above",
+      "zh": "上方",
+      "text": "Сверху"
+    },
+    "VitalSigns.PageTexts.Lines.tray3": {
+      "en": "Below",
+      "zh": "下方",
+      "text": "Снизу"
+    },
+    "VitalSigns.PageTexts.Lines.collapse": {
+      "en": "Collapse buffs",
+      "zh": "收起状态",
+      "text": "Свернуть баффы"
+    },
+    "VitalSigns.PageTexts.Lines.reset": {
+      "en": "Reset",
+      "zh": "重置",
+      "text": "Сбросить"
+    },
+    "VitalSigns.PageTexts.Lines.cancel": {
+      "en": "Cancel",
+      "zh": "取消",
+      "text": "Отмена"
+    },
+    "VitalSigns.PageTexts.Lines.save": {
+      "en": "Save",
+      "zh": "保存",
+      "text": "Сохранить"
+    },
+    "VitalSigns.PickerTexts.ChangeComma": {
+      "en": ", ",
+      "zh": "，",
+      "text": ", "
+    },
+    "VitalSigns.PickerTexts.HaveCount": {
+      "en": "You have {0}",
+      "zh": "你有 {0} 个",
+      "text": "У вас есть: {0}"
+    },
+    "VitalSigns.PickerTexts.HaveKinds.One": {
+      "en": "You have {0} kind",
+      "zh": "你有 {0} 种",
+      "text": "У вас {0} вид"
+    },
+    "VitalSigns.PickerTexts.HaveKinds.Many": {
+      "en": "You have {0} kinds",
+      "zh": "你有 {0} 种",
+      "text": "У вас {0} видов",
+      "counts": {
+        "one": "У вас {0} вид",
+        "few": "У вас {0} вида",
+        "many": "У вас {0} видов",
+        "other": "У вас {0} вида"
+      }
+    },
+    "VitalSigns.PickerTexts.AtHome": {
+      "en": "In your house",
+      "zh": "家里有",
+      "text": "Есть дома"
+    },
+    "VitalSigns.PickerTexts.Days": {
+      "en": "{0} d",
+      "zh": "{0}天",
+      "text": "{0} д"
+    },
+    "VitalSigns.PickerTexts.Hours": {
+      "en": "{0} h",
+      "zh": "{0}小时",
+      "text": "{0} ч"
+    },
+    "VitalSigns.PickerTexts.Minutes": {
+      "en": "{0} min",
+      "zh": "{0}分钟",
+      "text": "{0} мин"
+    },
+    "VitalSigns.PickerTexts.AnyGroup": {
+      "en": "Any of a kind",
+      "zh": "任意一类",
+      "text": "По виду"
+    },
+    "VitalSigns.PickerTexts.AnyOf": {
+      "en": "Any {0}",
+      "zh": "任意{0}",
+      "text": "Любое: {0}"
+    },
+    "VitalSigns.PickerTexts.Dishes": {
+      "en": "Cooked Dish",
+      "zh": "料理",
+      "text": "Готовое блюдо"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Calming": {
+      "en": "Calming",
+      "zh": "平静",
+      "text": "Спокойствие"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Food and sickness": {
+      "en": "Food and sickness",
+      "zh": "饮食与疾病",
+      "text": "Еда и болезни"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Mood": {
+      "en": "Mood",
+      "zh": "心态",
+      "text": "Настроение"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Energy and sleep": {
+      "en": "Energy and sleep",
+      "zh": "精力与睡眠",
+      "text": "Силы и сон"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Exercise and weather": {
+      "en": "Exercise and weather",
+      "zh": "运动与天气",
+      "text": "Спорт и погода"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Health and injury": {
+      "en": "Health and injury",
+      "zh": "健康与伤病",
+      "text": "Здоровье и травмы"
+    },
+    "VitalSigns.PickerTexts.BuffKinds.Exploration": {
+      "en": "Exploration",
+      "zh": "探索",
+      "text": "Исследование"
+    },
+    "VitalSigns.PickerTexts.Talents": {
+      "en": "Talents",
+      "zh": "天赋",
+      "text": "Таланты"
+    },
+    "VitalSigns.PickerTexts.Sleep": {
+      "en": "Sleep: {0}.",
+      "zh": "睡觉：{0}。",
+      "text": "Сон: {0}."
+    },
+    "VitalSigns.PickerTexts.Nap": {
+      "en": "Nap: {0}.",
+      "zh": "小睡：{0}。",
+      "text": "Дремота: {0}."
+    },
+    "VitalSigns.PickerTexts.AnyLife": {
+      "en": "Every one of this kind you have, the most Life first.",
+      "zh": "你拥有的这一类物品，恢复生命多的先用。",
+      "text": "Все ваши предметы этого вида, сначала те, что дают больше жизни."
+    },
+    "VitalSigns.PickerTexts.AnyMorale": {
+      "en": "The one of this kind you have that gives the most Morale.",
+      "zh": "你拥有的这一类物品中提升心态最多的一个。",
+      "text": "Тот ваш предмет этого вида, который даёт больше всего морали."
+    },
+    "VitalSigns.PickerTexts.AnySkip": {
+      "en": "A click never eats anything of this kind.",
+      "zh": "点击时不吃这一类的任何食物。",
+      "text": "По клику еда этого вида никогда не съедается."
+    },
+    "VitalSigns.PickerTexts.FurnitureGroup": {
+      "en": "Furniture actions",
+      "zh": "家具行动",
+      "text": "Действия с мебелью"
+    },
+    "VitalSigns.PickerTexts.AtHomeGroup": {
+      "en": "At home",
+      "zh": "家里的",
+      "text": "Дома"
+    },
+    "VitalSigns.PickerTexts.BuiltGroup": {
+      "en": "Can be built",
+      "zh": "可以建造",
+      "text": "Можно построить"
+    },
+    "VitalSigns.PickerTexts.ElsewhereGroup": {
+      "en": "Elsewhere",
+      "zh": "其他地方",
+      "text": "В другом месте"
+    },
+    "VitalSigns.PickerTexts.AtFurniture": {
+      "en": "{0}, at the {1}",
+      "zh": "{0}，在「{1}」",
+      "text": "{0}, где: {1}"
+    },
+    "VitalSigns.PickerTexts.BedTwin": {
+      "en": "{0} (#{1})",
+      "zh": "{0}（#{1}）",
+      "text": "{0} (#{1})"
+    },
+    "VitalSigns.PickerTexts.Lasts": {
+      "en": "Lasts {0}. {1}",
+      "zh": "持续 {0}。{1}",
+      "text": "Длится {0}. {1}"
+    },
+    "VitalSigns.PickerTexts.Blank.Actions.LifeItems": {
+      "en": "Empty: a click uses any item that restores Life, smallest first, from what you have.",
+      "zh": "留空：点击时从你身边的物品里使用任何恢复生命的物品，先用小的。",
+      "text": "Пусто: клик использует любые ваши предметы, которые восстанавливают жизнь, начиная с самых слабых."
+    },
+    "VitalSigns.PickerTexts.Blank.Actions.FoodSkip": {
+      "en": "Empty: a click may eat any food.",
+      "zh": "留空：点击时什么食物都可以吃。",
+      "text": "Пусто: по клику может быть съедена любая еда."
+    },
+    "VitalSigns.PickerTexts.Blank.Actions.BedModes": {
+      "en": "Empty: every bed is on Auto.",
+      "zh": "留空：所有的床都是 Auto。",
+      "text": "Пусто: для всех кроватей действует Auto."
+    },
+    "VitalSigns.PickerTexts.Blank.Actions.MoraleRoutine": {
+      "en": "Empty: no routine yet. With MoraleMode on Routine, a click does these in order.",
+      "zh": "留空：还没有日常安排。MoraleMode 为 Routine 时，点击会按顺序做这些。",
+      "text": "Пусто: распорядка пока нет. Если в MoraleMode выбрано Routine, клик выполняет эти действия по порядку."
+    },
+    "VitalSigns.PickerTexts.Blank.Hud.FavouriteBuffs": {
+      "en": "Empty: no pinned buffs. Shift-click a buff on the HUD to pin it.",
+      "zh": "留空：没有固定的状态。在界面上按住 Shift 点击状态即可固定。",
+      "text": "Пусто: закреплённых баффов нет. Нажмите на бафф на HUD с Shift, чтобы его закрепить."
+    },
+    "VitalSigns.PickerTexts.Blank.Timers.Buffs": {
+      "en": "Empty: every buff follows its category and global multipliers.",
+      "zh": "留空：所有状态都按类别倍数和全局倍数。",
+      "text": "Пусто: для всех баффов действуют множители категорий и общие множители."
+    },
+    "VitalSigns.about.Name": {
+      "en": "Vital Signs",
+      "zh": "生命体征",
+      "text": "Vital Signs"
+    },
+    "VitalSigns.about.Description": {
+      "en": "Shows more about your stats on the HUD: each stat's gain multiplier, shading for the losses still to come, the Well Fed lines on the Satiety bar, where the queue will leave each stat, a timer stripe on each buff that ends, buff effects and cures in the hover boxes, the weight you carry, trend arrows and a pulse on buffs about to end. Click a bar to eat, sleep, raise Morale or use Life items, and click a debuff to cure it. Turn the clicks on under Hud and set them up under Actions. Bars can hide while full, show while exploring and be moved in a layout editor. You can also set how long buffs last and how fast each stat falls and rises.",
+      "zh": "在屏幕上显示更多属性信息：各项属性的增益倍率、即将扣除量的阴影、「饱腹」条上的「饱腹富余」界线、队列完成后各属性的位置、每个有时限的状态上的计时条、悬停提示里的状态效果与治疗物品、当前负重、趋势箭头，以及即将结束的状态的闪烁提示。点击属性条可以吃东西、睡觉、提升「心态」或使用「生命」物品，点击负面状态可以治疗。点击功能在 Hud 中开启，在 Actions 中设置。属性条可以在满时隐藏、在探索时显示，并能在布局编辑器中移动。还能设置状态持续多久，以及每项属性下降和上升的速度。",
+      "text": "Показывает на HUD больше сведений о ваших показателях: множитель прироста каждого показателя, затенение будущих потерь, отметки «Полный желудок» на шкале сытости, какими будут показатели после очереди, полоску времени на каждом баффе, который заканчивается, эффекты баффов и лекарства в подсказках, вес, который вы несёте, стрелки изменений и мигание баффов, которые вот-вот закончатся. Нажмите на шкалу, чтобы поесть, поспать, поднять мораль или использовать предметы для жизни, а на дебафф, чтобы его вылечить. Клики включаются в Hud и настраиваются в Actions. Шкалы можно скрывать, пока они полные, показывать на вылазке и двигать в редакторе расположения. Ещё можно задать, сколько длятся баффы и как быстро падает и растёт каждый показатель."
+    },
+    "VitalSigns.config.Actions.ClickSatiety": {
+      "en": "A click on the Satiety bar eats food that raises it, as FoodGoal says.",
+      "zh": "点击「饱腹」条时吃能提升它的食物，按 FoodGoal 的设置。",
+      "text": "Клик по шкале сытости: съесть еду, которая её поднимает, как задано в FoodGoal."
+    },
+    "VitalSigns.config.Actions.ClickMorale": {
+      "en": "A click on the Morale bar does something that raises it, as MoraleMode says.",
+      "zh": "点击「心态」条时做能提升它的事，按 MoraleMode 的设置。",
+      "text": "Клик по шкале морали: сделать то, что её поднимает, как задано в MoraleMode."
+    },
+    "VitalSigns.config.Actions.ClickStamina": {
+      "en": "A click on the Stamina bar rests in the best bed at home, as BedModes says.",
+      "zh": "点击「精力」条时在家中最好的床上休息，按 BedModes 的设置。",
+      "text": "Клик по шкале выносливости: отдохнуть в лучшей кровати дома, как задано в BedModes."
+    },
+    "VitalSigns.config.Actions.ClickLife": {
+      "en": "A click on the Life bar uses the items in LifeItems.",
+      "zh": "点击「生命」条时使用 LifeItems 中的物品。",
+      "text": "Клик по шкале жизни: использовать предметы из LifeItems."
+    },
+    "VitalSigns.config.Actions.UseHomeStorage": {
+      "en": "Let clicks use items from the home storage too while you are at home, not only the bag.",
+      "zh": "在家时，点击也可以使用家中储物里的物品，而不只是背包里的。",
+      "text": "Пока вы дома, клики могут брать предметы и из домашнего хранилища, а не только из сумки."
+    },
+    "VitalSigns.config.Actions.AddToQueue": {
+      "en": "Add a click's actions after the ones already queued. Off: they replace the queue, unless what you are doing now can't be stopped. Then they still go after it.",
+      "zh": "点击的行动排在已有行动之后。关闭后会替换整个队列，但如果当前的行动不能打断，仍会排在后面。",
+      "text": "Добавлять действия клика после тех, что уже в очереди. Выкл.: они заменяют очередь, но если текущее действие нельзя прервать, всё равно встают после него."
+    },
+    "VitalSigns.config.Actions.Toasts": {
+      "en": "Say in a toast what a click queued, or why it queued nothing.",
+      "zh": "用提示说明点击加入了什么，或为什么没有加入。",
+      "text": "Показывать в уведомлении, что клик поставил в очередь или почему не поставил ничего."
+    },
+    "VitalSigns.config.Actions.FoodGoal": {
+      "en": "How much a click on Satiety eats. Max: up to the maximum. WellFed: up to Well Fed. AboveWellFed: eats past Well Fed by the percent set in FoodAbovePercent. Food that would go past the maximum is never eaten.",
+      "zh": "点击「饱腹」吃到多少。Max：吃到上限。WellFed：吃到「饱腹富余」。AboveWellFed：比「饱腹富余」再多吃 FoodAbovePercent 设定的百分比。会超出上限的食物不会吃。",
+      "text": "Сколько съедать по клику на сытость. Max: до максимума. WellFed: до «Полного желудка». AboveWellFed: больше «Полного желудка» на процент из FoodAbovePercent. Еда, которая превысит максимум, никогда не съедается."
+    },
+    "VitalSigns.config.Actions.FoodAbovePercent": {
+      "en": "With FoodGoal on AboveWellFed, how far past Well Fed a click eats, in percent of the maximum, from 0 to 100.",
+      "zh": "FoodGoal 为 AboveWellFed 时，比「饱腹富余」再多吃多少，为上限的百分比，范围 0 到 100。",
+      "text": "Если в FoodGoal выбрано AboveWellFed: насколько больше «Полного желудка» съедать по клику, в процентах от максимума, от 0 до 100."
+    },
+    "VitalSigns.config.Actions.FoodMostItems": {
+      "en": "The most food one click on Satiety eats, from 1 to 10.",
+      "zh": "每次点击「饱腹」最多吃几件食物，范围 1 到 10。",
+      "text": "Сколько еды самое большее съедается за один клик по сытости, от 1 до 10."
+    },
+    "VitalSigns.config.Actions.FoodSkip": {
+      "en": "Food a click never eats, split by commas (i1203,g1002). Write i and an item id for one food, or g and a food kind for every food of that kind.",
+      "zh": "点击时不吃的食物，用逗号分隔（如 i1203,g1002）。填写 i 加物品编号表示一种食物，或 g 加食物种类表示这一类全部。",
+      "text": "Еда, которая по клику никогда не съедается, через запятую (i1203,g1002). Напишите i и id предмета для одного продукта или g и вид еды для всей еды этого вида."
+    },
+    "VitalSigns.config.Actions.FoodAvoidMoraleLoss": {
+      "en": "Leave out food that lowers Morale.",
+      "zh": "不吃会降低心态的食物。",
+      "text": "Не брать еду, которая снижает мораль."
+    },
+    "VitalSigns.config.Actions.BedModes": {
+      "en": "How a click on Stamina uses each bed type, as type:mode split by commas (20001:Sleep). Auto naps when NapBelow percent or less of your Stamina is missing, and sleeps otherwise. Sleep always sleeps and Nap always naps. Skip never uses that bed. A bed type that isn't listed is on Auto.",
+      "zh": "点击「精力」时如何使用每种床，格式为 类型:方式，用逗号分隔（如 20001:Sleep）。Auto：精力只缺 NapBelow 百分比或更少时小睡，否则睡觉。Sleep 总是睡觉，Nap 总是小睡。Skip 不用这种床。未列出的床为 Auto。",
+      "text": "Как клик по выносливости использует каждый тип кровати, в виде тип:режим через запятую (20001:Sleep). Auto: дремота, если не хватает NapBelow процентов выносливости или меньше, иначе сон. Sleep: всегда сон. Nap: всегда дремота. Skip: никогда не использовать эту кровать. Для типов не из списка действует Auto."
+    },
+    "VitalSigns.config.Actions.NapBelow": {
+      "en": "With a bed on Auto, a click naps when this much Stamina or less is missing, and sleeps when more is missing. In percent of the maximum, from 0 to 100.",
+      "zh": "床为 Auto 时，缺少的精力不超过上限的这个百分比就小睡，否则睡觉，范围 0 到 100。",
+      "text": "Для кроватей с Auto: если не хватает столько выносливости или меньше, клик выбирает дремоту, а если больше, то сон. В процентах от максимума, от 0 до 100."
+    },
+    "VitalSigns.config.Actions.MoraleMode": {
+      "en": "What a click on Morale queues. Best: one action. Actions that also raise another stat come first, then the one with the biggest gain. Clicking again while it is queued picks the next one. Routine: every action in MoraleRoutine that can be done now, in order.",
+      "zh": "点击「心态」加入什么。Best：一个行动，优先选同时提升其他属性的，其次是提升最多的。已在队列中时再点一次会选下一个。Routine：按顺序加入 MoraleRoutine 中现在能做的全部行动。",
+      "text": "Что клик по морали ставит в очередь. Best: одно действие. Сначала те, что поднимают и другой показатель, затем то, что даёт больше всего. Если оно уже в очереди, повторный клик выбирает следующее. Routine: все действия из MoraleRoutine, которые сейчас можно сделать, по порядку."
+    },
+    "VitalSigns.config.Actions.MoraleRoutine": {
+      "en": "Your Morale routine, in order, split by commas (f12,i1203,g3). Write f and a furniture action id, i and an item id, or g and an item kind to use the item of that kind you have that gives the most Morale.",
+      "zh": "你的心态日常安排，按顺序，用逗号分隔（如 f12,i1203,g3）。填写 f 加家具行动编号、i 加物品编号，或 g 加物品种类，表示使用你拥有的这一类中提升心态最多的一个。",
+      "text": "Ваш распорядок для морали, по порядку, через запятую (f12,i1203,g3). Напишите f и id действия с мебелью, i и id предмета или g и вид предметов, чтобы использовать тот ваш предмет этого вида, который даёт больше всего морали."
+    },
+    "VitalSigns.config.Actions.MoraleItems": {
+      "en": "Let Best use items that raise Morale too, not only furniture.",
+      "zh": "Best 也可以使用提升心态的物品，而不只是家具。",
+      "text": "Разрешить Best использовать и предметы, которые поднимают мораль, а не только мебель."
+    },
+    "VitalSigns.config.Actions.AvoidLifeLoss": {
+      "en": "Leave out Morale actions and food that cost Life.",
+      "zh": "不做会减少生命的心态行动，也不吃会减少生命的食物。",
+      "text": "Не брать действия для морали и еду, которые отнимают жизнь."
+    },
+    "VitalSigns.config.Actions.LifeItems": {
+      "en": "The items a click on Life uses, in order, split by commas (i1203,g900). Write i and an item id, or g and an item kind to use every item of that kind you have, the one that restores the most Life first. Empty: any item that restores Life, the one that restores the least first.",
+      "zh": "点击「生命」时使用的物品，按顺序，用逗号分隔（如 i1203,g900）。填写 i 加物品编号，或 g 加物品种类表示你拥有的这一类全部，恢复生命多的先用。留空为使用任何恢复生命的物品，恢复少的先用。",
+      "text": "Предметы, которые использует клик по жизни, по порядку, через запятую (i1203,g900). Напишите i и id предмета или g и вид предметов, чтобы использовать все ваши предметы этого вида, начиная с тех, что восстанавливают больше всего жизни. Пусто: любые предметы, которые восстанавливают жизнь, начиная с самых слабых."
+    },
+    "VitalSigns.config.Actions.LifeMostItems": {
+      "en": "The most items one click on Life uses, from 1 to 10. It stops once Life is full.",
+      "zh": "每次点击「生命」最多使用几件物品，范围 1 到 10。生命满了就停止。",
+      "text": "Сколько предметов самое большее использует один клик по жизни, от 1 до 10. Когда жизнь полная, он останавливается."
+    },
+    "VitalSigns.config.Alerts.BuffEndingPulse": {
+      "en": "Make a good buff pulse when it is about to end, so you can renew it in time. How soon is BuffEndingMinutes.",
+      "zh": "增益状态即将结束时闪烁提示，方便及时续上。提前多久由 BuffEndingMinutes 决定。",
+      "text": "Хороший бафф мигает, когда вот-вот закончится, чтобы вы успели его обновить. За сколько до конца, задаёт BuffEndingMinutes."
+    },
+    "VitalSigns.config.Alerts.BuffEndingMinutes": {
+      "en": "How many game minutes before a buff ends it starts to pulse, from 5 to 720. 60 is one game hour.",
+      "zh": "状态结束前多少分钟（游戏时间）开始闪烁，范围 5 到 720。60 为游戏中的一小时。",
+      "text": "За сколько игровых минут до конца бафф начинает мигать, от 5 до 720. 60 это один игровой час."
+    },
+    "VitalSigns.config.Alerts.BuffEndingDebuffs": {
+      "en": "Make debuffs pulse too when they are about to end. Only applies when BuffEndingPulse is on.",
+      "zh": "负面状态即将结束时也闪烁提示。仅在开启 BuffEndingPulse 时生效。",
+      "text": "Дебаффы тоже мигают, когда вот-вот закончатся. Работает, только если включено BuffEndingPulse."
+    },
+    "VitalSigns.config.Alerts.Satiety": {
+      "en": "Show a warning when Satiety drops to LowAt percent of its maximum.",
+      "zh": "「饱腹」降到上限的 LowAt 百分比时显示提醒。",
+      "text": "Показывать предупреждение, когда сытость падает до LowAt процентов от максимума."
+    },
+    "VitalSigns.config.Alerts.Morale": {
+      "en": "Show a warning when Morale drops to LowAt percent of its maximum.",
+      "zh": "「心态」降到上限的 LowAt 百分比时显示提醒。",
+      "text": "Показывать предупреждение, когда мораль падает до LowAt процентов от максимума."
+    },
+    "VitalSigns.config.Alerts.Stamina": {
+      "en": "Show a warning when Stamina drops to LowAt percent of its maximum.",
+      "zh": "「精力」降到上限的 LowAt 百分比时显示提醒。",
+      "text": "Показывать предупреждение, когда выносливость падает до LowAt процентов от максимума."
+    },
+    "VitalSigns.config.Alerts.Life": {
+      "en": "Show a warning when Life drops to LowAt percent of its maximum.",
+      "zh": "「生命」降到上限的 LowAt 百分比时显示提醒。",
+      "text": "Показывать предупреждение, когда жизнь падает до LowAt процентов от максимума."
+    },
+    "VitalSigns.config.Alerts.Fitness": {
+      "en": "Show a warning when Fitness drops below 40, close to Weakened, and again below 30, where you become Weakened.",
+      "zh": "健康降到40以下（接近「亚健康」）时提醒，降到30以下（陷入「亚健康」）时再次提醒。",
+      "text": "Показывать предупреждение, когда здоровье падает ниже 40, близко к «Ослаблению», и ещё раз ниже 30, когда вы получаете «Ослабление»."
+    },
+    "VitalSigns.config.Alerts.LowAt": {
+      "en": "How low Satiety, Morale, Stamina or Life gets before it warns, in percent of the stat's maximum, from 5 to 90. 20 is where the game turns the bar red. After a warning, the stat has to climb 5 above this before it warns again.",
+      "zh": "「饱腹」「心态」「精力」或「生命」降到多少时提醒，为该属性上限的百分比，范围 5 到 90。20 是游戏把属性条变红的位置。提醒过后，属性要回升到比这个值高 5 以上才会再次提醒。",
+      "text": "До какого уровня должны упасть сытость, мораль, выносливость или жизнь, чтобы появилось предупреждение, в процентах от максимума показателя, от 5 до 90. На 20 игра делает шкалу красной. После предупреждения показатель должен подняться на 5 выше этого уровня, чтобы оно появилось снова."
+    },
+    "VitalSigns.config.Difficulty.SatietyDrain": {
+      "en": "Multiplies every loss of Satiety, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it fall twice as fast, 0 stops it falling. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「饱腹」的每次减少乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为减少速度翻倍，0 为不再减少。只影响你自己，其他角色不变。",
+      "text": "Умножает все потери сытости, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель падает вдвое быстрее, при 0 не падает. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.MoraleDrain": {
+      "en": "Multiplies every loss of Morale, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it fall twice as fast, 0 stops it falling. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「心态」的每次减少乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为减少速度翻倍，0 为不再减少。只影响你自己，其他角色不变。",
+      "text": "Умножает все потери морали, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель падает вдвое быстрее, при 0 не падает. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.StaminaDrain": {
+      "en": "Multiplies every loss of Stamina, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it fall twice as fast, 0 stops it falling. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「精力」的每次减少乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为减少速度翻倍，0 为不再减少。只影响你自己，其他角色不变。",
+      "text": "Умножает все потери выносливости, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель падает вдвое быстрее, при 0 не падает. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.LifeDrain": {
+      "en": "Multiplies every loss of Life, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it fall twice as fast, 0 stops it falling. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「生命」的每次减少乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为减少速度翻倍，0 为不再减少。只影响你自己，其他角色不变。",
+      "text": "Умножает все потери жизни, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель падает вдвое быстрее, при 0 не падает. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.SatietyGain": {
+      "en": "Multiplies every gain of Satiety, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it rise twice as much, 0 stops it rising. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「饱腹」的每次增加乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为增加量翻倍，0 为不再增加。只影响你自己，其他角色不变。",
+      "text": "Умножает весь прирост сытости, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель растёт вдвое больше, при 0 не растёт. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.MoraleGain": {
+      "en": "Multiplies every gain of Morale, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it rise twice as much, 0 stops it rising. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「心态」的每次增加乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为增加量翻倍，0 为不再增加。只影响你自己，其他角色不变。",
+      "text": "Умножает весь прирост морали, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель растёт вдвое больше, при 0 не растёт. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.StaminaGain": {
+      "en": "Multiplies every gain of Stamina, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it rise twice as much, 0 stops it rising. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「精力」的每次增加乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为增加量翻倍，0 为不再增加。只影响你自己，其他角色不变。",
+      "text": "Умножает весь прирост выносливости, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель растёт вдвое больше, при 0 не растёт. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Difficulty.LifeGain": {
+      "en": "Multiplies every gain of Life, from 0 to 5. That covers the slow change over time, food, rest, buffs and furniture. 1 changes nothing, 2 makes it rise twice as much, 0 stops it rising. Only your character is changed. Other characters stay as they are.",
+      "zh": "玩家「生命」的每次增加乘以这个倍数，范围 0 到 5，包括随时间的变化、食物、休息、状态和家具。1 为不改变，2 为增加量翻倍，0 为不再增加。只影响你自己，其他角色不变。",
+      "text": "Умножает весь прирост жизни, от 0 до 5. Сюда входят медленное изменение со временем, еда, отдых, баффы и мебель. 1 ничего не меняет, при 2 показатель растёт вдвое больше, при 0 не растёт. Меняется только ваш персонаж. Остальные персонажи остаются как есть."
+    },
+    "VitalSigns.config.Display.WeightReadout": {
+      "en": "Show the weight you carry on the Inventory button, with a bar that marks where Encumbered starts.",
+      "zh": "在「背包」按钮上显示当前负重，并用横条标出「超重」的起点。",
+      "text": "Показывать на кнопке инвентаря вес, который вы несёте, и полоску с отметкой, где начинается «Перегруз»."
+    },
+    "VitalSigns.config.Display.TimeStripes": {
+      "en": "Show a stripe under each buff that ends, shrinking as its time runs out. It turns amber in the last 15%.",
+      "zh": "在每个有时限的状态下方显示计时条，随剩余时间缩短，最后15%变为琥珀色。",
+      "text": "Показывать под каждым баффом, который заканчивается, полоску, которая укорачивается со временем. На последних 15% она становится янтарной."
+    },
+    "VitalSigns.config.Display.ExtendedTooltips": {
+      "en": "Add details to the stat and buff hover boxes: effect values, time left, layers, scaled gains and losses, food modifiers and the losses still to come.",
+      "zh": "在属性和状态的悬停提示中加入详细信息：效果数值、剩余时间、层数、增减倍率、食物倍率以及即将扣除的数值。",
+      "text": "Добавлять подробности в подсказки показателей и баффов: значения эффектов, оставшееся время, слои, прирост и потери с множителями, поправки для еды и будущие потери."
+    },
+    "VitalSigns.config.Display.StatTooltipGameText": {
+      "en": "Keep the game's description at the bottom of the stat hover boxes. Only applies when ExtendedTooltips is on.",
+      "zh": "在属性的悬停提示底部保留游戏原有的说明。仅在开启 ExtendedTooltips 时生效。",
+      "text": "Оставлять описание из игры внизу подсказок показателей. Работает, только если включено ExtendedTooltips."
+    },
+    "VitalSigns.config.Display.CuresInTooltips": {
+      "en": "List the items that cure or suppress a debuff in its hover box, with how many of each you have. Only applies when ExtendedTooltips is on.",
+      "zh": "在负面状态的悬停提示中列出可以治愈或压制它的物品，以及你拥有的数量。仅在开启 ExtendedTooltips 时生效。",
+      "text": "Показывать в подсказке дебаффа предметы, которые его лечат или подавляют, и сколько их у вас. Работает, только если включено ExtendedTooltips."
+    },
+    "VitalSigns.config.Display.FitnessBar": {
+      "en": "Show a Fitness bar under the Life bar, with a hover box that says what Fitness does and how close you are to Weakened.",
+      "zh": "在「生命」条下方显示健康条，悬停提示说明健康的作用以及距离「亚健康」还有多远。",
+      "text": "Показывать под шкалой жизни шкалу здоровья. Её подсказка говорит, что даёт здоровье и насколько вы близки к «Ослаблению»."
+    },
+    "VitalSigns.config.Display.BarSize": {
+      "en": "How big the Satiety, Morale, Stamina, Life and Fitness bars are drawn, in percent of the game's size, from 50 to 150. 100 is the game's size. Their hover boxes have their own size, BarTooltipSize.",
+      "zh": "「饱腹」「心态」「精力」「生命」和健康条的显示大小，为游戏原尺寸的百分比，范围 50 到 150。100 为游戏原尺寸。属性条的悬停提示大小由 BarTooltipSize 单独设置。",
+      "text": "Размер шкал сытости, морали, выносливости, жизни и здоровья в процентах от размера в игре, от 50 до 150. 100 означает размер как в игре. Размер их подсказок задаётся отдельно, в BarTooltipSize."
+    },
+    "VitalSigns.config.Display.BuffSize": {
+      "en": "How big the buffs next to the bars are drawn, in percent of the game's size, from 50 to 150. Their hover boxes grow and shrink with them. Set it to the same number as BarSize to keep the buffs in proportion to the bars. 100 is the game's size.",
+      "zh": "属性条旁状态的显示大小，为游戏原尺寸的百分比，范围 50 到 150。状态的悬停提示会一起缩放。设成与 BarSize 相同的数值，状态和属性条的比例就会协调。100 为游戏原尺寸。",
+      "text": "Размер баффов рядом со шкалами в процентах от размера в игре, от 50 до 150. Их подсказки увеличиваются и уменьшаются вместе с ними. Поставьте то же число, что в BarSize, чтобы сохранить пропорции баффов и шкал. 100 означает размер как в игре."
+    },
+    "VitalSigns.config.Display.BarTooltipSize": {
+      "en": "How big the hover boxes of the Satiety, Morale, Stamina, Life and Fitness bars are drawn, in percent of the game's size, from 50 to 150. 100 is the game's size. BarSize doesn't change it.",
+      "zh": "「饱腹」「心态」「精力」「生命」和健康条悬停提示的显示大小，为游戏原尺寸的百分比，范围 50 到 150，不受 BarSize 影响。100 为游戏原尺寸。",
+      "text": "Размер подсказок у шкал сытости, морали, выносливости, жизни и здоровья в процентах от размера в игре, от 50 до 150. 100 означает размер как в игре. BarSize на него не влияет."
+    },
+    "VitalSigns.config.Display.HeaviestItems": {
+      "en": "How many of the heaviest items in your bag the Inventory button's hover box lists, from 0 to 10, with their weight. Stacks of the same item count as one. 0 lists none. Only applies when WeightReadout is on.",
+      "zh": "「背包」按钮的悬停提示中列出背包里最重的几种物品及其重量，范围 0 到 10。同一物品的多组算作一种。0 为不列出。仅在开启 WeightReadout 时生效。",
+      "text": "Сколько самых тяжёлых предметов из сумки показывать с их весом в подсказке кнопки инвентаря, от 0 до 10. Стопки одного предмета считаются как один. При 0 список не показывается. Работает, только если включено WeightReadout."
+    },
+    "VitalSigns.config.Display.TrendArrows": {
+      "en": "Show an arrow on each stat bar when the stat has risen or fallen over the last game hour.",
+      "zh": "属性在过去一小时（游戏时间）内上升或下降时，在属性条上显示箭头。",
+      "text": "Показывать стрелку на шкале, если показатель вырос или упал за последний игровой час."
+    },
+    "VitalSigns.config.Display.MatchHudStyle": {
+      "en": "Draw the hover boxes, the multiplier chips and the bar frames in the colors of the HUD style chosen in Exiled's Toolkit (HudStyle). With the classic style they keep the colors Vital Signs uses.",
+      "zh": "按照 Exiled's Toolkit 中选择的界面风格（HudStyle）的配色绘制悬停提示、倍率标签和属性条边框。使用经典风格时，保持 Vital Signs 的配色。",
+      "text": "Рисовать подсказки, значки множителей и рамки шкал в цветах стиля HUD, выбранного в Exiled's Toolkit (HudStyle). С классическим стилем остаются цвета Vital Signs."
+    },
+    "VitalSigns.config.Display.BarLook": {
+      "en": "How the stat bars are drawn. Game: the game's look. Flat: no frame or shadow. Segmented: split into tenths, so you can read the level at a glance.",
+      "zh": "属性条的样式。Game：游戏原本的样式。Flat：无边框、无阴影。Segmented：分成十格，一眼就能看出数值。",
+      "text": "Как выглядят шкалы показателей. Game: как в игре. Flat: без рамки и тени. Segmented: разделены на десять частей, чтобы уровень был виден сразу."
+    },
+    "VitalSigns.config.Display.ColourBlind": {
+      "en": "Use colors that are easy to tell apart with red-green color blindness: blue in place of green and orange in place of red, on the bars, the buffs, the multiplier chips and the hover boxes.",
+      "zh": "使用红绿色盲也能分辨的配色：在属性条、状态、倍率标签和悬停提示中，用蓝色代替绿色，用橙色代替红色。",
+      "text": "Использовать цвета, которые легко различить при красно-зелёном дальтонизме: синий вместо зелёного и оранжевый вместо красного на шкалах, баффах, значках множителей и в подсказках."
+    },
+    "VitalSigns.config.Hud.HideFullBars": {
+      "en": "Hide a stat bar while it is full, or above HideAbove, so the HUD only shows the stats that need attention. The bar comes back as soon as the stat drops.",
+      "zh": "属性条满了（或高于 HideAbove）时隐藏，界面上只留需要注意的属性。属性一下降，属性条就重新出现。",
+      "text": "Скрывать шкалу, пока она полная или выше HideAbove, чтобы на HUD были только показатели, которые требуют внимания. Как только показатель падает, шкала возвращается."
+    },
+    "VitalSigns.config.Hud.HideAbove": {
+      "en": "A bar hides while its stat is above this level, in percent of the maximum, from 50 to 100. 100 hides only a full bar. Only applies when HideFullBars is on.",
+      "zh": "属性高于上限的这个百分比时隐藏属性条，范围 50 到 100。100 为只在满时隐藏。仅在开启 HideFullBars 时生效。",
+      "text": "Шкала скрыта, пока показатель выше этого уровня, в процентах от максимума, от 50 до 100. При 100 скрываются только полные шкалы. Работает, только если включено HideFullBars."
+    },
+    "VitalSigns.config.Hud.KeepBarsWithBuffs": {
+      "en": "Keep a full bar showing while it has buffs next to it, so they stay where you look for them. Only applies when HideFullBars is on.",
+      "zh": "属性条旁有状态时，即使满了也保持显示，让状态留在原来的位置。仅在开启 HideFullBars 时生效。",
+      "text": "Не скрывать полную шкалу, пока рядом с ней есть баффы, чтобы они оставались на привычном месте. Работает, только если включено HideFullBars."
+    },
+    "VitalSigns.config.Hud.WarnPulse": {
+      "en": "Make a stat bar pulse once it drops to the warning line (LowAt under Alerts), before the game turns it red.",
+      "zh": "属性降到提醒线（Alerts 中的 LowAt）时，属性条开始闪烁，早于游戏把它变红。",
+      "text": "Шкала мигает, когда показатель падает до уровня предупреждения (LowAt в Alerts), ещё до того, как игра сделает её красной."
+    },
+    "VitalSigns.config.Hud.BuffSort": {
+      "en": "The order of the buffs next to the bars. Game: the game's order. EndingFirst: the one that ends soonest first. LongestFirst: the one with the most time left first. Buffs without a timer go last.",
+      "zh": "属性条旁状态的顺序。Game：游戏原本的顺序。EndingFirst：最快结束的在前。LongestFirst：剩余时间最长的在前。没有时限的状态排在最后。",
+      "text": "Порядок баффов рядом со шкалами. Game: как в игре. EndingFirst: сначала те, что закончатся раньше. LongestFirst: сначала те, которым осталось дольше всего. Баффы без таймера идут последними."
+    },
+    "VitalSigns.config.Hud.BuffGroup": {
+      "en": "Whether good buffs and debuffs are kept apart. Mixed: together. BuffsFirst: good buffs first. DebuffsFirst: debuffs first.",
+      "zh": "增益状态和负面状态是否分开。Mixed：混在一起。BuffsFirst：增益在前。DebuffsFirst：负面在前。",
+      "text": "Разделять ли хорошие баффы и дебаффы. Mixed: вместе. BuffsFirst: сначала хорошие баффы. DebuffsFirst: сначала дебаффы."
+    },
+    "VitalSigns.config.Hud.FavouriteBuffs": {
+      "en": "Buffs pinned to the front of their row and drawn larger, as buff ids split by commas. Shift-click a buff on the HUD to pin it or unpin it.",
+      "zh": "固定在所在行最前面并放大显示的状态，填写状态编号，用逗号分隔。在界面上按住 Shift 点击状态即可固定或取消固定。",
+      "text": "Баффы, которые закреплены в начале своего ряда и показаны крупнее. Id баффов через запятую. Нажмите на бафф на HUD с Shift, чтобы закрепить или открепить его."
+    },
+    "VitalSigns.config.Hud.FavouriteSize": {
+      "en": "How big a pinned buff is drawn, in percent of the other buffs, from 100 to 200.",
+      "zh": "固定状态的显示大小，为其他状态的百分比，范围 100 到 200。",
+      "text": "Размер закреплённых баффов в процентах от остальных, от 100 до 200."
+    },
+    "VitalSigns.config.Hud.CollapseBuffs": {
+      "en": "Fold each row's buffs into one badge with their count. Hover over it to see them all. Pinned buffs are not folded in.",
+      "zh": "把每行的状态收成一个带数量的徽标，悬停即可看到全部。固定的状态仍单独显示。",
+      "text": "Сворачивать баффы каждого ряда в один значок с их числом. Наведите на него указатель, чтобы увидеть все. Закреплённые баффы не сворачиваются."
+    },
+    "VitalSigns.config.Hud.Layout": {
+      "en": "Where each bar sits and how big it is, as the layout editor saves it. Open the editor with the \"Edit HUD layout\" button in the pause menu, or with EditLayoutKey. Empty keeps the bars where the game puts them.",
+      "zh": "各属性条的位置和大小，由布局编辑器保存。用暂停菜单中的「编辑界面布局」按钮或 EditLayoutKey 打开编辑器。留空为游戏原本的位置。",
+      "text": "Где стоит каждая шкала и какого она размера, как это сохранил редактор расположения. Откройте редактор кнопкой «Edit HUD layout» в меню паузы или клавишей EditLayoutKey. Если пусто, шкалы стоят там же, где в игре."
+    },
+    "VitalSigns.config.Hud.BuffTray": {
+      "en": "Which side of the bars the buffs sit on. Left is where the game puts them. Right, Above and Below move them.",
+      "zh": "状态显示在属性条的哪一侧。Left 为游戏原本的位置。Right、Above、Below 分别移到右侧、上方、下方。",
+      "text": "С какой стороны от шкал находятся баффы. Left: слева, как в игре. Right: справа. Above: сверху. Below: снизу."
+    },
+    "VitalSigns.config.Hud.ExploreBars": {
+      "en": "Show small Satiety, Morale, Stamina and Life bars in a corner of the screen while you explore, when the game hides its bars. Off hides them.",
+      "zh": "外出探索时（游戏会隐藏属性条），在屏幕一角显示小号的「饱腹」「心态」「精力」「生命」条。Off 为不显示。",
+      "text": "Показывать маленькие шкалы сытости, морали, выносливости и жизни в углу экрана на вылазке, когда игра скрывает свои шкалы. Off их скрывает."
+    },
+    "VitalSigns.config.Hud.ExploreBarsSize": {
+      "en": "How big the bars shown while you explore are drawn, in percent, from 50 to 150.",
+      "zh": "探索时属性条的显示大小，为百分比，范围 50 到 150。",
+      "text": "Размер шкал, которые видны на вылазке, в процентах, от 50 до 150."
+    },
+    "VitalSigns.config.Hud.QueueProjection": {
+      "en": "Mark on each bar where the stat will be once the actions in the queue are done.",
+      "zh": "在属性条上标出行动队列全部完成后属性会到达的位置。",
+      "text": "Отмечать на каждой шкале, каким будет показатель, когда все действия в очереди закончатся."
+    },
+    "VitalSigns.config.Hud.ClickBars": {
+      "en": "Click a stat bar to queue what raises it: eat, do something for Morale, sleep in the best bed, or use a Life item. What each click does is set in the Actions section.",
+      "zh": "点击属性条，把提升它的行动加入队列：吃东西、做提升心态的事、在最好的床上睡觉，或使用恢复生命的物品。每次点击做什么，在 Actions 部分设置。",
+      "text": "Нажмите на шкалу, чтобы поставить в очередь то, что её поднимает: поесть, сделать что-то для морали, поспать в лучшей кровати или использовать предмет для жизни. Что делает каждый клик, задаётся в разделе Actions."
+    },
+    "VitalSigns.config.Hud.ClickCures": {
+      "en": "Click a debuff to queue its cure: one in the bag first, then one in the home storage. A debuff with a cure at hand is marked.",
+      "zh": "点击负面状态，把治疗它的物品加入队列：先用背包里的，再用家中储物里的。身边有治疗物品的负面状态会有标记。",
+      "text": "Нажмите на дебафф, чтобы поставить в очередь лечение: сначала средство из сумки, потом из домашнего хранилища. Дебаффы, для которых есть средство под рукой, отмечены."
+    },
+    "VitalSigns.config.Hud.EditLayoutKey": {
+      "en": "The key that opens and closes the HUD layout editor. None: open it with the \"Edit HUD layout\" button in the pause menu. Ignored while you type in a text box.",
+      "zh": "打开和关闭界面布局编辑器的按键。None 为不设按键，用暂停菜单中的「编辑界面布局」按钮打开。在文本框中输入时无效。",
+      "text": "Клавиша, которая открывает и закрывает редактор расположения HUD. None: открывать кнопкой «Edit HUD layout» в меню паузы. Не работает, пока вы печатаете в текстовом поле."
+    },
+    "VitalSigns.config.TimerCategories.Calm": {
+      "en": "Multiplies how long calm buffs (Tranquility, Steady Focus) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "平静类状态（如「宁静」、「沉着冷静」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов спокойствия («Безмятежность», «Устойчивая концентрация») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.FoodAndSickness": {
+      "en": "Multiplies how long food and sickness buffs (Satiety, sweets, poisoning, diarrhea) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "饮食与疾病类状态（如「饱腹」、甜食、中毒、腹泻）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов еды и болезней («Сытость», сладости, отравление, диарея) вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.Mood": {
+      "en": "Multiplies how long mood buffs (Vim and Vigor, Wish Fulfilled, Lonely) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "心态类状态（如「神清气爽」、「愿望满足」、「孤独」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов настроения («Бодрость духа», «Желание исполнено», «Одиночество») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.EnergyAndSleep": {
+      "en": "Multiplies how long energy and sleep buffs (Sweet Dreams, Sore Muscles, Energy Drink) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "精力与睡眠类状态（如「做个好梦」、「肌肉酸痛」、「功能饮料-兴奋」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов сил и сна («Сладкие сны», «Боль в мышцах», «Энергетик») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.ExerciseAndWeather": {
+      "en": "Multiplies how long exercise and weather buffs (Athlete, Vigorous Exercise, Drowned Rat) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "运动与天气类状态（如「生命在于运动」、「活力运动」、「暴雨潮湿」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов спорта и погоды («Атлет», «Активная тренировка», «Промокший до нитки») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.HealthAndInjury": {
+      "en": "Multiplies how long health and injury buffs (Bleeding, Severely Infected, Wind Chill) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "健康与伤病类状态（如「受伤流血」、「重度感染」、「风寒」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов здоровья и травм («Кровотечение», «Тяжёлая инфекция», «Обморожение») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.TimerCategories.Exploration": {
+      "en": "Multiplies how long exploration buffs (Knuckle Down, Rest and Recovery, Fine Haul) last, in place of GlobalGood and GlobalBad. 0 uses the global multipliers. A buff given its own multiplier uses that instead.",
+      "zh": "探索类状态（如「短期激励」、「休养生息」、「满载而归」）的持续时间乘以这个倍数，取代全局倍数。0 为使用全局倍数。设置了自己倍数的状态改用自己的倍数。",
+      "text": "Умножает длительность баффов исследования («Рывок», «Отдых и восстановление», «Богатая добыча») вместо GlobalGood и GlobalBad. При 0 действуют общие множители. Если у баффа есть свой множитель, действует он."
+    },
+    "VitalSigns.config.Timers.GlobalGood": {
+      "en": "Multiplies how long good buffs last. 1 keeps the normal time, 2 doubles it, 0.5 halves it. A category or buff given its own multiplier uses that instead. Buffs already running change too.",
+      "zh": "增益状态的持续时间乘以这个倍数。1 为原本的时间，2 为两倍，0.5 为一半。设置了自己倍数的类别或状态改用自己的倍数。正在生效的状态也会随之改变。",
+      "text": "Умножает длительность хороших баффов. 1 оставляет обычное время, 2 удваивает его, 0.5 сокращает вдвое. Если у категории или баффа есть свой множитель, действует он. Уже идущие баффы тоже меняются."
+    },
+    "VitalSigns.config.Timers.GlobalBad": {
+      "en": "Multiplies how long bad buffs (debuffs) last. 1 keeps the normal time, 2 doubles it, 0.5 halves it. A category or buff given its own multiplier uses that instead. Buffs already running change too.",
+      "zh": "负面状态的持续时间乘以这个倍数。1 为原本的时间，2 为两倍，0.5 为一半。设置了自己倍数的类别或状态改用自己的倍数。正在生效的状态也会随之改变。",
+      "text": "Умножает длительность плохих баффов (дебаффов). 1 оставляет обычное время, 2 удваивает его, 0.5 сокращает вдвое. Если у категории или баффа есть свой множитель, действует он. Уже идущие баффы тоже меняются."
+    },
+    "VitalSigns.config.Timers.Buffs": {
+      "en": "Buffs with a multiplier of their own, in place of the category and global ones, as buff id:multiplier split by commas (200810:2). Each multiplier goes from 0.1 to 100. Buffs already running change too.",
+      "zh": "有自己倍数的状态，取代类别倍数和全局倍数，格式为 状态编号:倍数，用逗号分隔（如 200810:2）。每个倍数范围 0.1 到 100。正在生效的状态也会随之改变。",
+      "text": "Баффы со своим множителем вместо множителя категории и общего, в виде id баффа:множитель через запятую (200810:2). Каждый множитель от 0.1 до 100. Уже идущие баффы тоже меняются."
+    },
+    "VitalSigns.config.VitalSigns.Enabled": {
+      "en": "Show more on the HUD: how each stat's gains and losses are scaled, shading for the losses still to come, the Well Fed lines on the Satiety bar, a timer stripe on each buff that ends, buff effects and cures in the hover boxes, the weight you carry on the Inventory button and a Fitness bar under the Life bar. Also applies the buff time and stat difficulty multipliers and shows the low stat warnings. Off: everything the mod draws goes away, no warnings show, and buff times and stats go back to normal.",
+      "zh": "在屏幕上显示更多信息：各项属性的增减倍率、即将扣除数值的阴影、「饱腹」条上的「饱腹富余」界线、每个有时限的状态上的计时条、悬停提示里的状态效果与治疗物品、「背包」按钮上的当前负重，以及「生命」条下方的健康条。同时应用状态持续时间倍数和属性难度倍数，并显示属性偏低提醒。关闭后本模组显示的内容全部消失，不再提醒，状态时间和属性变化都恢复正常。",
+      "text": "Показывать больше на HUD: множители прироста и потерь каждого показателя, затенение будущих потерь, отметки «Полный желудок» на шкале сытости, полоску времени на каждом баффе, который заканчивается, эффекты баффов и лекарства в подсказках, вес, который вы несёте, на кнопке инвентаря и шкалу здоровья под шкалой жизни. Также применяет множители времени баффов и сложности показателей и показывает предупреждения о низких показателях. Выкл.: всё, что рисует мод, исчезает, предупреждений нет, а время баффов и показатели снова обычные."
+    }
+  }
+}

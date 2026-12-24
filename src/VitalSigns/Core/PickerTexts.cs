@@ -23,7 +23,7 @@ public static class PickerTexts
 
     public static readonly Phrase Days = new("{0} d", "{0}天");
     public static readonly Phrase Hours = new("{0} h", "{0}小时");
-    public static readonly Phrase Minutes = new("{0} m", "{0}分钟");
+    public static readonly Phrase Minutes = new("{0} min", "{0}分钟");
 
     /// <summary>The group the "Any ..." entries sit in.</summary>
     public static readonly Phrase AnyGroup = new("Any of a kind", "任意一类");
@@ -36,7 +36,7 @@ public static class PickerTexts
     /// <summary>The kinds the game sorts buffs under, by its BuffDisplayType; the names are ours, as on the Timers settings.</summary>
     public static readonly Phrase[] BuffKinds =
     {
-        new("Calm", "平静"), new("Food and sickness", "饮食与疾病"), new("Mood", "心态"), new("Energy and sleep", "精力与睡眠"),
+        new("Calming", "平静"), new("Food and sickness", "饮食与疾病"), new("Mood", "心态"), new("Energy and sleep", "精力与睡眠"),
         new("Exercise and weather", "运动与天气"), new("Health and injury", "健康与伤病"), new("Exploration", "探索"),
     };
 
