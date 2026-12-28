@@ -7,6 +7,7 @@
 - Cures and suppressors have bigger pictures, and the heaviest items on the Inventory button now show their pictures.
 - Buffs next to a pinned buff keep their normal height.
 - The HUD updates with less work.
+- Made for Survival Log 1.3.25706.
 
 ## 0.12.14
 
