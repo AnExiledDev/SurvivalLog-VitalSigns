@@ -99,7 +99,12 @@ internal static class PlayerVitals
             var heaviest = Core.Heaviest.Of(Stacks, Math.Min(options.HeavyItems, Core.Heaviest.Max));
             var named = new List<HeavyItem>(heaviest.Count);
 
-            foreach (var kind in heaviest) named.Add(new HeavyItem(BuffBook.Item(config, kind.Id, isChinese).Name, kind.Grams, kind.Count));
+            foreach (var kind in heaviest)
+            {
+                var (name, icon) = BuffBook.Item(config, kind.Id, isChinese);
+
+                named.Add(new HeavyItem(name, kind.Grams, kind.Count, icon));
+            }
 
             _heavy = named;
         }

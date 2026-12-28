@@ -616,10 +616,10 @@ public class PageScriptTests
             details: Readings.DetailsOf(new[] { Cut }, Coming(0, new LossLine(1111, 6.666, 7500)), foods: new[] { "Meat", "Fruit" },
                 foodMods: new[] { new FoodMod(0, 2, -0.25), new FoodMod(1, 1, 0.5) }, max: new double[] { 120, 100, 100, 100 })));
 
-        Assert.Equal("Value 72 / 120\nLosses +10%\nFruit -25%\nCut: -6.7 over 2h 5m\nYou get Well Fed at 80 or more and lose it below 60.",
+        Assert.Equal("Value 72 / 120\nLosses +10%\nFood effects\nFruit -25%\nLosses coming\nCut 2h 5m -6.7\nYou get Well Fed at 80 or more and lose it below 60.",
             page.Text($"blockText(tipOf({Satiety}), 'vs-st')"));
         Assert.Contains("Meat +50%", page.Text($"blockText(tipOf({Morale}), 'vs-st')"));
-        Assert.True(page.Is($"childWith(tipOf({Satiety}), 'vs-st').classList.contains('vs-bad') || childWith(tipOf({Satiety}), 'vs-st').children[2].classList.contains('vs-bad')"));
+        Assert.True(page.Is($"childWith(tipOf({Satiety}), 'vs-st').children[3].classList.contains('vs-bad')"));
     }
 
     [Fact]

@@ -114,9 +114,9 @@ public class PageDataTests
     [Fact]
     public void The_heaviest_items_reach_the_page_with_the_weight_and_not_without_it()
     {
-        var heavy = new[] { new HeavyItem("Iron bar", 4000, 2), new HeavyItem("Rope", 500, 1) };
+        var heavy = new[] { new HeavyItem("Iron bar", 4000, 2, "Res/iron.png"), new HeavyItem("Rope", 500, 1) };
 
-        Assert.Contains(",heavy:[[\"Iron bar\",4000,2],[\"Rope\",500,1]]", Readings.Data(weight: new CarryWeight(5000, 20000, 16000), heavy: heavy));
+        Assert.Contains(",heavy:[[\"Iron bar\",4000,2,\"Res/iron.png\"],[\"Rope\",500,1,\"\"]]", Readings.Data(weight: new CarryWeight(5000, 20000, 16000), heavy: heavy));
         Assert.DoesNotContain("heavy:", Readings.Data(heavy: heavy));
         Assert.DoesNotContain("heavy:", Readings.Data(weight: new CarryWeight(5000, 20000, 16000)));
     }

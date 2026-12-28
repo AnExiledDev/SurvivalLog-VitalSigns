@@ -2,8 +2,8 @@ using System.Collections.Generic;
 
 namespace VitalSigns.Core;
 
-/// <summary>One kind of item in the bag, for the Inventory button's hover box: its name, the weight of every stack of it in grams, and how many there are.</summary>
-public readonly record struct HeavyItem(string Name, int Grams, int Count);
+/// <summary>One kind of item in the bag, for the Inventory button's hover box: its name, the weight of every stack of it in grams, how many there are, and its picture (empty for none).</summary>
+public readonly record struct HeavyItem(string Name, int Grams, int Count, string Icon = "");
 
 /// <summary>A stack in the bag as the game keeps it: the item id, the stack's weight in grams and its count.</summary>
 public readonly record struct BagStack(int Id, int Grams, int Count);

@@ -185,41 +185,6 @@
       "zh": "「{0}」只剩 {1}。",
       "text": "{0}이(가) {1}까지 떨어졌습니다."
     },
-    "VitalSigns.PageTexts.Lines.value": {
-      "en": "Value {0} / {1}",
-      "zh": "数值 {0} / {1}",
-      "text": "수치 {0} / {1}"
-    },
-    "VitalSigns.PageTexts.Lines.gain": {
-      "en": "Gains {0}",
-      "zh": "增加 {0}",
-      "text": "증가 {0}"
-    },
-    "VitalSigns.PageTexts.Lines.loss": {
-      "en": "Losses {0}",
-      "zh": "减少 {0}",
-      "text": "감소 {0}"
-    },
-    "VitalSigns.PageTexts.Lines.naturalGain": {
-      "en": "Natural recovery {0}",
-      "zh": "自然恢复 {0}",
-      "text": "자연 회복 {0}"
-    },
-    "VitalSigns.PageTexts.Lines.naturalLoss": {
-      "en": "Natural drain {0}",
-      "zh": "自然消耗 {0}",
-      "text": "자연 감소 {0}"
-    },
-    "VitalSigns.PageTexts.Lines.food": {
-      "en": "{0} {1}",
-      "zh": "{0} {1}",
-      "text": "{0} {1}"
-    },
-    "VitalSigns.PageTexts.Lines.coming": {
-      "en": "{0}: {1} over {2}",
-      "zh": "「{0}」：{2}内 {1}",
-      "text": "{0}: {2} 동안 {1}"
-    },
     "VitalSigns.PageTexts.Lines.wellFed": {
       "en": "You get {0} at {1} or more and lose it below {2}.",
       "zh": "饱腹达到{1}获得「{0}」，低于{2}失去。",
@@ -385,11 +350,6 @@
       "zh": "同时安装了旧版 Fitness Bar 模组，所以会显示两个健康条。请从 BepInEx/plugins 中删除 FitnessBar.dll，或将其更新到 0.1.2 或更高版本。",
       "text": "예전 Fitness Bar 모드도 설치되어 있어 건강 막대가 두 개 보입니다. BepInEx/plugins에서 FitnessBar.dll을 지우거나 0.1.2 이상으로 업데이트하세요."
     },
-    "VitalSigns.PageTexts.Lines.afterQueue": {
-      "en": "After the queue {0} / {1}",
-      "zh": "队列完成后 {0} / {1}",
-      "text": "대기열이 끝나면 {0} / {1}"
-    },
     "VitalSigns.PageTexts.Lines.click": {
       "en": "Click: {0}",
       "zh": "点击：{0}",
@@ -464,6 +424,46 @@
       "en": "Save",
       "zh": "保存",
       "text": "저장"
+    },
+    "VitalSigns.PageTexts.Lines.value": {
+      "en": "Value",
+      "zh": "数值",
+      "text": "수치"
+    },
+    "VitalSigns.PageTexts.Lines.gain": {
+      "en": "Gains",
+      "zh": "增加",
+      "text": "증가"
+    },
+    "VitalSigns.PageTexts.Lines.loss": {
+      "en": "Losses",
+      "zh": "减少",
+      "text": "감소"
+    },
+    "VitalSigns.PageTexts.Lines.naturalGain": {
+      "en": "Natural recovery",
+      "zh": "自然恢复",
+      "text": "자연 회복"
+    },
+    "VitalSigns.PageTexts.Lines.naturalLoss": {
+      "en": "Natural drain",
+      "zh": "自然消耗",
+      "text": "자연 감소"
+    },
+    "VitalSigns.PageTexts.Lines.foodEffects": {
+      "en": "Food effects",
+      "zh": "食物效果",
+      "text": "음식 효과"
+    },
+    "VitalSigns.PageTexts.Lines.coming": {
+      "en": "Losses coming",
+      "zh": "即将减少",
+      "text": "앞으로 줄어들 양"
+    },
+    "VitalSigns.PageTexts.Lines.afterQueue": {
+      "en": "After the queue",
+      "zh": "队列完成后",
+      "text": "대기열이 끝나면"
     },
     "VitalSigns.PickerTexts.ChangeComma": {
       "en": ", ",
@@ -622,6 +622,11 @@
       "en": "Lasts {0}. {1}",
       "zh": "持续 {0}。{1}",
       "text": "{0} 동안 지속. {1}"
+    },
+    "VitalSigns.PickerTexts.StatChange": {
+      "en": "{0} {1}",
+      "zh": "{0} {1}",
+      "text": "{0} {1}"
     },
     "VitalSigns.PickerTexts.Blank.Actions.LifeItems": {
       "en": "Empty: a click uses any item that restores Life, smallest first, from what you have.",

@@ -58,7 +58,7 @@ public class PageLookTests
 
         var css = page.Text("document.getElementById('vs-style').textContent");
 
-        Assert.Contains("html[data-vs-match][data-etk-look]:not([data-etk-look=\"classic\"]){--vs-panel:var(--etk-panel,rgba(14,16,19,.93))", css);
+        Assert.Contains("html[data-vs-match][data-etk-look]:not([data-etk-look=\"classic\"]){--vs-panel:var(--etk-panel,rgba(23,19,15,.96))", css);
         Assert.Contains(".vs-chip-up{background:var(--vs-up)", css);
     }
 
@@ -236,6 +236,17 @@ public class PageLookTests
         Assert.True(page.Is($"{WeightRows}[3].classList.contains('vs-kv') && {WeightRows}[4].classList.contains('vs-kv')"));
         Assert.Equal("Iron bar x2", page.Text($"childWith({WeightRows}[3], 'vs-k').textContent"));
         Assert.Equal("4.0 kg", page.Text($"childWith({WeightRows}[3], 'vs-v').textContent"));
+    }
+
+    [Fact]
+    public void A_heavy_item_shows_its_picture_and_one_without_a_picture_shows_none()
+    {
+        var page = PageScript.On();
+
+        page.Apply(0, Readings.Data(weight: Weight, heavy: new[] { new HeavyItem("Iron bar", 4000, 2, "Res/iron.png"), new HeavyItem("Rope", 500, 1) }));
+
+        Assert.Equal("Res/iron.png", page.Text($"childWith({WeightRows}[3], 'vs-pic').attrs.src"));
+        Assert.False(page.Is($"childWith({WeightRows}[4], 'vs-pic')"));
     }
 
     [Fact]

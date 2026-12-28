@@ -174,6 +174,18 @@ public class HudPageTests
     // ===== Projection =====
 
     [Fact]
+    public void The_level_after_the_queue_comes_right_after_the_value_in_the_hover_box()
+    {
+        var page = PageScript.On("{values:[0.5,0.5,0.5,0.5]}");
+        var reading = new HudReading(Projected: new double?[] { 0.8, null, null, null });
+
+        page.Apply(0, Readings.Data(Readings.Stats(satiety: new StatRatios(0.25, 0, 0, 0)), hud: new HudOptions(Projection: true), reading: reading,
+            details: Readings.DetailsOf(max: new double[] { 100, 100, 100, 100 })));
+
+        Assert.StartsWith("Value 50 / 100\nAfter the queue 80 / 100\nGains +25%", page.Text($"blockText(tipOf({Satiety}), 'vs-st')"));
+    }
+
+    [Fact]
     public void The_queue_projection_shades_from_the_level_to_where_the_queue_leaves_it()
     {
         var page = PageScript.On("{values:[0.5,0.6,0.5,0.5]}");

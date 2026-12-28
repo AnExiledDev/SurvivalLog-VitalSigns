@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0
+
+- New look for the hover boxes, the bars while exploring and the bar you move the HUD with. They're flat, in the same colors as the new Cooking Hub and Crafting Hub.
+- The stat hover boxes line up like a table, with the name on the left and the number on the right. Food effects and losses still coming each get their own heading, and your level after the queue sits right under the value.
+- Cures and suppressors have bigger pictures, and the heaviest items on the Inventory button now show their pictures.
+- Buffs next to a pinned buff keep their normal height.
+- The HUD updates with less work.
+
 ## 0.12.14
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

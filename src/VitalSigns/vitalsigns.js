@@ -14,8 +14,6 @@
     var MORALE = 1;
     var LIFE = 3;
     var HEART = '\u2764';
-    // The plugin calls every two seconds; the stripe slides over that time instead of jumping.
-    var STEP_SECONDS = 2;
     // The weight turns amber this close to Encumbered.
     var NEAR_OVERWEIGHT = 0.9;
     // A timer stripe turns amber when this little of the buff is left.
@@ -88,13 +86,13 @@
         saidFrom = words;
         said = {
             stats: [word('stat0'), word('stat1'), word('stat2'), word('stat3')],
-            value: function (value, max) { return fill('value', value, max); },
-            gain: function (change) { return fill('gain', change); },
-            loss: function (change) { return fill('loss', change); },
-            naturalGain: function (change) { return fill('naturalGain', change); },
-            naturalLoss: function (change) { return fill('naturalLoss', change); },
-            food: function (food, change) { return fill('food', food, change); },
-            coming: function (name, amount, time) { return fill('coming', name, amount, time); },
+            value: word('value'),
+            gain: word('gain'),
+            loss: word('loss'),
+            naturalGain: word('naturalGain'),
+            naturalLoss: word('naturalLoss'),
+            foodEffects: word('foodEffects'),
+            coming: word('coming'),
             wellFed: function (name, from, until) { return fill('wellFed', name, from, until); },
             every: function (stat, hours) { return hours === 1 ? fill('everyHour', stat) : fill('everyHours', stat, hours); },
             start: function (stat) { return fill('start', stat); },
@@ -127,7 +125,7 @@
             heavy: function (name, count) { return count > 1 ? fill('heavy', name, count) : name; },
             kg: function (kg) { return fill('kg', kg); },
             otherFitnessBar: word('otherFitnessBar'),
-            afterQueue: function (value, max) { return fill('afterQueue', value, max); },
+            afterQueue: word('afterQueue'),
             click: function (what) { return fill('click', what); },
             clickCure: word('clickCure'),
             pin: word('pin'),
@@ -149,12 +147,12 @@
     var CSS = [
         // Our colors, in one place. MatchHudStyle takes them from the HUD style picked in Exiled's Toolkit (its
         // data-etk-look and --etk-* variables, each with our color as the fallback); the classic style keeps ours.
-        ':root{--vs-panel:rgba(14,16,19,.93);--vs-edge:rgba(255,255,255,.14);--vs-text:#eee;--vs-muted:#ccc;--vs-key:#c4c9ce;--vs-faint:#b4bbc2;--vs-head:#8f98a1;' +
-            '--vs-good:#a5d6a7;--vs-bad:#ff8a80;--vs-warn:#ffc107;--vs-good-head:#7bd88a;--vs-up:#2e7d51;--vs-up-edge:#4caf50;--vs-down:#a83030;' +
-            '--vs-down-edge:#e05252;--vs-wfill:#81c784;--vs-radius:2.8px}',
-        MATCH + '{--vs-panel:var(--etk-panel,rgba(14,16,19,.93));--vs-edge:var(--etk-edge,rgba(255,255,255,.14));--vs-text:var(--etk-text,#eee);' +
-            '--vs-muted:var(--etk-muted,#ccc);--vs-key:var(--etk-muted,#c4c9ce);--vs-faint:var(--etk-muted,#b4bbc2);--vs-head:var(--etk-accent,#8f98a1);' +
-            '--vs-radius:var(--etk-radius,2.8px)}',
+        ':root{--vs-panel:rgba(23,19,15,.96);--vs-edge:rgba(255,255,255,.11);--vs-text:#f4efe6;--vs-muted:#d9cfc0;--vs-key:#d9cfc0;--vs-faint:#a9a196;--vs-head:#a9a196;' +
+            '--vs-good:#74d162;--vs-bad:#ff8a78;--vs-warn:#ffb02e;--vs-good-head:#74d162;--vs-up:#2f6b3a;--vs-up-edge:#4a9a55;--vs-down:#8f3327;' +
+            '--vs-down-edge:#c9543f;--vs-wfill:#74d162;--vs-radius:4px}',
+        MATCH + '{--vs-panel:var(--etk-panel,rgba(23,19,15,.96));--vs-edge:var(--etk-edge,rgba(255,255,255,.11));--vs-text:var(--etk-text,#f4efe6);' +
+            '--vs-muted:var(--etk-muted,#d9cfc0);--vs-key:var(--etk-muted,#d9cfc0);--vs-faint:var(--etk-muted,#a9a196);--vs-head:var(--etk-accent,#a9a196);' +
+            '--vs-radius:var(--etk-radius,4px)}',
         MATCH + ' .status-panel .bar-mask{background:var(--etk-track,rgba(0,0,0,.5));border-color:var(--etk-edge,rgba(255,255,255,.12));border-radius:var(--etk-radius,2.8px)}',
         // Color blind: blue for good and orange for bad (the Okabe-Ito colors), on our parts and the game's bars and badges.
         'html[data-vs-cb]{--vs-good:#56b4e9;--vs-bad:#e69f00;--vs-warn:#f0e442;--vs-good-head:#56b4e9;--vs-up:#0072b2;--vs-up-edge:#56b4e9;' +
@@ -191,10 +189,11 @@
         '.vs-proj.vs-proj-down{background:repeating-linear-gradient(135deg,rgba(0,0,0,.55) 0 3px,rgba(0,0,0,.3) 3px 6px);box-shadow:inset 0 0 0 1px rgba(255,138,128,.55)}',
         'html[data-vs-cb] .vs-proj{background:repeating-linear-gradient(135deg,rgba(86,180,233,.55) 0 3px,rgba(86,180,233,.22) 3px 6px);box-shadow:inset 0 0 0 1px rgba(86,180,233,.5)}',
         // Pinned buffs: bigger, with their time on the badge.
-        '.status-panel .buff[data-vs-fav]{zoom:var(--vs-fav,1.3);box-shadow:0 0 0 1px rgba(255,255,255,.35),.7px .7px 2.1px rgba(0,0,0,.5)}',
+        '.status-panel .buff[data-vs-fav]{zoom:var(--vs-fav,1.3);box-shadow:0 0 0 1px rgba(255,255,255,.35)}',
         '.vs-ftime{position:absolute;left:50%;bottom:-1px;transform:translate(-50%,100%);padding:0 2px;font-family:Consolas,monospace;font-size:7.5px;line-height:9px;' +
             'font-weight:bold;color:#fff;white-space:nowrap;background:rgba(0,0,0,.7);border-radius:2px;pointer-events:none;z-index:3}',
         '.status-panel .buff[data-vs-fav]{margin-bottom:8px}',
+        '.status-panel .buff-container{align-items:center}',
         // A debuff with a cure at hand: a small green corner, and a click queues it.
         '.status-panel .buff[data-vs-cure]{cursor:pointer;background-image:radial-gradient(circle at 85% 15%,var(--vs-good) 0 2.4px,transparent 2.9px)}',
         // CollapseBuffs: other buffs shrink to dots until the row is hovered.
@@ -218,26 +217,27 @@
         '.status-panel[data-vs-editing] > [data-vs-part]{pointer-events:auto}',
         '#vs-edit{position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.35);pointer-events:auto}',
         '#vs-edit-bar{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100000;display:flex;flex-direction:column;align-items:center;gap:6px;' +
-            'padding:10px 14px;max-width:560px;background:var(--vs-panel);border:1px solid var(--vs-edge);border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.55);color:var(--vs-text);text-align:center}',
-        '.vs-et{font-size:14px;font-weight:900;color:var(--vs-good-head)}',
-        '.vs-eh{font-size:11px;line-height:15px;color:var(--vs-muted)}',
+            'padding:14px 18px;max-width:560px;background:var(--vs-panel);border:1px solid var(--vs-edge);border-radius:12px;color:var(--vs-text);text-align:center}',
+        '.vs-et{font-size:16px;font-weight:bold;color:var(--vs-text)}',
+        '.vs-eh{font-size:12px;line-height:16px;color:var(--vs-muted)}',
         '.vs-eb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}',
-        '.vs-btn{font:inherit;font-size:11.5px;padding:4px 10px;border-radius:4px;border:1px solid var(--vs-edge);background:rgba(255,255,255,.07);color:var(--vs-text);cursor:pointer}',
-        '.vs-btn:hover{background:rgba(255,255,255,.16)}',
+        '.vs-btn{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid transparent;background:#40372d;color:var(--vs-text);cursor:pointer}',
+        '.vs-btn:hover{background:#5a4d3e}',
         '.vs-btn.vs-on{border-color:var(--vs-warn);color:var(--vs-warn)}',
-        '.vs-btn.vs-main{background:var(--vs-up);border-color:var(--vs-up-edge);color:#fff;font-weight:bold}',
+        '.vs-btn.vs-main{background:#ffc933;color:#211b16;font-weight:bold}',
+        '.vs-btn.vs-main:hover{background:#ffd966}',
         '.vs-act{color:var(--vs-good)}',
         '.vs-hint{color:var(--vs-faint);font-style:italic}',
         '.status-panel .progress-text{text-shadow:-.6px -.6px 0 rgba(0,0,0,.85),.6px -.6px 0 rgba(0,0,0,.85),-.6px .6px 0 rgba(0,0,0,.85),.6px .6px 0 rgba(0,0,0,.85)}',
         // The multiplier: a solid chip of its own left of the bar, with the bar's corners and the buffs' shadow, so the
         // bar's name and value keep their whole width. Zoomed with the bar (BarSize).
-        '.vs-chip{flex-shrink:0;align-self:center;box-sizing:border-box;min-width:31px;height:18px;margin-right:4px;padding:0 4px;border:1px solid;border-radius:var(--vs-radius);font-size:10.5px;line-height:16px;font-weight:bold;text-align:center;color:#fff;font-variant-numeric:tabular-nums;box-shadow:.7px .7px 2.1px rgba(0,0,0,.5);text-shadow:0 .7px 1px rgba(0,0,0,.45);pointer-events:none;position:relative}',
+        '.vs-chip{flex-shrink:0;align-self:center;box-sizing:border-box;min-width:31px;height:18px;margin-right:4px;padding:0 4px;border:1px solid;border-radius:var(--vs-radius);font-size:10.5px;line-height:16px;font-weight:bold;text-align:center;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none;position:relative}',
         '.vs-chip-up{background:var(--vs-up);border-color:var(--vs-up-edge)}',
         '.vs-chip-down{background:var(--vs-down);border-color:var(--vs-down-edge)}',
         // The multiplier's hover box: what makes it up, buff by buff, in the look of the game's buff boxes. It opens left
         // of the chip as the bars' boxes do. The chip takes the mouse only while it has a box.
         '.vs-chip[data-interactive]{pointer-events:auto}',
-        '.vs-ct{position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);box-sizing:border-box;width:180px;padding:7px 9px;background:var(--vs-panel);border:1px solid var(--vs-edge);border-radius:4px;z-index:30;opacity:0;visibility:hidden;pointer-events:none;text-align:left;font-weight:normal;text-shadow:none;white-space:normal}',
+        '.vs-ct{position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);box-sizing:border-box;width:190px;padding:9px 11px;background:var(--vs-panel);border:1px solid var(--vs-edge);border-radius:8px;z-index:30;opacity:0;visibility:hidden;pointer-events:none;text-align:left;font-weight:normal;text-shadow:none;white-space:normal}',
         '.vs-chip:hover > .vs-ct{opacity:1;visibility:visible}',
         '.vs-ct::after{content:"";position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-top:var(--vs-arrow,0px);border:6px solid transparent;border-left-color:var(--vs-panel)}',
         '.vs-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--vs-edge)}',
@@ -259,7 +259,7 @@
         '.vs-bad{color:var(--vs-bad)}',
         '.vs-warn{color:var(--vs-warn)}',
         // The stat hover boxes as dark as the buff ones, so the HUD behind them does not show through.
-        '.status-panel .status-tooltip{background-color:var(--vs-panel);border-color:var(--vs-edge)}',
+        '.status-panel .status-tooltip{background-color:var(--vs-panel);border-color:var(--vs-edge);border-radius:8px;box-shadow:none}',
         '.status-panel .status-tooltip::after{border-left-color:var(--vs-panel)}',
         // The Fitness row is built like the game's bars, so the game's styles draw it. It is the panel's last child,
         // so the game's last-row rules (hover boxes that open upward, to stay on screen) are given to it and to the row
@@ -274,16 +274,15 @@
         '.status-panel[' + FIT_MARK + '] > .status-row:nth-last-child(2) .progress-bar-wrapper .status-tooltip::after{top:auto;bottom:6px;transform:none}',
         '.status-panel[' + FIT_MARK + '] > .status-row:nth-last-child(2) .progress-bar-wrapper:hover .status-tooltip{transform:translateX(-5px)}',
         '.vs-head{color:var(--vs-text);margin-top:4px}',
-        '.vs-timer{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.75);transform-origin:left;transition:transform ' + STEP_SECONDS + 's linear;pointer-events:none}',
+        '.vs-timer{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.75);transform-origin:left;pointer-events:none}',
         '.vs-timer.vs-timer-low{background:var(--vs-warn)}',
-        '.bf-leave-active .vs-timer{transition:none}',
         // Badges near the bar's own label size, so at the same BuffSize and BarSize they sit in proportion to the bar.
         // Their zoom (BuffSize) is set apart from the bar's.
         '.status-panel .buff-container{gap:3.5px;margin-right:5.6px}',
-        '.status-panel .buff{padding:3px 6px;font-size:10.5px;line-height:13px}',
+        '.status-panel .buff{padding:3px 6px;font-size:10.5px;line-height:13px;border-radius:var(--vs-radius);box-shadow:none}',
         // A buff tooltip with our block: the name and time on one line, then the effects, the cures and the game text
         // last in smaller type. The children are placed by order, because Vue adds the header and text after our block.
-        '.buff-tooltip[data-vs-tip]{display:flex;flex-wrap:wrap;align-items:baseline;width:196px;padding:6px 8px 7px;background-color:var(--vs-panel);border-color:var(--vs-edge)}',
+        '.buff-tooltip[data-vs-tip]{display:flex;flex-wrap:wrap;align-items:baseline;width:212px;padding:9px 11px;background-color:var(--vs-panel);border-color:var(--vs-edge);border-radius:8px;box-shadow:none}',
         '.buff-tooltip[data-vs-tip]::after{border-left-color:var(--vs-panel)}',
         '[data-vs-tip] > .bt-header{order:0;flex:1 1 0;min-width:0;margin:0;padding:0;border:0}',
         '[data-vs-tip] .bt-title{font-size:12px;line-height:15px;letter-spacing:.2px}',
@@ -297,18 +296,20 @@
         '.vs-bd .vs-row{font-size:10.5px;line-height:1.45;color:var(--vs-faint)}',
         '.vs-bd .vs-row + .vs-row{margin-top:3px}',
         '.vs-bt .vs-row,.vs-weight-tip .vs-row{font-size:10.5px;line-height:1.45}',
-        '.vs-kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}',
-        '.vs-kv .vs-k{min-width:0;color:var(--vs-key)}',
+        '.vs-note,.vs-st .vs-act,.vs-st .vs-hint{margin-top:6px}',
+        '.vs-kv{display:flex;justify-content:space-between;align-items:center;gap:8px}',
+        '.vs-kv .vs-k{flex:1 1 0;min-width:0;color:var(--vs-key)}',
+        '.vs-kv .vs-t{flex-shrink:0;font-size:10px;color:var(--vs-faint)}',
         '.vs-kv .vs-v{flex-shrink:0;font-family:Consolas,monospace;font-weight:bold;color:var(--vs-text)}',
         '.vs-kv.vs-good .vs-v{color:var(--vs-good)}',
         '.vs-kv.vs-bad .vs-v{color:var(--vs-bad)}',
         '.vs-kv.vs-warn .vs-v{color:var(--vs-warn)}',
-        '.vs-bt .vs-head,.vs-weight-tip .vs-head{margin-top:5px;font-size:9.5px;line-height:1.4;letter-spacing:.4px;text-transform:uppercase;color:var(--vs-head)}',
-        '.vs-tbar{height:2px;margin:4px 0;background:rgba(255,255,255,.15)}',
+        '.vs-bt .vs-head,.vs-weight-tip .vs-head,.vs-st .vs-head{margin-top:7px;margin-bottom:1px;font-size:10px;line-height:1.4;font-weight:bold;color:var(--vs-head)}',
+        '.vs-tbar{height:4px;margin:6px 0;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.12)}',
         '.vs-tfill{height:100%;background:rgba(255,255,255,.75)}',
         '.vs-tbar.vs-timer-low .vs-tfill{background:var(--vs-warn)}',
-        '.vs-item{display:flex;align-items:center;gap:4px;font-size:10.5px;line-height:1.5;color:var(--vs-text)}',
-        '.vs-item img{width:13px;height:13px;object-fit:contain;flex-shrink:0}',
+        '.vs-item{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--vs-text)}',
+        '.vs-pic{width:20px;height:20px;padding:1px;box-sizing:border-box;object-fit:contain;flex-shrink:0;align-self:center;background:rgba(0,0,0,.3);border-radius:4px}',
         '.vs-item .vs-count{margin-left:auto;font-family:Consolas,monospace;font-size:10px;color:var(--vs-text)}',
         '.vs-item.vs-none{opacity:.45}',
         // The weight sits under the bag icon. The game's button is 45px with a 1px border and centers a 20px icon, so the
@@ -672,9 +673,10 @@
         var rows = [];
         var max = held.max ? held.max[stat] : 0;
         var value = item ? Number(item.value) : NaN;
-        var i;
 
-        if (max > 0 && value >= 0) rows.push([text.value(number(value * max), number(max))]);
+        if (max > 0 && value >= 0) rows.push({ k: text.value, v: number(value * max) + ' / ' + number(max) });
+
+        addAfterQueue(rows, stat, value);
 
         if (ratios) {
             addPercent(rows, text.gain, ratios[0], false);
@@ -683,34 +685,57 @@
             addPercent(rows, text.naturalLoss, ratios[3], true);
         }
 
+        addFoods(rows, stat);
+        addComing(rows, stat);
+
+        if (wellFed) rows.push([text.wellFed(held.names.wellFed, wellFed[0], wellFed[1]), 'vs-note']);
+
+        addClick(rows, stat);
+
+        return rows;
+    }
+
+    // What the player's perks and buffs change about each kind of food, under a heading.
+    function addFoods(rows, stat) {
         var foods = held.food || [];
+        var wanted = stat === SATIETY ? 0 : stat === MORALE ? 1 : -1;
+        var found = [];
 
-        for (i = 0; i < foods.length; i++) {
-            if (foods[i][0] !== (stat === SATIETY ? 0 : stat === MORALE ? 1 : -1)) continue;
+        for (var i = 0; i < foods.length; i++) {
+            var change = foods[i][0] === wanted ? percentChange(foods[i][2]) : '';
 
-            var change = percentChange(foods[i][2]);
-
-            if (change) rows.push([text.food(foodName(foods[i][1]), change), foods[i][2] > 0 ? 'vs-good' : 'vs-bad']);
+            if (change) found.push({ k: foodName(foods[i][1]), v: change, c: foods[i][2] > 0 ? 'vs-good' : 'vs-bad' });
         }
 
-        var coming = held.coming ? held.coming[stat] || [] : [];
+        addGroup(rows, say().foodEffects, found);
+    }
 
-        for (i = 0; i < coming.length; i++) {
+    // What the running buffs will still take: each buff's name, how long it goes on and the amount.
+    function addComing(rows, stat) {
+        var coming = held.coming ? held.coming[stat] || [] : [];
+        var found = [];
+
+        for (var i = 0; i < coming.length; i++) {
             var info = held.info ? held.info[coming[i][0]] : null;
 
-            rows.push([text.coming(info ? info[0] : '#' + coming[i][0], '-' + number(coming[i][1]), duration(coming[i][2] - clock)), 'vs-bad']);
+            found.push({ k: info ? info[0] : '#' + coming[i][0], t: duration(coming[i][2] - clock), v: '-' + number(coming[i][1]), c: 'vs-bad' });
         }
 
-        if (wellFed) rows.push([text.wellFed(held.names.wellFed, wellFed[0], wellFed[1])]);
+        addGroup(rows, say().coming, found);
+    }
 
-        return rows.concat(hudRows(stat, value));
+    function addGroup(rows, title, found) {
+        if (!found.length) return;
+
+        rows.push([title, 'vs-head']);
+        rows.push.apply(rows, found);
     }
 
     // A ratio as the percentage it adds or takes; nothing when it rounds to no change. A loss growing is bad news.
     function addPercent(rows, label, ratio, isLoss) {
         var change = percentChange(ratio);
 
-        if (change) rows.push([label(change), (ratio > 0) !== isLoss ? 'vs-good' : 'vs-bad']);
+        if (change) rows.push({ k: label, v: change, c: (ratio > 0) !== isLoss ? 'vs-good' : 'vs-bad' });
     }
 
     function percentChange(ratio) {
@@ -752,14 +777,14 @@
     var PANEL_MARKS = ['data-vs-tray', 'data-vs-col', 'data-vs-editing', PART_MARK, 'data-vs-moved'];
     var EXPLORE_CSS = [
         '#' + EXPLORE_ID + '{position:fixed;z-index:999990;display:flex;flex-direction:column;gap:4px;padding:7px 8px;min-width:176px;box-sizing:border-box;' +
-            'background:rgba(14,16,19,.82);border:1px solid rgba(255,255,255,.14);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;' +
-            'font-family:inherit;color:#eee}',
+            'background:rgba(23,19,15,.88);border:1px solid rgba(255,255,255,.11);border-radius:8px;pointer-events:none;' +
+            'font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:#f4efe6}',
         '#' + EXPLORE_ID + '[data-corner="tl"]{top:14px;left:14px}',
         '#' + EXPLORE_ID + '[data-corner="tr"]{top:14px;right:14px}',
         '#' + EXPLORE_ID + '[data-corner="bl"]{bottom:14px;left:14px}',
         '#' + EXPLORE_ID + '[data-corner="br"]{bottom:14px;right:14px}',
-        '.vse-row{position:relative;height:17px;border-radius:2.8px;overflow:hidden;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);box-sizing:border-box}',
-        '.vse-fill{position:absolute;left:0;top:0;bottom:0;background:rgba(76,175,80,.7);transition:width .6s ease}',
+        '.vse-row{position:relative;height:18px;border-radius:4px;overflow:hidden;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);box-sizing:border-box}',
+        '.vse-fill{position:absolute;left:0;top:0;bottom:0;background:rgba(76,175,80,.7)}',
         '.vse-row.vse-mid .vse-fill{background:rgba(255,193,7,.6)}',
         '.vse-row.vse-low .vse-fill{background:rgba(211,47,47,.75)}',
         '#' + EXPLORE_ID + '[data-cb] .vse-fill{background:rgba(0,114,178,.7)}',
@@ -936,23 +961,23 @@
         setText(time, duration(left));
     }
 
-    // The rows a stat's hover box gets from the HUD settings: its level after the queue, and what a click does.
-    function hudRows(stat, value) {
+    // The level a stat ends at once the queue is done.
+    function addAfterQueue(rows, stat, value) {
         var h = hudOf();
-        var text = say();
-        var rows = [];
         var max = held.max ? held.max[stat] : 0;
         var to = h && h.proj ? h.proj[stat] : null;
 
-        if (typeof to === 'number' && max > 0 && isFinite(value) && Math.abs(to - value) >= 0.005) {
-            rows.push([text.afterQueue(number(Math.max(0, Math.min(1, to)) * max), number(max)), to > value ? 'vs-good' : 'vs-bad']);
-        }
+        if (typeof to !== 'number' || !(max > 0) || !isFinite(value) || Math.abs(to - value) < 0.005) return;
 
+        rows.push({ k: say().afterQueue, v: number(Math.max(0, Math.min(1, to)) * max) + ' / ' + number(max), c: to > value ? 'vs-good' : 'vs-bad' });
+    }
+
+    // What a click on the bar does.
+    function addClick(rows, stat) {
+        var h = hudOf();
         var tip = h && h.act && h.tips ? h.tips[stat] : null;
 
-        if (tip && tip[0]) rows.push([text.click(tip[0]), tip[1] ? 'vs-act' : 'vs-hint']);
-
-        return rows;
+        if (tip && tip[0]) rows.push([say().click(tip[0]), tip[1] ? 'vs-act' : 'vs-hint']);
     }
 
     // The rows a buff's hover box gets from the HUD settings: its cure on a click, pinning on a shift-click.
@@ -1934,9 +1959,8 @@
 
     // ===== Blocks of rows =====
 
-    // Our block in a tooltip, before the given node (or last). Rows are [text, class], { k: label, v: value, c: class },
-    // { bar } or { item }; the block
-    // is rebuilt only when what it shows changed, and removed when there is nothing to show.
+    // Our block in a tooltip, before the given node (or last). Rows are [text, class], { bar }, { item } or
+    // { k: label, v: value, c: class, t: time shown before the value, pic: picture before the label }. The block is rebuilt only when what it shows changed, and removed when there is nothing to show.
     function drawBlock(parent, marker, tagName, className, rows, before) {
         var box = ownChild(parent, marker);
 
@@ -1977,7 +2001,12 @@
         if (row.k !== undefined) {
             var pair = element('div', 'vs-row vs-kv' + (row.c ? ' ' + row.c : ''));
 
+            if (row.pic) pair.appendChild(picture(row.pic));
+
             pair.appendChild(element('span', 'vs-k')).textContent = row.k;
+
+            if (row.t) pair.appendChild(element('span', 'vs-t')).textContent = row.t;
+
             pair.appendChild(element('span', 'vs-v')).textContent = row.v;
 
             return pair;
@@ -1986,11 +2015,7 @@
         if (row.item) {
             var node = element('div', 'vs-item' + (row.item[2] > 0 ? '' : ' vs-none'));
 
-            if (row.item[1]) {
-                var icon = node.appendChild(element('img', ''));
-
-                icon.setAttribute('src', row.item[1]);
-            }
+            if (row.item[1]) node.appendChild(picture(row.item[1]));
 
             node.appendChild(element('span', 'vs-name')).textContent = row.item[0];
             node.appendChild(element('span', 'vs-count')).textContent = 'x' + row.item[2];
@@ -2003,6 +2028,14 @@
         line.textContent = row[0];
 
         return line;
+    }
+
+    function picture(src) {
+        var icon = element('img', 'vs-pic');
+
+        icon.setAttribute('src', src);
+
+        return icon;
     }
 
     // ===== Carried weight =====
@@ -2070,7 +2103,7 @@
 
         if (heavy.length) rows.push([text.heaviest, 'vs-head']);
 
-        for (var h = 0; h < heavy.length; h++) rows.push({ k: text.heavy(heavy[h][0], heavy[h][2]), v: text.kg(kgUp(heavy[h][1])) });
+        for (var h = 0; h < heavy.length; h++) rows.push({ k: text.heavy(heavy[h][0], heavy[h][2]), v: text.kg(kgUp(heavy[h][1])), pic: heavy[h][3] });
 
         return rows;
     }

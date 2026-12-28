@@ -13,14 +13,14 @@ public static class PageTexts
     {
         ("stat0", ActTexts.Stats[0]), ("stat1", ActTexts.Stats[1]), ("stat2", ActTexts.Stats[2]), ("stat3", ActTexts.Stats[3]),
 
-        // The stat tooltip. A change is a signed percent, such as "+50%".
-        ("value", new("Value {0} / {1}", "数值 {0} / {1}")),
-        ("gain", new("Gains {0}", "增加 {0}")),
-        ("loss", new("Losses {0}", "减少 {0}")),
-        ("naturalGain", new("Natural recovery {0}", "自然恢复 {0}")),
-        ("naturalLoss", new("Natural drain {0}", "自然消耗 {0}")),
-        ("food", new("{0} {1}", "{0} {1}")),
-        ("coming", new("{0}: {1} over {2}", "「{0}」：{2}内 {1}")),
+        // The stat tooltip: a label on the left, its value on the right.
+        ("value", new("Value", "数值")),
+        ("gain", new("Gains", "增加")),
+        ("loss", new("Losses", "减少")),
+        ("naturalGain", new("Natural recovery", "自然恢复")),
+        ("naturalLoss", new("Natural drain", "自然消耗")),
+        ("foodEffects", new("Food effects", "食物效果")),
+        ("coming", new("Losses coming", "即将减少")),
         ("wellFed", new("You get {0} at {1} or more and lose it below {2}.", "饱腹达到{1}获得「{0}」，低于{2}失去。")),
 
         // What a buff does to a stat: {0} is the stat or the food.
@@ -64,7 +64,7 @@ public static class PageTexts
         ("otherFitnessBar", new("An old Fitness Bar mod is also installed, so you see two Fitness bars. Remove FitnessBar.dll from BepInEx/plugins, or update it to 0.1.2 or newer.", "同时安装了旧版 Fitness Bar 模组，所以会显示两个健康条。请从 BepInEx/plugins 中删除 FitnessBar.dll，或将其更新到 0.1.2 或更高版本。")),
 
         // Clicks.
-        ("afterQueue", new("After the queue {0} / {1}", "队列完成后 {0} / {1}")),
+        ("afterQueue", new("After the queue", "队列完成后")),
         ("click", new("Click: {0}", "点击：{0}")),
         ("clickCure", new("Click to queue a cure", "点击加入治疗")),
         ("pin", new("Shift+click to pin", "Shift+点击置顶")),

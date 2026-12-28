@@ -20,7 +20,7 @@ public static class PageData
     /// <remarks>
     /// opt: weight, stripes, hover boxes, game text, cures, trend arrows. look: match the HUD style, bar look (0 game,
     /// 1 flat, 2 segmented), color-blind colors. ending: [game seconds left at which a buff pulses, debuffs too], or
-    /// null when off. heavy: the heaviest items in the bag, [name, grams, count].
+    /// null when off. heavy: the heaviest items in the bag, [name, grams, count, picture].
     /// </remarks>
     /// <param name="hasOtherFitnessBar">The Fitness Bar mod is installed too: the Fitness reading carries a third value, 1, and the bar's hover box says so.</param>
     /// <param name="hud">The HUD settings, with WarnAt already a percent; null sends none and the page keeps the game's HUD.</param>
@@ -59,7 +59,7 @@ public static class PageData
         {
             data.Append(",heavy:[");
             AppendList(data, heavy, (text, item) => text.Append('[').Append(JsText.Literal(item.Name)).Append(',').Append(Whole(item.Grams)).Append(',')
-                .Append(Whole(item.Count)).Append(']'));
+                .Append(Whole(item.Count)).Append(',').Append(JsText.Literal(item.Icon)).Append(']'));
             data.Append(']');
         }
 
