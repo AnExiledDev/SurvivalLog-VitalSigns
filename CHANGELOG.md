@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.13.0
 
 - New look for the hover boxes, the bars while exploring and the bar you move the HUD with. They're flat, in the same colors as the new Cooking Hub and Crafting Hub.

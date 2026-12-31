@@ -20,7 +20,7 @@ The game's stat bars show a value and nothing else. Food, buffs and debuffs quie
 - **Styles**: the hover boxes, the multiplier chips and the bar frames take the colors of the HUD style chosen in Exiled's Toolkit. The stat bars can be drawn flat or split into tenths, and a color-blind setting uses blue and orange in place of green and red.
 - **Sizes**: the bars and the buffs next to them are drawn at 80% of the game's size by default, and so are the bars' hover boxes. Set each from 50% to 150%.
 - **Darker hover boxes**: the stat hover boxes are as dark as the buff ones, so the HUD behind them no longer shows through.
-- **Six languages**: the mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Buff names come from the game.
+- **Seven languages**: the mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian, French or Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Buff names come from the game.
 - **Survives reloads**: the HUD can reload after a loading screen. The mod notices within a couple of seconds and draws everything again.
 - **Light on the game**: the mod reads your stats every couple of seconds and only sends them to the HUD when something changed.
 - **Settings apply at once**: every setting changed on the Mod Manager's Mods screen takes effect right away, with no restart. Turning the mod off takes away everything it draws and puts every buff back to its normal time.
@@ -91,7 +91,7 @@ For buff times, set the good, bad and category multipliers under Timers and Time
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.13.0 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
+Check `BepInEx\LogOutput.log` for `===== Vital Signs 0.13.1 started`. With `Enabled` set to `false` the line ends `off, VitalSigns/Enabled is false`.
 
 Once a game has loaded, look for `added to the HUD (load 1): the stat bars show the readings`. A line ending `no stat bars on the HUD right now` means the mod could not find the stat bars.
 
@@ -111,6 +111,7 @@ To reach me directly, message `exiled.dev` on Discord. You can find me in the [u
 
 ## Changelog
 
+- **0.13.1**: Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 - **0.13.0**: New look for the hover boxes, the bars while exploring and the bar you move the HUD with. Bigger item pictures, and pictures for the heaviest items in your bag.
 - **0.12.12**: Clicking a bar or a debuff never uses an item you locked in your bag.
 - **0.12.10**: Fixed: clicking a bar or a debuff stopped working on Survival Log 1.1.22650.
